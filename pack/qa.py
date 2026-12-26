@@ -40,13 +40,18 @@ def default_instance():
 def remember_instance(game):
     dump(ROOT/'pack/qa-local.json',{'instance':str(game)})
 
-def recipe_fixes():
+def compatibility_fixes():
     return json.loads((ROOT/'pack/recipe-fixes.json').read_text(encoding='utf-8'))
+def expert_recipes():
+    return json.loads((ROOT/'pack/expert-recipes.json').read_text(encoding='utf-8'))
+def recipe_fixes():
+    return {**compatibility_fixes(),**expert_recipes()['overrides']}
 
-def render_recipe_fixes(fixes):
+def render_recipe_fixes(fixes,removed=()):
     # This file is managed by Meridian only; no third-party JAR is edited.
-    lines=['// Generated from pack/recipe-fixes.json. Do not edit by hand.',
+    lines=['// Generated from pack/recipe-fixes.json and pack/expert-recipes.json. Do not edit by hand.',
            'ServerEvents.recipes(event => {']
+    for key in removed:lines.append('  event.remove({id: '+json.dumps(key)+'})')
     for key,value in fixes.items():
         lines.append('  event.remove({id: '+json.dumps(key)+'})')
         lines.append('  event.custom('+json.dumps(value,ensure_ascii=False,separators=(',',':'))+').id('+json.dumps(key)+')')
@@ -104,7 +109,7 @@ def apply(game):
         dest=game/source.relative_to(ROOT)
         if not dest.exists():atomic(dest,source.read_bytes())
     fixes=game/'kubejs/server_scripts/meridian_recipe_conflicts.js'
-    backup_file(fixes,game,backup);atomic(fixes,render_recipe_fixes(recipe_fixes()).encode())
+    backup_file(fixes,game,backup);atomic(fixes,render_recipe_fixes(recipe_fixes(),expert_recipes()["remove"]).encode())
     backup_file(options,game,backup);backup_file(ipn,game,backup)
     atomic(options,data.encode());dump(ipn,new)
     print('Applied quests/RU/IPN. Backup:',backup)
@@ -189,8 +194,9 @@ def localization_contract(pack):
 def expected_contract(auto_only=False):
     quests=json.loads((ROOT/'pack/qa-quests.json').read_text(encoding='utf-8'))
     recipes={};recipe_inputs={}
+    expert=expert_recipes();fixes=recipe_fixes()
     for f in sorted((ROOT/'pack/Meridian/data/meridian/recipe').glob('*.json')):
-        d=json.loads(f.read_text(encoding='utf-8'));name='meridian:'+f.stem
+        name='meridian:'+f.stem;d=fixes.get(name,json.loads(f.read_text(encoding='utf-8')))
         res=d.get('result',d.get('output',d.get('results')))
         if isinstance(res,list):res=res[0]
         recipes[name]=[res['id'],res.get('count',1)];recipe_inputs[name]=d
@@ -221,43 +227,101 @@ def expected_contract(auto_only=False):
         if len(slots)>9:raise ValueError(f'invalid grid {k}')
         res=d['result']
         grid[k]={'item':o,'count':res.get('count',1) if isinstance(res,dict) else 1,'slots':slots+['minecraft:air']*(9-len(slots))}
-    # Test compatibility fixes independently of whether a particular proof branch picked them.
-    fixes=recipe_fixes()
-    for k,d in fixes.items():
-        result=d['result']
-        if d['type']=='minecraft:crafting_shaped':
-            lookup={symbol:v['item'] for symbol,v in d['key'].items()};lookup[' ']='minecraft:air'
+    # Positive grids and negative old recipes: each expert gate is checked even if
+    # the qualitative route model selected another valid recipe for its ingredients.
+    def choose(ingredient):
+        options=routes.opt(ingredient)
+        return next((v for v in options if v in solved),options[0])
+    def slots_for(d):
+        if 'key' in d:
+            lookup={symbol:choose(v) for symbol,v in d['key'].items()};lookup[' ']='minecraft:air'
             slots=[lookup[a] for row in d['pattern'] for a in row.ljust(3)]
-            grid[k]={'item':result['id'],'count':result.get('count',1),'slots':slots+['minecraft:air']*(9-len(slots))}
-        else:processes[k]={'item':result['id'],'count':result.get('count',1),'input':d['ingredient']['item'],'input_count':1}
+        else:slots=[choose(x) for x in d['ingredients']]
+        return slots+['minecraft:air']*(9-len(slots))
+    gates={}
+    for k,d in fixes.items():
+        typ=d['type']
+        if typ in ('minecraft:crafting_shaped','minecraft:crafting_shapeless','mekanism:mek_data'):
+            result=d['result']
+            grid[k]={'item':result['id'],'count':result.get('count',1),'slots':slots_for(d)}
+        elif typ in ('minecraft:smelting','minecraft:blasting'):
+            result=d['result'];processes[k]={'item':result['id'],'count':result.get('count',1),'input':choose(d['ingredient']),'input_count':1}
+        elif k not in recipes:raise ValueError('unsupported override '+k)
+        if k not in expert['overrides']:continue
+        old=routes.BASE_R[k]
+        output=old.get('result',old.get('output',old.get('results')))
+        if isinstance(output,list):output=output[0]
+        if old['type'] in ('minecraft:crafting_shaped','minecraft:crafting_shapeless','mekanism:mek_data'):
+            gates[k]={'kind':'old_grid','item':output['id'],'slots':slots_for(old)}
+        elif old['type']=='powah:energizing':
+            gates[k]={'kind':'old_orb','item':output['id'],'inputs':[choose(x) for x in old['ingredients']]}
+        else:raise ValueError('unsupported old expert gate '+k)
     for k in ('immersiveengineering:smelting/ingot_silver3','immersiveengineering:smelting/ingot_silver_from_blasting3'):
         d=routes.R[k];result=d['result']
         processes[k]={'item':result['id'],'count':result.get('count',1),'input':d['ingredient']['item'],'input_count':1}
     return {'quests':{q['id']:q for q in quests},'recipes':recipes,'recipe_inputs':recipe_inputs,
-        **language,'grid':grid,'processes':processes,
+        **language,'grid':grid,'processes':processes,'expert_gates':gates,'removed_recipes':expert['remove'],
         'unmodelled_routes':[q['key'] for q in quests if q['item'] not in solved],
         'manual_required':not auto_only}
+
+def source_commit():
+    try:
+        if subprocess.check_output(['git','status','--porcelain','--untracked-files=no'],cwd=ROOT,text=True,stderr=subprocess.DEVNULL).strip():return None
+        commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True,stderr=subprocess.DEVNULL).strip()
+        return commit if re.fullmatch('[a-f0-9]{40}',commit) else None
+    except Exception:return None
+
+def latest_report(game,run_id=None):
+    base=game/'.meridian-qa'
+    if run_id:
+        if not re.fullmatch(r'MeridianQA-[a-f0-9]{32}',run_id):raise ValueError('Invalid run ID')
+        path=base/run_id
+        if not (path/'report.json').exists():raise ValueError('Report not found')
+        return path
+    paths=[p.parent for p in base.glob('MeridianQA-*/report.json')]
+    if not paths:raise ValueError('No saved QA report')
+    return max(paths,key=lambda p:(p/'report.json').stat().st_mtime_ns)
+
+def publish_if_requested(directory,args):
+    if args.no_publish:return
+    try:
+        from publish_qa import publish
+        print('GitHub:',publish(directory,args.retry_uncertain))
+    except Exception as e:
+        from publish_qa import safe
+        print('Publication not confirmed (local report retained):',safe(e),file=sys.stderr)
+        print('Retry later: .\\qa.cmd publish')
 
 def prepare(args,game):
     marker=game/'.meridian-qa/active.json'
     testjar=game/'mods/meridianprobe-1.0.0.jar'
     if marker.exists() or testjar.exists():raise ValueError('Prior QA is armed. Run report or disarm with game closed.')
-    if args.audit:
-        from localization.audit import report
-        r=report(game/'mods',ROOT/'resourcepacks/Meridian-RU')
-        if any(r[k] for k in ('issues','missing_keys','token_mismatches','book_files_missing','book_structure_errors','untranslated_suspects')):raise ValueError('Localization/JAR audit failed: '+str({k:len(v) if isinstance(v,list) else v for k,v in r.items()}))
-    if not (game/'mods/meridian-1.0.0.jar').is_file():raise ValueError('Meridian bridge JAR is absent')
     run='MeridianQA-'+uuid.uuid4().hex;directory=game/'.meridian-qa'/run;directory.mkdir(parents=True)
-    contract=expected_contract(args.auto_only)
-    if args.fault_test:contract['recipes']['meridian:blank'][1]+=1
-    dump(directory/'expected.json',contract)
     atomic(directory/'run-id.txt',(run+'\n').encode())
-    jar=build_probe(game,directory,args.java_home,args.libraries)
-    apply(game)
-    atomic(testjar,jar.read_bytes())
-    dump(marker,{'run':run,'auto_only':args.auto_only,'probe_sha256':hashlib.sha256(jar.read_bytes()).hexdigest()})
-    print('QA armed:',run)
-    return directory
+    revision=source_commit();dump(directory/'expected.json',{'source_commit':revision})
+    try:
+        if args.audit:
+            from localization.audit import report
+            r=report(game/'mods',ROOT/'resourcepacks/Meridian-RU')
+            if any(r[k] for k in ('issues','missing_keys','token_mismatches','book_files_missing','book_structure_errors','untranslated_suspects')):
+                raise ValueError('Localization/JAR audit failed: '+str({k:len(v) if isinstance(v,list) else v for k,v in r.items()}))
+        if not (game/'mods/meridian-1.0.0.jar').is_file():raise ValueError('Meridian bridge JAR is absent')
+        contract=expected_contract(args.auto_only);contract['source_commit']=revision
+        if args.fault_test:contract['recipes']['meridian:blank'][1]+=1
+        dump(directory/'expected.json',contract)
+        jar=build_probe(game,directory,args.java_home,args.libraries)
+        apply(game)
+        atomic(testjar,jar.read_bytes())
+        dump(marker,{'run':run,'auto_only':args.auto_only,'probe_sha256':hashlib.sha256(jar.read_bytes()).hexdigest()})
+        print('QA armed:',run)
+        return directory
+    except Exception as exc:
+        # Even a failed compilation or preflight gets a durable report; never fabricate a game PASS.
+        result={'status':'FAIL','automatic':'NOT_RUN','reason':type(exc).__name__+': '+str(exc),'phase':'prepare'}
+        dump(directory/'report.json',result)
+        print('Report:',directory/'report.json')
+        publish_if_requested(directory,args)
+        raise
 
 def active(game):
     marker=game/'.meridian-qa/active.json';data=json.loads(marker.read_text(encoding='utf-8'))
@@ -284,13 +348,17 @@ def launcher(game,explicit):
 
 def main():
     os.chdir(ROOT)
-    p=argparse.ArgumentParser();p.add_argument('mode',choices=('apply','prepare','run','report','disarm'),nargs='?',default='run')
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=('apply','prepare','run','report','disarm','publish'),nargs='?',default='run')
     p.add_argument('--instance');p.add_argument('--java-home');p.add_argument('--libraries');p.add_argument('--launcher')
     p.add_argument('--fault-test',action='store_true',help='Deliberately wrong expected recipe count (must FAIL)');p.add_argument('--auto-only',action='store_true');p.add_argument('--audit',action=argparse.BooleanOptionalAction,default=True)
+    p.add_argument('--no-publish',action='store_true');p.add_argument('--retry-uncertain',action='store_true');p.add_argument('--run-id')
     a=p.parse_args()
     try:
         g=locate(a.instance or default_instance())
         if a.instance:remember_instance(g)
+        if a.mode=='publish':
+            from publish_qa import publish
+            print('GitHub:',publish(latest_report(g,a.run_id),a.retry_uncertain));return 0
         if a.mode=='apply':apply(g);return 0
         if a.mode=='disarm':disarm(g);print('QA disarmed, saves retained.');return 0
         if a.mode=='prepare':prepare(a,g);print('Start this profile normally. Use report only after the game closes.');return 0
@@ -312,6 +380,7 @@ def main():
         dump(d/'report.json',result)
         print(json.dumps(result,ensure_ascii=False,indent=2))
         print('Report:',d/'report.json')
+        publish_if_requested(d,a)
         if a.mode=='report':disarm(g)
         else:print('When client exits: .\\qa.cmd report' if os.name=='nt' else 'When client exits: python pack/qa.py report')
         return int(result['status']!='PASS' and not (a.auto_only and result.get('automatic')=='PASS'))

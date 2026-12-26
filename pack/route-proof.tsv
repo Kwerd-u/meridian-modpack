@@ -52,24 +52,15 @@ waystones:warp_stone	waystones:warp_stone	minecraft:amethyst_shard minecraft:end
 waystones:waystone	waystones:waystone	minecraft:obsidian minecraft:stone_bricks waystones:warp_stone minecraft:crafting_table
 mekanism:raw_osmium	world/mine	minecraft:iron_pickaxe
 mekanism:ingot_osmium	mekanism:processing/osmium/ingot/from_raw_smelting	mekanism:raw_osmium minecraft:furnace minecraft:coal
-mekanismgenerators:heat_generator	mekanismgenerators:generator/heat	minecraft:copper_ingot minecraft:furnace minecraft:iron_ingot mekanism:ingot_osmium minecraft:oak_planks minecraft:crafting_table
+env:rotation	world/rotation	create:water_wheel create:shaft minecraft:water_bucket
+create:copper_sheet	create:pressing/copper_ingot	minecraft:copper_ingot create:mechanical_press env:rotation
+mekanismgenerators:heat_generator	mekanismgenerators:generator/heat	minecraft:furnace minecraft:iron_ingot mekanism:ingot_osmium minecraft:oak_planks create:copper_sheet immersiveengineering:wirecoil_copper minecraft:crafting_table
 minecraft:redstone	world/mine	minecraft:iron_pickaxe
 mekanism:metallurgic_infuser	mekanism:metallurgic_infuser	minecraft:furnace minecraft:iron_ingot mekanism:ingot_osmium minecraft:redstone minecraft:crafting_table
-minecraft:amethyst_block	minecraft:amethyst_block	minecraft:amethyst_shard
-ars_nouveau:blue_archwood_log	world/archwood	minecraft:iron_axe
-ars_nouveau:archwood_planks	ars_nouveau:archwood_planks	ars_nouveau:blue_archwood_log
-minecraft:raw_gold	world/mine	minecraft:iron_pickaxe
-minecraft:gold_ingot	minecraft:gold_ingot_from_smelting_raw_gold	minecraft:raw_gold minecraft:furnace minecraft:coal
-ars_nouveau:imbuement_chamber	ars_nouveau:imbuement_chamber	ars_nouveau:archwood_planks minecraft:gold_ingot minecraft:crafting_table
-ars_nouveau:source_gem_block	ars_nouveau:imbuement_amethyst_block	minecraft:amethyst_block ars_nouveau:imbuement_chamber
-ars_nouveau:source_gem	ars_nouveau:source_gem_block_2	ars_nouveau:source_gem_block
-meridian:blank	meridian:blank	mekanism:ingot_osmium create:andesite_alloy immersiveengineering:wirecoil_copper ars_nouveau:source_gem
-env:rotation	world/rotation	create:water_wheel create:shaft minecraft:water_bucket
-meridian:matrix	meridian:matrix	meridian:blank create:mechanical_press env:rotation
-mekanism:alloy_infused	meridian:infusion	meridian:matrix minecraft:redstone minecraft:iron_ingot minecraft:iron_ingot
+env:fe	world/power	mekanismgenerators:heat_generator minecraft:coal
+mekanism:alloy_infused	mekanism:metallurgic_infusing/alloy/infused	minecraft:copper_ingot minecraft:redstone mekanism:metallurgic_infuser env:fe
 minecraft:sand	world/overworld	
 minecraft:glass	minecraft:glass	minecraft:sand minecraft:furnace minecraft:coal
-env:fe	world/power	mekanismgenerators:heat_generator minecraft:coal
 mekanism:enriched_iron	mekanism:processing/iron/enriched	minecraft:iron_ingot minecraft:coal mekanism:metallurgic_infuser env:fe
 mekanism:dust_steel	mekanism:processing/steel/enriched_iron_to_dust	mekanism:enriched_iron minecraft:coal mekanism:metallurgic_infuser env:fe
 mekanism:ingot_steel	mekanism:processing/steel/ingot/from_dust_smelting	mekanism:dust_steel minecraft:furnace minecraft:coal
@@ -82,7 +73,7 @@ powah:dielectric_paste	powah:crafting/dielectric_paste	minecraft:coal minecraft:
 powah:dielectric_rod_horizontal	powah:crafting/dielectric_rod_h	minecraft:iron_bars powah:dielectric_paste minecraft:crafting_table
 powah:dielectric_rod	powah:crafting/dielectric_rod	minecraft:iron_bars powah:dielectric_paste minecraft:crafting_table
 powah:dielectric_casing	powah:crafting/dielectric_casing	powah:dielectric_rod_horizontal minecraft:iron_ingot powah:dielectric_rod minecraft:crafting_table
-powah:energizing_orb	powah:crafting/energizing_orb	powah:dielectric_casing minecraft:glass powah:dielectric_rod_horizontal minecraft:crafting_table
+powah:energizing_orb	powah:crafting/energizing_orb	powah:dielectric_casing minecraft:glass powah:dielectric_rod_horizontal mekanism:alloy_infused minecraft:crafting_table
 minecraft:redstone_block	minecraft:redstone_block	minecraft:redstone minecraft:crafting_table
 powah:capacitor_basic	powah:crafting/capacitor_basic	minecraft:iron_ingot powah:dielectric_paste minecraft:redstone_block minecraft:crafting_table
 powah:capacitor_basic_tiny	powah:crafting/capacitor_basic_tiny	powah:capacitor_basic
@@ -97,6 +88,15 @@ minecraft:paper	quark:tweaks/crafting/utility/bent/paper	minecraft:sugar_cane
 minecraft:book	minecraft:book	minecraft:paper minecraft:paper minecraft:paper minecraft:leather
 minecraft:iron_shovel	minecraft:iron_shovel	minecraft:stick minecraft:iron_ingot minecraft:crafting_table
 ars_nouveau:novice_spell_book	ars_nouveau:novice_spell_book	minecraft:book minecraft:iron_shovel minecraft:iron_pickaxe minecraft:iron_axe minecraft:iron_sword minecraft:crafting_table
+ars_nouveau:blue_archwood_log	world/archwood	minecraft:iron_axe
+ars_nouveau:archwood_planks	ars_nouveau:archwood_planks	ars_nouveau:blue_archwood_log
+minecraft:raw_gold	world/mine	minecraft:iron_pickaxe
+minecraft:gold_ingot	minecraft:gold_ingot_from_smelting_raw_gold	minecraft:raw_gold minecraft:furnace minecraft:coal
+powah:steel_energized	powah:energizing/energized_steel	minecraft:iron_ingot minecraft:gold_ingot powah:energizing_orb powah:energizing_rod_basic env:fe
+ars_nouveau:imbuement_chamber	ars_nouveau:imbuement_chamber	ars_nouveau:archwood_planks minecraft:gold_ingot powah:steel_energized minecraft:crafting_table
+minecraft:amethyst_block	minecraft:amethyst_block	minecraft:amethyst_shard
+ars_nouveau:source_gem_block	ars_nouveau:imbuement_amethyst_block	minecraft:amethyst_block ars_nouveau:imbuement_chamber
+ars_nouveau:source_gem	ars_nouveau:source_gem_block_2	ars_nouveau:source_gem_block
 ars_nouveau:archwood_slab	ars_nouveau:archwood_slab	ars_nouveau:archwood_planks minecraft:crafting_table
 ars_nouveau:source_jar	ars_nouveau:source_jar	minecraft:glass ars_nouveau:archwood_slab minecraft:crafting_table
 ars_nouveau:sourcestone	ars_nouveau:sourcestone	minecraft:andesite ars_nouveau:source_gem minecraft:crafting_table
@@ -123,24 +123,35 @@ primalmagick:mundane_wand	primalmagick:mundane_wand	minecraft:stick primalmagick
 primalmagick:arcane_workbench	world/wand_transform	minecraft:crafting_table primalmagick:mundane_wand
 env:primalite	world/research_primalite	primalmagick:arcane_workbench
 primalmagick:primalite_ingot	primalmagick:primalite_ingot	minecraft:iron_ingot primalmagick:essence_dust_earth primalmagick:essence_dust_sea primalmagick:essence_dust_sky primalmagick:essence_dust_sun primalmagick:essence_dust_moon env:primalite
-meridian:coil	meridian:coil	meridian:matrix mekanism:alloy_infused ars_nouveau:source_gem irons_spellbooks:arcane_essence powah:energizing_orb powah:energizing_rod_basic env:fe
+minecraft:stone_button	minecraft:stone_button	minecraft:stone
+minecraft:clock	minecraft:clock	minecraft:gold_ingot minecraft:redstone minecraft:crafting_table
+ars_nouveau:arcane_pedestal	ars_nouveau:arcane_pedestal	ars_nouveau:sourcestone minecraft:gold_nugget ars_nouveau:source_gem minecraft:crafting_table
+minecraft:wheat	world/overworld	
+ars_nouveau:agronomic_sourcelink	ars_nouveau:agronomic_sourcelink	minecraft:gold_ingot minecraft:wheat ars_nouveau:source_gem minecraft:crafting_table
+minecraft:wheat_seeds	world/overworld	
+ars_nouveau:manipulation_essence	ars_nouveau:imbuement_manipulation_essence	minecraft:stone_button minecraft:redstone minecraft:clock ars_nouveau:source_gem ars_nouveau:arcane_pedestal ars_nouveau:imbuement_chamber ars_nouveau:source_jar ars_nouveau:agronomic_sourcelink minecraft:wheat_seeds
+meridian:blank	meridian:blank	mekanism:ingot_osmium create:andesite_alloy immersiveengineering:wirecoil_copper ars_nouveau:source_gem powah:steel_energized ars_nouveau:manipulation_essence minecraft:crafting_table
+meridian:matrix	meridian:matrix	meridian:blank create:mechanical_press env:rotation
+meridian:coil	meridian:coil	meridian:matrix mekanism:alloy_infused ars_nouveau:source_gem irons_spellbooks:arcane_essence occultism:spirit_attuned_gem primalmagick:primalite_ingot powah:energizing_orb powah:energizing_rod_basic env:fe
 ae2:certus_quartz_crystal	world/budding	minecraft:iron_pickaxe
-ae2:charger	ae2:network/blocks/crystal_processing_charger	minecraft:iron_ingot minecraft:copper_ingot minecraft:crafting_table
-ae2:charged_certus_quartz_crystal	ae2:charger/charged_certus_quartz_crystal	ae2:certus_quartz_crystal ae2:charger env:fe
-ae2:fluix_crystal	ae2:transform/fluix_crystals	ae2:charged_certus_quartz_crystal minecraft:redstone minecraft:quartz minecraft:water_bucket
+ae2:charger	ae2:network/blocks/crystal_processing_charger	minecraft:iron_ingot minecraft:copper_ingot meridian:matrix minecraft:crafting_table
+minecraft:glowstone	minecraft:glowstone	minecraft:glowstone_dust
+aether:zanite_gemstone	world/sky	minecraft:glowstone minecraft:water_bucket minecraft:iron_pickaxe
+ae2:fluix_crystal	meridian:zanite	aether:zanite_gemstone mekanism:enrichment_chamber env:fe
 minecraft:piston	minecraft:piston	minecraft:cobblestone minecraft:redstone minecraft:oak_planks minecraft:iron_ingot minecraft:crafting_table
-ae2:inscriber	ae2:network/blocks/inscribers	minecraft:iron_ingot minecraft:piston minecraft:copper_ingot minecraft:crafting_table
+ae2:inscriber	ae2:network/blocks/inscribers	minecraft:iron_ingot minecraft:piston minecraft:copper_ingot meridian:coil minecraft:crafting_table
 ae2:engineering_processor_press	world/meteor	minecraft:iron_pickaxe
 ae2:printed_engineering_processor	ae2:inscriber/engineering_processor_print	ae2:engineering_processor_press minecraft:diamond ae2:inscriber env:fe
 ae2:silicon_press	world/meteor	minecraft:iron_pickaxe
-ae2:certus_quartz_dust	ae2:inscriber/certus_quartz_dust	ae2:certus_quartz_crystal ae2:inscriber env:fe
+mekanism:crusher	mekanism:crusher	minecraft:lava_bucket mekanism:basic_control_circuit minecraft:redstone mekanism:steel_casing minecraft:crafting_table
+ae2:certus_quartz_dust	mekanism:compat/ae2/certus_crystal_to_dust	ae2:certus_quartz_crystal mekanism:crusher env:fe
 ae2:silicon	ae2:blasting/silicon_from_certus_quartz_dust	ae2:certus_quartz_dust minecraft:blast_furnace minecraft:coal
 ae2:printed_silicon	ae2:inscriber/silicon_print	ae2:silicon_press ae2:silicon ae2:inscriber env:fe
 ae2:engineering_processor	ae2:inscriber/engineering_processor	ae2:printed_engineering_processor minecraft:redstone ae2:printed_silicon ae2:inscriber env:fe
 meridian:chip	meridian:chip	meridian:matrix ae2:engineering_processor meridian:coil ae2:inscriber env:fe
 ae2:quartz_fiber	ae2:network/parts/quartz_fiber_part	minecraft:glass ae2:certus_quartz_dust minecraft:crafting_table
 ae2:fluix_glass_cable	ae2:network/cables/glass_fluix	ae2:quartz_fiber ae2:fluix_crystal ae2:fluix_crystal
-ae2:drive	ae2:network/blocks/storage_drive	minecraft:iron_ingot ae2:engineering_processor ae2:fluix_glass_cable minecraft:crafting_table
+ae2:drive	ae2:network/blocks/storage_drive	minecraft:iron_ingot ae2:engineering_processor ae2:fluix_glass_cable meridian:chip minecraft:crafting_table
 ae2:quartz_glass	ae2:decorative/quartz_glass	ae2:certus_quartz_dust minecraft:glass minecraft:crafting_table
 ae2:logic_processor_press	world/meteor	minecraft:iron_pickaxe
 ae2:printed_logic_processor	ae2:inscriber/logic_processor_print	ae2:logic_processor_press minecraft:gold_ingot ae2:inscriber env:fe
@@ -149,21 +160,20 @@ ae2:cell_component_1k	ae2:network/cells/item_storage_components_cell_1k_part	min
 ae2:item_storage_cell_1k	ae2:network/cells/item_storage_cell_1k	ae2:quartz_glass minecraft:redstone ae2:cell_component_1k minecraft:iron_ingot minecraft:copper_ingot minecraft:crafting_table
 appmek:chemical_cell_housing	appmek:chemical_cell_housing	mekanism:ingot_osmium ae2:quartz_glass minecraft:redstone minecraft:crafting_table
 appmek:chemical_storage_cell_1k	appmek:chemical_storage_cell_1k	appmek:chemical_cell_housing ae2:cell_component_1k
-minecraft:stone_button	minecraft:stone_button	minecraft:stone
-minecraft:clock	minecraft:clock	minecraft:gold_ingot minecraft:redstone minecraft:crafting_table
-ars_nouveau:arcane_pedestal	ars_nouveau:arcane_pedestal	ars_nouveau:sourcestone minecraft:gold_nugget ars_nouveau:source_gem minecraft:crafting_table
-minecraft:wheat	world/overworld	
-ars_nouveau:agronomic_sourcelink	ars_nouveau:agronomic_sourcelink	minecraft:gold_ingot minecraft:wheat ars_nouveau:source_gem minecraft:crafting_table
-minecraft:wheat_seeds	world/overworld	
-ars_nouveau:manipulation_essence	ars_nouveau:imbuement_manipulation_essence	minecraft:stone_button minecraft:redstone minecraft:clock ars_nouveau:source_gem ars_nouveau:arcane_pedestal ars_nouveau:imbuement_chamber ars_nouveau:source_jar ars_nouveau:agronomic_sourcelink minecraft:wheat_seeds
 ae2:item_cell_housing	ae2:network/cells/item_cell_housing	ae2:quartz_glass minecraft:redstone minecraft:iron_ingot minecraft:copper_ingot minecraft:crafting_table
 arseng:source_cell_housing	arseng:source_cell_housing	ars_nouveau:manipulation_essence ars_nouveau:manipulation_essence ars_nouveau:source_gem ars_nouveau:source_gem minecraft:gold_ingot minecraft:gold_ingot minecraft:gold_ingot minecraft:gold_ingot ae2:item_cell_housing ars_nouveau:enchanting_apparatus ars_nouveau:arcane_core ars_nouveau:arcane_pedestal
 arseng:source_storage_cell_1k	arseng:source_storage_cell_1k	arseng:source_cell_housing ae2:cell_component_1k
 minecraft:blaze_rod	world/nether	minecraft:obsidian minecraft:flint_and_steel
-minecraft:glowstone	minecraft:glowstone	minecraft:glowstone_dust
 aether:ambrosium_shard	world/sky	minecraft:glowstone minecraft:water_bucket minecraft:iron_pickaxe
-aether:zanite_gemstone	world/sky	minecraft:glowstone minecraft:water_bucket minecraft:iron_pickaxe
-meridian:lens	meridian:lens	aether:zanite_gemstone occultism:spirit_attuned_gem primalmagick:primalite_ingot meridian:coil minecraft:glass minecraft:crafting_table
+minecraft:light_weighted_pressure_plate	minecraft:light_weighted_pressure_plate	minecraft:gold_ingot
+immersiveengineering:plate_steel	immersiveengineering:crafting/plate_steel_hammering	mekanism:ingot_steel immersiveengineering:hammer
+immersiveengineering:component_steel	immersiveengineering:crafting/component_steel	minecraft:copper_ingot immersiveengineering:plate_steel minecraft:crafting_table
+industrialforegoing:machine_frame_pity	industrialforegoing:machine_frame_pity	minecraft:iron_ingot minecraft:redstone_block minecraft:oak_log meridian:chip immersiveengineering:component_steel minecraft:crafting_table
+industrialforegoing:fluid_extractor	industrialforegoing:fluid_extractor	minecraft:cobblestone minecraft:light_weighted_pressure_plate minecraft:iron_ingot industrialforegoing:machine_frame_pity minecraft:piston minecraft:crafting_table
+industrialforegoing:latex_processing_unit	industrialforegoing:latex_processing_unit	minecraft:bucket minecraft:furnace minecraft:redstone_block minecraft:iron_ingot industrialforegoing:machine_frame_pity minecraft:crafting_table
+industrialforegoing:dryrubber	world/latex	industrialforegoing:fluid_extractor industrialforegoing:latex_processing_unit minecraft:water_bucket minecraft:oak_log env:fe
+industrialforegoing:plastic	industrialforegoing:plastic	industrialforegoing:dryrubber minecraft:furnace minecraft:coal
+meridian:lens	meridian:lens	aether:zanite_gemstone occultism:spirit_attuned_gem primalmagick:primalite_ingot meridian:coil minecraft:glass industrialforegoing:plastic ae2:logic_processor minecraft:crafting_table
 minecraft:blaze_powder	minecraft:blaze_powder	minecraft:blaze_rod
 minecraft:ender_eye	minecraft:ender_eye	minecraft:ender_pearl minecraft:blaze_powder
 minecraft:glass_bottle	minecraft:glass_bottle	minecraft:glass minecraft:crafting_table
@@ -182,12 +192,6 @@ ars_nouveau:wilden_wing	world/wildens	ars_nouveau:ritual_brazier ars_nouveau:rit
 ars_nouveau:wilden_tribute	world/ritual	ars_nouveau:ritual_wilden_summon ars_nouveau:ritual_brazier ars_nouveau:wilden_horn ars_nouveau:wilden_spike ars_nouveau:wilden_wing minecraft:diamond_sword
 cataclysm:burning_ashes	world/arena	minecraft:blaze_rod minecraft:diamond_sword
 cataclysm:ignitium_ingot	world/ignis	cataclysm:burning_ashes minecraft:diamond_sword
-minecraft:light_weighted_pressure_plate	minecraft:light_weighted_pressure_plate	minecraft:gold_ingot
-industrialforegoing:machine_frame_pity	industrialforegoing:machine_frame_pity	minecraft:iron_ingot minecraft:redstone_block minecraft:oak_log minecraft:crafting_table
-industrialforegoing:fluid_extractor	industrialforegoing:fluid_extractor	minecraft:cobblestone minecraft:light_weighted_pressure_plate minecraft:iron_ingot industrialforegoing:machine_frame_pity minecraft:piston minecraft:crafting_table
-industrialforegoing:latex_processing_unit	industrialforegoing:latex_processing_unit	minecraft:bucket minecraft:furnace minecraft:redstone_block minecraft:iron_ingot industrialforegoing:machine_frame_pity minecraft:crafting_table
-industrialforegoing:dryrubber	world/latex	industrialforegoing:fluid_extractor industrialforegoing:latex_processing_unit minecraft:water_bucket minecraft:oak_log env:fe
-industrialforegoing:plastic	industrialforegoing:plastic	industrialforegoing:dryrubber minecraft:furnace minecraft:coal
 create:rose_quartz	create:crafting/materials/rose_quartz	minecraft:quartz minecraft:redstone minecraft:redstone minecraft:redstone minecraft:redstone minecraft:redstone minecraft:redstone minecraft:redstone minecraft:redstone minecraft:crafting_table
 create:polished_rose_quartz	createaddition:compat/mekanism/rose_quartz_enriching	create:rose_quartz mekanism:enrichment_chamber env:fe
 immersiveengineering:plate_iron	immersiveengineering:crafting/plate_iron_hammering	minecraft:iron_ingot immersiveengineering:hammer
@@ -203,10 +207,11 @@ create:empty_blaze_burner	create:crafting/kinetics/empty_blaze_burner	minecraft:
 create:blaze_burner	world/catch_blaze	create:empty_blaze_burner minecraft:blaze_rod
 create:brass_ingot	create:mixing/brass_ingot	minecraft:copper_ingot create:zinc_ingot create:mechanical_mixer create:basin env:rotation create:blaze_burner minecraft:blaze_rod
 create:brass_sheet	create:pressing/brass_ingot	create:brass_ingot create:mechanical_press env:rotation
+create:brass_hand	create:crafting/kinetics/brass_hand	create:andesite_alloy create:brass_sheet minecraft:crafting_table
+create:deployer	create:crafting/kinetics/deployer	create:electron_tube create:andesite_casing create:brass_hand minecraft:crafting_table
 create:large_cogwheel	create:crafting/kinetics/large_cogwheel_from_little	create:cogwheel minecraft:oak_planks
-create:precision_mechanism	meridian:precision	meridian:coil create:electron_tube create:brass_sheet create:cogwheel create:large_cogwheel minecraft:crafting_table
+create:precision_mechanism	meridian:precision	meridian:coil create:deployer create:mechanical_press env:rotation create:cogwheel create:large_cogwheel minecraft:iron_nugget
 powah:crystal_niotic	powah:energizing/niotic_crystal	minecraft:diamond powah:energizing_orb powah:energizing_rod_basic env:fe
-mekanism:crusher	mekanism:crusher	minecraft:lava_bucket mekanism:basic_control_circuit minecraft:redstone mekanism:steel_casing minecraft:crafting_table
 mekanism:dust_diamond	mekanism:processing/diamond/to_dust	minecraft:diamond mekanism:crusher env:fe
 mekanism:alloy_reinforced	mekanism:metallurgic_infusing/alloy/reinforced	mekanism:alloy_infused mekanism:dust_diamond mekanism:metallurgic_infuser env:fe
 mekanism:dust_obsidian	mekanism:crushing/obsidian_to_dust	minecraft:obsidian mekanism:crusher env:fe
@@ -215,7 +220,18 @@ mekanism:alloy_atomic	mekanism:metallurgic_infusing/alloy/atomic	mekanism:alloy_
 minecraft:soul_sand	world/nether	minecraft:obsidian minecraft:flint_and_steel
 minecraft:wither_skeleton_skull	world/nether	minecraft:obsidian minecraft:flint_and_steel
 minecraft:nether_star	world/wither	minecraft:soul_sand minecraft:wither_skeleton_skull minecraft:diamond_sword
-meridian:heart	meridian:heart	meridian:lens meridian:chip create:precision_mechanism industrialforegoing:plastic mekanism:alloy_atomic powah:crystal_niotic ars_nouveau:arcane_core ae2:fluix_crystal minecraft:nether_star minecraft:crafting_table
+minecraft:nether_brick	minecraft:nether_brick	minecraft:netherrack minecraft:furnace minecraft:coal
+industrialforegoing:machine_frame_simple	meridian:frame	meridian:chip industrialforegoing:machine_frame_pity industrialforegoing:plastic minecraft:nether_brick
+minecraft:ancient_debris	world/nether	minecraft:obsidian minecraft:flint_and_steel
+minecraft:netherite_scrap	minecraft:netherite_scrap_from_blasting	minecraft:ancient_debris minecraft:blast_furnace minecraft:coal
+industrialforegoing:diamond_gear	industrialforegoing:diamond_gear	minecraft:diamond minecraft:crafting_table
+industrialforegoing:gold_gear	industrialforegoing:gold_gear	minecraft:gold_ingot minecraft:crafting_table
+industrialforegoing:mob_slaughter_factory	industrialforegoing:mob_slaughter_factory	minecraft:iron_axe industrialforegoing:gold_gear industrialforegoing:machine_frame_pity industrialforegoing:plastic minecraft:redstone minecraft:iron_sword minecraft:crafting_table
+env:pink_slime	world/pink_slime	industrialforegoing:mob_slaughter_factory minecraft:iron_sword env:fe
+minecraft:chest	quark:building/crafting/chest_revert	quark:oak_chest
+industrialforegoing:dissolution_chamber	industrialforegoing:dissolution_chamber	minecraft:bucket minecraft:chest industrialforegoing:diamond_gear minecraft:gold_ingot industrialforegoing:machine_frame_pity industrialforegoing:plastic minecraft:crafting_table
+industrialforegoing:machine_frame_advanced	industrialforegoing:dissolution_chamber/advanced_machine_frame	industrialforegoing:plastic industrialforegoing:machine_frame_simple industrialforegoing:plastic minecraft:netherite_scrap minecraft:netherite_scrap minecraft:gold_ingot industrialforegoing:diamond_gear minecraft:gold_ingot env:pink_slime industrialforegoing:dissolution_chamber env:fe
+meridian:heart	meridian:heart	meridian:lens meridian:chip create:precision_mechanism industrialforegoing:machine_frame_advanced mekanism:alloy_atomic powah:crystal_niotic arseng:source_storage_cell_1k appmek:chemical_storage_cell_1k minecraft:nether_star minecraft:crafting_table
 powah:crystal_blazing	powah:energizing/blazing_crystal_2	minecraft:blaze_rod powah:energizing_orb powah:energizing_rod_basic env:fe
 powah:blazing_crystal_block	powah:crafting/blazing_crystal_block	powah:crystal_blazing powah:crystal_blazing powah:crystal_blazing powah:crystal_blazing powah:crystal_blazing powah:crystal_blazing powah:crystal_blazing powah:crystal_blazing powah:crystal_blazing minecraft:crafting_table
 powah:crystal_nitro	powah:energizing/nitro_crystal	minecraft:nether_star minecraft:redstone_block minecraft:redstone_block powah:blazing_crystal_block powah:energizing_orb powah:energizing_rod_basic env:fe
@@ -228,7 +244,7 @@ mekanism:electrolytic_core	mekanism:electrolytic_core	mekanism:dust_gold mekanis
 mekanism:electrolytic_separator	mekanism:electrolytic_separator	mekanism:electrolytic_core mekanism:alloy_infused minecraft:iron_ingot minecraft:redstone minecraft:crafting_table
 mekanism:raw_lead	world/mine	minecraft:iron_pickaxe
 mekanism:ingot_lead	mekanism:processing/lead/ingot/from_raw_blasting	mekanism:raw_lead minecraft:blast_furnace minecraft:coal
-mekanismgenerators:fission_reactor_casing	mekanismgenerators:fission_reactor/casing	mekanism:ingot_lead mekanism:steel_casing minecraft:crafting_table
+mekanismgenerators:fission_reactor_casing	mekanismgenerators:fission_reactor/casing	mekanism:ingot_lead mekanism:steel_casing meridian:chip minecraft:crafting_table
 mekanism:basic_chemical_tank	mekanism:chemical_tank/basic	minecraft:redstone mekanism:ingot_osmium minecraft:crafting_table
 mekanismgenerators:fission_fuel_assembly	mekanismgenerators:fission_reactor/fuel_assembly	mekanism:ingot_lead mekanism:ingot_steel mekanism:basic_chemical_tank minecraft:crafting_table
 minecraft:hay_block	minecraft:hay_block	minecraft:wheat minecraft:wheat minecraft:wheat minecraft:wheat minecraft:wheat minecraft:wheat minecraft:wheat minecraft:wheat minecraft:wheat minecraft:crafting_table
@@ -236,7 +252,7 @@ mekanism:block_bio_fuel	mekanism:crushing/biofuel/hay_block	minecraft:hay_block 
 mekanism:bio_fuel	mekanism:bio_fuel	mekanism:block_bio_fuel
 mekanism:hydrogen	mekanism:separator/water	minecraft:water_bucket mekanism:electrolytic_separator env:fe
 mekanism:dynamic_tank	mekanism:dynamic_tank	minecraft:bucket mekanism:ingot_steel minecraft:crafting_table
-mekanism:pressurized_reaction_chamber	mekanism:pressurized_reaction_chamber	mekanism:dynamic_tank mekanism:alloy_infused mekanism:basic_control_circuit mekanism:enrichment_chamber mekanism:ingot_steel mekanism:basic_chemical_tank minecraft:crafting_table
+mekanism:pressurized_reaction_chamber	mekanism:pressurized_reaction_chamber	mekanism:dynamic_tank mekanism:alloy_infused mekanism:basic_control_circuit mekanism:enrichment_chamber mekanism:ingot_steel mekanism:basic_chemical_tank industrialforegoing:plastic minecraft:crafting_table
 mekanism:substrate	mekanism:reaction/substrate/water_hydrogen	mekanism:bio_fuel mekanism:hydrogen minecraft:water_bucket mekanism:pressurized_reaction_chamber env:fe
 mekanism:oxygen	mekanism:separator/water	minecraft:water_bucket mekanism:electrolytic_separator env:fe
 mekanism:ethene	mekanism:reaction/substrate/water_hydrogen	mekanism:bio_fuel mekanism:hydrogen minecraft:water_bucket mekanism:pressurized_reaction_chamber env:fe
@@ -255,7 +271,7 @@ mekanism:block_raw_tin	mekanism:processing/tin/raw_storage_blocks/from_raw	mekan
 mekanism:dust_tin	mekanism:processing/tin/dust/from_raw_block	mekanism:block_raw_tin mekanism:enrichment_chamber env:fe
 mekanism:dust_bronze	mekanism:processing/bronze/dust/from_infusing	mekanism:dust_copper mekanism:dust_tin mekanism:metallurgic_infuser env:fe
 mekanism:ingot_bronze	mekanism:processing/bronze/ingot/from_dust_smelting	mekanism:dust_bronze minecraft:furnace minecraft:coal
-mekanism:solar_neutron_activator	mekanism:solar_neutron_activator	mekanism:hdpe_sheet mekanism:alloy_reinforced mekanism:elite_control_circuit mekanism:ingot_bronze mekanism:steel_casing minecraft:crafting_table
+mekanism:solar_neutron_activator	mekanism:solar_neutron_activator	mekanism:hdpe_sheet mekanism:alloy_reinforced mekanism:elite_control_circuit mekanism:ingot_bronze mekanism:steel_casing meridian:lens minecraft:crafting_table
 mekanism:fluorite_gem	world/mine	minecraft:iron_pickaxe
 mekanism:dust_fluorite	mekanism:processing/fluorite/to_dust	mekanism:fluorite_gem mekanism:crusher env:fe
 mekanismgenerators:fission_reactor_port	mekanismgenerators:fission_reactor/port	mekanism:elite_control_circuit mekanismgenerators:fission_reactor_casing minecraft:crafting_table
@@ -270,7 +286,7 @@ mekanism:chemical_infuser	mekanism:chemical_infuser	mekanism:alloy_infused mekan
 mekanism:sulfur_trioxide	mekanism:chemical_infusing/sulfur_trioxide	mekanism:oxygen mekanism:sulfur_dioxide mekanism:chemical_infuser env:fe
 mekanism:water_vapor	mekanism:rotary/water_vapor	minecraft:water_bucket mekanism:rotary_condensentrator env:fe
 mekanism:sulfuric_acid	mekanism:chemical_infusing/sulfuric_acid	mekanism:sulfur_trioxide mekanism:water_vapor mekanism:chemical_infuser env:fe
-mekanism:ultimate_control_circuit	meridian:ultimate	meridian:chip mekanism:elite_control_circuit mekanism:alloy_atomic
+mekanism:ultimate_control_circuit	mekanism:control_circuit/ultimate	mekanism:alloy_atomic mekanism:elite_control_circuit minecraft:crafting_table
 mekanism:osmium_compressor	mekanism:osmium_compressor	mekanism:alloy_infused minecraft:bucket mekanism:advanced_control_circuit mekanism:steel_casing minecraft:crafting_table
 mekanism:ingot_refined_obsidian	mekanism:processing/refined_obsidian/ingot/from_dust	mekanism:dust_refined_obsidian mekanism:ingot_osmium mekanism:osmium_compressor env:fe
 mekanism:chemical_dissolution_chamber	mekanism:chemical_dissolution_chamber	mekanism:ultimate_control_circuit mekanism:ingot_refined_obsidian mekanism:basic_chemical_tank mekanism:steel_casing minecraft:crafting_table
@@ -288,20 +304,15 @@ mekanism:nuclear_waste	world/fission	mekanismgenerators:fission_reactor_casing m
 mekanism:polonium	mekanism:processing/lategame/polonium	mekanism:nuclear_waste mekanism:solar_neutron_activator
 mekanism:pellet_polonium	mekanism:processing/lategame/polonium_pellet/from_reaction	mekanism:dust_fluorite mekanism:polonium minecraft:water_bucket mekanism:pressurized_reaction_chamber env:fe
 meridian:crown	meridian:crown	meridian:heart mekanism:pellet_polonium cataclysm:ignitium_ingot minecraft:dragon_breath ars_nouveau:wilden_tribute powah:crystal_nitro powah:energizing_orb powah:energizing_rod_basic env:fe
-minecraft:ancient_debris	world/nether	minecraft:obsidian minecraft:flint_and_steel
-minecraft:netherite_scrap	minecraft:netherite_scrap_from_blasting	minecraft:ancient_debris minecraft:blast_furnace minecraft:coal
 minecraft:netherite_ingot	minecraft:netherite_ingot	minecraft:netherite_scrap minecraft:netherite_scrap minecraft:netherite_scrap minecraft:netherite_scrap minecraft:gold_ingot minecraft:gold_ingot minecraft:gold_ingot minecraft:gold_ingot minecraft:crafting_table
 minecraft:netherite_block	minecraft:netherite_block	minecraft:netherite_ingot minecraft:crafting_table
 mekanism:pellet_antimatter	meridian:antimatter	meridian:crown mekanism:pellet_polonium mekanism:pellet_polonium minecraft:netherite_block
-immersiveengineering:plate_steel	immersiveengineering:crafting/plate_steel_hammering	mekanism:ingot_steel immersiveengineering:hammer
-immersiveengineering:component_steel	immersiveengineering:crafting/component_steel	minecraft:copper_ingot immersiveengineering:plate_steel minecraft:crafting_table
 immersiveengineering:raw_silver	world/mine	minecraft:iron_pickaxe
 immersiveengineering:ingot_silver	immersiveengineering:smelting/ingot_silver_from_blasting3	immersiveengineering:raw_silver minecraft:blast_furnace minecraft:coal
 minecraft:ink_sac	world/overworld	
 occultism:book_of_binding_bound_foliot	world/binding_foliot	minecraft:book minecraft:ink_sac env:spirit
 env:foliot	occultism:ritual/summon_foliot_crusher	minecraft:iron_ingot minecraft:gold_ingot minecraft:copper_ingot immersiveengineering:ingot_silver occultism:book_of_binding_bound_foliot env:spirit
 occultism:amethyst_dust	occultism:crushing/amethyst_dust_from_gem	minecraft:amethyst_shard env:foliot
-minecraft:nether_brick	minecraft:nether_brick	minecraft:netherrack minecraft:furnace minecraft:coal
 minecraft:ghast_tear	world/nether	minecraft:obsidian minecraft:flint_and_steel
 minecraft:end_crystal	minecraft:end_crystal	minecraft:ender_eye minecraft:glass minecraft:ghast_tear minecraft:crafting_table
 minecraft:dragon_head	world/end	minecraft:ender_eye minecraft:glass_bottle minecraft:diamond_sword minecraft:bow

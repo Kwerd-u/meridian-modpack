@@ -9,6 +9,244 @@
 	quest_links: [ ]
 	quests: [
 		{
+			dependencies: ["4100000000000458"]
+			id: "42B65A0768861889"
+			rewards: [{
+				count: 2
+				id: "42C90A7509D36F45"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42C975CD19AAB1D3"
+				item: { count: 1, id: "farmersdelight:cutting_board" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42B65A0768861889"]
+			id: "42AD92416B1CE98A"
+			rewards: [{
+				count: 2
+				id: "424F47CA9F7043A2"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42BCF458B6A78288"
+				item: { count: 1, id: "farmersdelight:iron_knife" }
+				type: "item"
+			}]
+			x: 2.7d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42AD92416B1CE98A"]
+			id: "422946CB86AECB06"
+			rewards: [{
+				count: 2
+				id: "42DE2C199BD5FA74"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42FC6F45DA3A22BC"
+				item: { count: 1, id: "farmersdelight:stove" }
+				type: "item"
+			}]
+			x: 5.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["422946CB86AECB06"]
+			id: "420466202598B1E8"
+			rewards: [{
+				count: 2
+				id: "424F82BDAD84FA1F"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42F5FE716DE2B78E"
+				item: { count: 1, id: "farmersdelight:skillet" }
+				type: "item"
+			}]
+			x: 8.1d
+			y: 0.0d
+		}
+		{
+			dependencies: ["420466202598B1E8"]
+			id: "4241C7AE954AA539"
+			rewards: [{
+				count: 2
+				id: "422DBCF6E46D9D25"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "420AF4D59EE57359"
+				item: { count: 1, id: "farmersdelight:rich_soil" }
+				type: "item"
+			}]
+			x: 10.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4100000000000458"]
+			id: "4295F23D5BD4B347"
+			rewards: [{
+				count: 2
+				id: "42C5DACE5515E56F"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42B0C50152026D60"
+				item: { count: 1, id: "cookingforblockheads:cooking_table" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 3.2d
+		}
+		{
+			dependencies: ["4295F23D5BD4B347"]
+			id: "42AC266AF25A9E99"
+			rewards: [{
+				count: 2
+				id: "42E67C4E65EB376B"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42D34D2784A559BC"
+				item: { count: 1, id: "cookingforblockheads:sink" }
+				type: "item"
+			}]
+			x: 2.7d
+			y: 3.2d
+		}
+		{
+			dependencies: ["4100000000000450"]
+			id: "42578412C3CE202D"
+			rewards: [{
+				count: 2
+				id: "42D1829A54AB8BAE"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42987366B7E91F95"
+				item: { count: 1, id: "farmingforblockheads:market" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 6.4d
+		}
+		{
+			dependencies: ["42578412C3CE202D"]
+			id: "427F9BA1E5B0368A"
+			rewards: [{
+				count: 2
+				id: "42934E5ABE688DCA"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42229C68EB1F3F7D"
+				item: { count: 1, id: "farmingforblockheads:feeding_trough" }
+				type: "item"
+			}]
+			x: 2.7d
+			y: 6.4d
+		}
+		{
+			dependencies: ["4100000000000454"]
+			id: "420D9B30B81D4FE0"
+			rewards: [{
+				count: 2
+				id: "42D0CBB0B330E4B6"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42639B53F5C40FFA"
+				item: { count: 1, id: "comforts:sleeping_bag_white" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 9.6d
+		}
+		{
+			dependencies: ["420D9B30B81D4FE0"]
+			id: "422DCDB26DDE2077"
+			rewards: [{
+				count: 2
+				id: "42D2E46453CF7A5C"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42A16F250413D806"
+				item: { count: 1, id: "comforts:hammock_white" }
+				type: "item"
+			}]
+			x: 2.7d
+			y: 9.6d
+		}
+		{
+			dependencies: ["4100000000000450"]
+			id: "4100000000000470"
+			rewards: [{
+				count: 3
+				id: "4100000000000472"
+				item: { count: 1, id: "minecraft:emerald" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000000471"
+				item: { count: 1, id: "waystones:waystone" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 12.8d
+		}
+		{
+			dependencies: ["4100000000000470"]
+			id: "42426FEF50D0B6D5"
+			rewards: [{
+				count: 2
+				id: "42F4AABD6EEA2595"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42B5E7D46A460F8F"
+				item: { count: 1, id: "waystones:warp_scroll" }
+				type: "item"
+			}]
+			x: 2.7d
+			y: 12.8d
+		}
+		{
+			dependencies: ["4100000000000450"]
+			id: "424080741E4D1931"
+			rewards: [{
+				count: 2
+				id: "420AE13B34472992"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42EC29D66334CFCE"
+				item: { count: 1, id: "architectural_building_wand:redstone_building_wand" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 16.0d
+		}
+		{
 			dependencies: ["410000000000044C"]
 			id: "42CA6D404575C6E2"
 			rewards: [{
@@ -23,7 +261,7 @@
 				type: "item"
 			}]
 			x: 0.0d
-			y: 0.0d
+			y: 19.2d
 		}
 		{
 			dependencies: ["42CA6D404575C6E2"]
@@ -39,11 +277,11 @@
 				item: { count: 1, id: "minecraft:iron_pickaxe" }
 				type: "item"
 			}]
-			x: 2.5d
-			y: 0.0d
+			x: 2.7d
+			y: 19.2d
 		}
 		{
-			dependencies: ["42CA6D404575C6E2"]
+			dependencies: ["42FC5FD62986C16C"]
 			id: "42C3735C04C1B180"
 			rewards: [{
 				count: 2
@@ -56,11 +294,11 @@
 				item: { count: 1, id: "minecraft:glass" }
 				type: "item"
 			}]
-			x: 2.5d
-			y: 2.5d
+			x: 5.4d
+			y: 19.2d
 		}
 		{
-			dependencies: ["410000000000044C"]
+			dependencies: ["42C3735C04C1B180"]
 			id: "4271C26621C45341"
 			rewards: [{
 				count: 2
@@ -73,11 +311,11 @@
 				item: { count: 1, id: "minecraft:stick" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 2.5d
+			x: 8.1d
+			y: 19.2d
 		}
 		{
-			dependencies: ["42CA6D404575C6E2"]
+			dependencies: ["410000000000044C"]
 			id: "42D0BCDD3D3D651D"
 			rewards: [{
 				count: 2
@@ -90,8 +328,8 @@
 				item: { count: 1, id: "minecraft:chest" }
 				type: "item"
 			}]
-			x: 2.5d
-			y: -5.0d
+			x: 0.0d
+			y: 22.4d
 		}
 		{
 			dependencies: ["42D0BCDD3D3D651D"]
@@ -107,11 +345,11 @@
 				item: { count: 1, id: "minecraft:crafting_table" }
 				type: "item"
 			}]
-			x: 5.0d
-			y: 0.0d
+			x: 2.7d
+			y: 22.4d
 		}
 		{
-			dependencies: ["42D0BCDD3D3D651D"]
+			dependencies: ["420E130F408641E9"]
 			id: "429F2C6E9822EB02"
 			rewards: [{
 				count: 2
@@ -124,8 +362,8 @@
 				item: { count: 1, id: "minecraft:barrel" }
 				type: "item"
 			}]
-			x: 5.0d
-			y: 2.5d
+			x: 5.4d
+			y: 22.4d
 		}
 		{
 			dependencies: ["410000000000044C"]
@@ -142,7 +380,7 @@
 				type: "item"
 			}]
 			x: 0.0d
-			y: -5.0d
+			y: 25.6d
 		}
 		{
 			dependencies: ["4298786F14262025"]
@@ -158,8 +396,8 @@
 				item: { count: 1, id: "minecraft:compass" }
 				type: "item"
 			}]
-			x: 2.5d
-			y: 5.0d
+			x: 2.7d
+			y: 25.6d
 		}
 		{
 			dependencies: ["427546527282D721"]
@@ -175,11 +413,11 @@
 				item: { count: 1, id: "minecraft:map" }
 				type: "item"
 			}]
-			x: 5.0d
-			y: -5.0d
+			x: 5.4d
+			y: 25.6d
 		}
 		{
-			dependencies: ["4100000000000450"]
+			dependencies: ["410000000000044C"]
 			id: "42C47190B6878F93"
 			rewards: [{
 				count: 2
@@ -193,10 +431,10 @@
 				type: "item"
 			}]
 			x: 0.0d
-			y: 5.0d
+			y: 28.8d
 		}
 		{
-			dependencies: ["410000000000044C"]
+			dependencies: ["42C47190B6878F93"]
 			id: "42A49E5F23034FEB"
 			rewards: [{
 				count: 2
@@ -209,11 +447,11 @@
 				item: { count: 1, id: "minecraft:apple" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: -7.5d
+			x: 2.7d
+			y: 28.8d
 		}
 		{
-			dependencies: ["410000000000044C"]
+			dependencies: ["42A49E5F23034FEB"]
 			id: "42F4DD829E715240"
 			rewards: [{
 				count: 2
@@ -226,11 +464,11 @@
 				item: { count: 1, id: "minecraft:bread" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 7.5d
+			x: 5.4d
+			y: 28.8d
 		}
 		{
-			dependencies: ["4100000000000450"]
+			dependencies: ["42F4DD829E715240"]
 			id: "42E4BF8225674ED9"
 			rewards: [{
 				count: 2
@@ -243,8 +481,8 @@
 				item: { count: 1, id: "minecraft:enchanted_book" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: -10.0d
+			x: 8.1d
+			y: 28.8d
 		}
 	]
 }

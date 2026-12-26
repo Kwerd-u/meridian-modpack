@@ -26,6 +26,23 @@
 			y: 0.0d
 		}
 		{
+			dependencies: ["429F331FC5172ED2"]
+			id: "42D554EFE6225B4A"
+			rewards: [{
+				count: 2
+				id: "424124955007EEB6"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "426269E598B888C1"
+				item: { count: 1, id: "supplementaries:pulley_block" }
+				type: "item"
+			}]
+			x: 2.7d
+			y: 0.0d
+		}
+		{
 			dependencies: ["4100000000000458"]
 			id: "422610C0751F4A29"
 			rewards: [{
@@ -40,7 +57,24 @@
 				type: "item"
 			}]
 			x: 0.0d
-			y: 2.5d
+			y: 3.2d
+		}
+		{
+			dependencies: ["422610C0751F4A29"]
+			id: "4240E25A062CAEE2"
+			rewards: [{
+				count: 2
+				id: "4201FD5C79330CF7"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "421D7064EB3BB29D"
+				item: { count: 1, id: "supplementaries:faucet" }
+				type: "item"
+			}]
+			x: 2.7d
+			y: 3.2d
 		}
 		{
 			dependencies: ["4100000000000454"]
@@ -57,44 +91,10 @@
 				type: "item"
 			}]
 			x: 0.0d
-			y: -5.0d
+			y: 6.4d
 		}
 		{
-			dependencies: ["422610C0751F4A29"]
-			id: "4240E25A062CAEE2"
-			rewards: [{
-				count: 2
-				id: "4201FD5C79330CF7"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "421D7064EB3BB29D"
-				item: { count: 1, id: "supplementaries:faucet" }
-				type: "item"
-			}]
-			x: 2.5d
-			y: 0.0d
-		}
-		{
-			dependencies: ["429F331FC5172ED2"]
-			id: "42D554EFE6225B4A"
-			rewards: [{
-				count: 2
-				id: "424124955007EEB6"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "426269E598B888C1"
-				item: { count: 1, id: "supplementaries:pulley_block" }
-				type: "item"
-			}]
-			x: 2.5d
-			y: 2.5d
-		}
-		{
-			dependencies: ["4100000000000450"]
+			dependencies: ["4217C1022B874DA8"]
 			id: "42E259559804A15C"
 			rewards: [{
 				count: 2
@@ -107,8 +107,8 @@
 				item: { count: 1, id: "supplementaries:wind_vane" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 5.0d
+			x: 2.7d
+			y: 6.4d
 		}
 		{
 			dependencies: ["4100000000000450"]
@@ -125,7 +125,7 @@
 				type: "item"
 			}]
 			x: 0.0d
-			y: -7.5d
+			y: 9.6d
 		}
 		{
 			dependencies: ["428B3A4411D7A2C6"]
@@ -141,11 +141,11 @@
 				item: { count: 1, id: "quark:chute" }
 				type: "item"
 			}]
-			x: 2.5d
-			y: -5.0d
+			x: 2.7d
+			y: 9.6d
 		}
 		{
-			dependencies: ["4100000000000450"]
+			dependencies: ["42B7F973C1D62AE5"]
 			id: "4217D4BD4D18D083"
 			rewards: [{
 				count: 2
@@ -158,11 +158,11 @@
 				item: { count: 1, id: "quark:ender_watcher" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 7.5d
+			x: 5.4d
+			y: 9.6d
 		}
 		{
-			dependencies: ["42B65A0768861889"]
+			dependencies: ["4217D4BD4D18D083"]
 			id: "42BF32A068EAA4A6"
 			rewards: [{
 				count: 2
@@ -175,11 +175,11 @@
 				item: { count: 1, id: "quark:seed_pouch" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: -10.0d
+			x: 8.1d
+			y: 9.6d
 		}
 		{
-			dependencies: ["4100000000000450"]
+			dependencies: ["4100000000000834"]
 			id: "428C63D607C2ADCB"
 			rewards: [{
 				count: 2
@@ -193,10 +193,10 @@
 				type: "item"
 			}]
 			x: 0.0d
-			y: 10.0d
+			y: 12.8d
 		}
 		{
-			dependencies: ["4100000000000450"]
+			dependencies: ["428C63D607C2ADCB"]
 			id: "42E7612AD3775C61"
 			rewards: [{
 				count: 2
@@ -209,59 +209,8 @@
 				item: { count: 1, id: "mekanismadditions:red_balloon" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: -12.5d
-		}
-		{
-			dependencies: ["426DB2E5F9041295"]
-			id: "424531F1E523543E"
-			rewards: [{
-				count: 2
-				id: "424EC31AE36B5823"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "428C61396B13CF0D"
-				item: { count: 1, id: "dmr:dragon_whistle.red" }
-				type: "item"
-			}]
-			x: 0.0d
-			y: 12.5d
-		}
-		{
-			dependencies: ["42603F78F54F4844"]
-			id: "4275F7574AA3B08E"
-			rewards: [{
-				count: 2
-				id: "4295810C87E2D5C5"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "42658BB13222C503"
-				item: { count: 1, id: "monsterplus:crystal_shard" }
-				type: "item"
-			}]
-			x: 0.0d
-			y: -15.0d
-		}
-		{
-			dependencies: ["4256B4D8071560A2"]
-			id: "424170F2B1B3868B"
-			rewards: [{
-				count: 2
-				id: "42D20163B17C43D7"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "42AF6C80E608B63B"
-				item: { count: 1, id: "biomesoplenty:barley" }
-				type: "item"
-			}]
-			x: 0.0d
-			y: 15.0d
+			x: 2.7d
+			y: 12.8d
 		}
 	]
 }

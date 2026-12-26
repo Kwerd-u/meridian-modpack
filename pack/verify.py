@@ -49,8 +49,7 @@ def parse_snbt(text):
     return result
 
 def verify_offline():
-    names,lang,expected=guides.original()
-    guides.supplemental(names,lang,expected)
+    names,lang,chapters_plan,expected,main=guides.build()
     contract=json.loads((ROOT/'pack/qa-quests.json').read_text(encoding='utf-8'))
     check(contract==expected,'generated QA contract stale (run python pack/guides.py)')
     actual={};seen=set();coords=set();chapters={}
@@ -68,13 +67,22 @@ def verify_offline():
             t=q['tasks'][0];r=q['rewards'][0];unique(t['id']);unique(r['id'])
             check(t['type']==r['type']=='item',f'non-item contract {i}')
             check(t['item']['count']==r['item']['count']==1,f'invalid stack {i}')
-            actual[i]={'id':i,'chapter':ch,'deps':q.get('dependencies',[]),'task':t['id'],'item':t['item']['id'],
+            actual[i]={'id':i,'chapter':ch,'deps':q.get('dependencies',[]),'task':t['id'],'item':t['item']['id'], 'x':q['x'],'y':q['y'],
                 'reward':r['id'],'reward_item':r['item']['id'],'reward_count':r.get('count',1)}
     check(len(actual)==len(contract),'quest count mismatch')
     for q in contract:
         a=actual.get(q['id'])
-        check(a=={k:q[k] for k in ('id','chapter','deps','task','item','reward','reward_item','reward_count')},f'quest mismatch {q["key"]}')
-    check(len([q for q in contract if q['chapter']<=7])==66,'legacy IDs lost')
+        check(a=={k:q[k] for k in ('id','chapter','deps','task','item','reward','reward_item','reward_count','x','y')},f'quest mismatch {q["key"]}')
+    check(set(names.values())<=set(actual) and len(names)==66,'legacy IDs lost')
+    main_ids=[q['id'] for q in contract if q['track']=='main']
+    check(len(main_ids)==len(main),'main route size')
+    for i,qi in enumerate(main_ids):check(actual[qi]['deps']==([main_ids[i-1]] if i else []),'main route is not continuous')
+    for q in contract:
+        for dep in q['deps']:
+            prev=actual[dep]
+            if prev['chapter']==q['chapter']:
+                dx=abs(prev['x']-q['x']);dy=abs(prev['y']-q['y'])
+                check((dx==0 and abs(dy-3.2)<1e-6) or (dy==0 and abs(dx-2.7)<1e-6),'non-adjacent/crossing visible edge '+q['key'])
     check(sum(not q['deps'] for q in contract)==1,'unexpected roots')
     done=set()
     while len(done)<len(actual):
@@ -93,7 +101,7 @@ def verify_offline():
             check(re.fullmatch(r'[a-z0-9_.-]+:[a-z0-9_./-]+',i),f'invalid item id {i}')
             check(i.startswith(('minecraft:','meridian:')) or i in items or f'"{i}"' in recipes or re.search(r'(?:\t|,)'+re.escape(i)+r'(?:,|\n)',tags),f'no snapshot evidence {i}')
     return {'status':'PASS','chapters':len(chapters),'quests':len(actual),'new_quests':len(actual)-66,'ids':len(seen),
-        'dependencies':sum(len(q['deps']) for q in contract),'legacy_quests':66,'runtime':'NOT_RUN'}
+        'dependencies':sum(len(q['deps']) for q in contract),'legacy_quests':66,'main_quests':len(main),'practice_quests':len(contract)-len(main),'runtime':'NOT_RUN'}
 
 def parse_runtime(report_dir):
     """Only the current token's report counts; missing/duplicate assertions fail."""
@@ -102,7 +110,7 @@ def parse_runtime(report_dir):
     check(re.fullmatch(r'MeridianQA-[a-f0-9]{32}',run),'bad run id')
     lines=(report_dir/'events.tsv').read_text(encoding='utf-8').splitlines()
     check(lines and lines[0]==f'{run}\tSTART','missing current run start')
-    seen=set();recipes=set();grids=set();processes=set();failed=[];finish=None;auto_finish=None;manual={};localization_event=None;blocked={}
+    seen=set();recipes=set();grids=set();processes=set();failed=[];finish=None;auto_finish=None;manual={};localization_event=None;blocked={};gates=set();removed=set()
     for line in lines[1:]:
         fields=line.split('\t')
         check(fields[0]==run,'other run in report');kind=fields[1]
@@ -125,6 +133,12 @@ def parse_runtime(report_dir):
             processes.add(fields[2])
         elif kind=='LOCALIZATION':
             check(localization_event is None,'duplicate localization check');localization_event=fields
+        elif kind=='GATE':
+            check(len(fields)==3 and fields[2] in expected.get('expert_gates',{}) and fields[2] not in gates,'invalid gate assertion')
+            gates.add(fields[2])
+        elif kind=='REMOVED':
+            check(len(fields)==3 and fields[2] in expected.get('removed_recipes',[]) and fields[2] not in removed,'invalid removed assertion')
+            removed.add(fields[2])
         elif kind=='BLOCKED':
             check(len(fields)==4 and fields[2] in expected['quests'] and fields[2] not in blocked and fields[2] not in seen,'invalid blocked quest')
             blocked[fields[2]]=fields[3].split(',') if fields[3] else []
@@ -165,10 +179,10 @@ def parse_runtime(report_dir):
             localization={'status':'FAIL','reason':str(exc)}
             failed.append('localization report: '+str(exc))
     kinds=Counter(line.split('\t')[1] for line in lines)
-    ok=not failed and not blocked and seen==set(expected['quests']) and recipes==set(expected['recipes']) and grids==set(expected["grid"]) and processes==set(expected.get("processes",{})) and finish==auto_finish==len(seen) and all(kinds[k]==1 for k in ('STRUCTURE','NEGATIVE','LOCALIZATION'))
+    ok=not failed and not blocked and seen==set(expected['quests']) and recipes==set(expected['recipes']) and grids==set(expected["grid"]) and processes==set(expected.get("processes",{})) and gates==set(expected.get("expert_gates",{})) and removed==set(expected.get("removed_recipes",[])) and finish==auto_finish==len(seen) and all(kinds[k]==1 for k in ('STRUCTURE','NEGATIVE','LOCALIZATION'))
     manual_ok=len(manual)==3 and all(v=='PASS' for v in manual.values())
     status='PASS' if ok and manual_ok else 'NEEDS_MANUAL' if ok and not any(v=='FAIL' for v in manual.values()) else 'FAIL'
-    return {'status':status,'automatic':'PASS' if ok else 'FAIL','localization':localization,'manual':manual,'process_passed':len(processes),'process_expected':len(expected.get('processes',{})),'grid_passed':len(grids),'grid_expected':len(expected['grid']),
+    return {'status':status,'automatic':'PASS' if ok else 'FAIL','localization':localization,'manual':manual,'expert_gates_passed':len(gates),'expert_gates_expected':len(expected.get('expert_gates',{})),'removed_recipes_passed':len(removed),'removed_recipes_expected':len(expected.get('removed_recipes',[])),'process_passed':len(processes),'process_expected':len(expected.get('processes',{})),'grid_passed':len(grids),'grid_expected':len(expected['grid']),
         'unmodelled_routes':expected.get('unmodelled_routes',[]),'blocked_quests':[{ 'id':i,'key':expected['quests'][i].get('key',i),'dependencies':d} for i,d in blocked.items()],'quests_passed':len(seen),'quests_expected':len(expected['quests']),
         'recipes_passed':len(recipes),'recipes_expected':len(expected['recipes']),'failures':failed,
         'manual_required':['визуальные стрелки и книга','практическая работа машин, не только совпадение рецепта','проверка качества перевода в интерфейсах']}

@@ -1,0 +1,42 @@
+import json,tempfile,unittest
+from pathlib import Path
+from unittest.mock import patch
+import publish_qa as pub
+RUN='MeridianQA-'+'a'*32
+URL='https://github.com/Kwerd-u/meridian-modpack/issues/123'
+TITLE='[Meridian QA] '+RUN
+class Publish(unittest.TestCase):
+    def fixture(self,d):
+        (d/'run-id.txt').write_text(RUN)
+        (d/'expected.json').write_text(json.dumps({'source_commit':'a'*40}))
+        (d/'report.json').write_text(json.dumps({'status':'FAIL','automatic':'FAIL','quests_passed':319,'quests_expected':320,
+            'failures':['grid expected wrong output','file C:\\Users\\example\\private.txt','ghp_SECRET']}))
+    def test_publishes_once(self):
+        with tempfile.TemporaryDirectory() as t:
+            d=Path(t);self.fixture(d)
+            with patch('publish_qa.gh',side_effect=[json.dumps({'nameWithOwner':pub.REPO,'isPrivate':True}),'[]',URL]) as gh:
+                self.assertEqual(pub.publish(d),URL)
+                self.assertEqual(pub.publish(d),URL)
+                self.assertEqual(gh.call_count,3)
+            body=(d/'issue-body.md').read_text()
+            self.assertNotIn('private.txt',body);self.assertNotIn('ghp_SECRET',body)
+            self.assertIn('319',body)
+    def test_public_repo_refused(self):
+        with tempfile.TemporaryDirectory() as t:
+            d=Path(t);self.fixture(d)
+            with patch('publish_qa.gh',return_value=json.dumps({'nameWithOwner':pub.REPO,'isPrivate':False})) as gh:
+                with self.assertRaises(RuntimeError):pub.publish(d)
+                self.assertEqual(gh.call_count,1)
+    def test_uncertain_post_recovers_without_duplicate(self):
+        with tempfile.TemporaryDirectory() as t:
+            d=Path(t);self.fixture(d)
+            repo=json.dumps({'nameWithOwner':pub.REPO,'isPrivate':True})
+            with patch('publish_qa.gh',side_effect=[repo,'[]',RuntimeError('timeout')]):
+                with self.assertRaises(RuntimeError):pub.publish(d)
+            self.assertEqual(json.loads((d/'publication.json').read_text())['status'],'pending')
+            with patch('publish_qa.gh',side_effect=[repo,'[]']) as gh:
+                with self.assertRaises(RuntimeError):pub.publish(d)
+                self.assertEqual(gh.call_count,2)
+            with patch('publish_qa.gh',side_effect=[repo,json.dumps([{'title':TITLE,'url':URL}])]) as gh:
+                self.assertEqual(pub.publish(d),URL);self.assertEqual(gh.call_count,2)
+if __name__=='__main__':unittest.main()

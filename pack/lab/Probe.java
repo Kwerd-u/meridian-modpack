@@ -43,9 +43,9 @@ public final class Probe {
     private String current="";
     private final Set<String> passed=new HashSet<>(), invalid=new HashSet<>();
     private static final String[] MANUAL={
-        "Откройте инвентарь и панель быстрого доступа. Фиолетовых стрелок на слотах нет; обычная сортировка/автопополнение не отключены.",
-        "Откройте книгу квестов (O/Щ), перейдите в главы Create, Mekanism и AE2. Проверьте читаемость, расположение и переходы; откройте JEI и несколько подсказок Ponder.",
-        "Откройте руководства AE2/IE и страницу предметов Primal Magick. Проверяйте только качество русской речи, правильность отображения и отсутствие битого форматирования. Ключи уже сравнили автоматически."
+        "Откройте книгу квестов (O/Щ), главы I, V, VII и XII: основной маршрут должен быть ясной змейкой без пересечений, практикумы — отдельными рядами. Проверьте подписи этапов и переходы.",
+        "В JEI откройте механизм точности Create: единственный рецепт — сборка от катушки Меридиана, пять циклов, два результата. Проверьте новые рецепты теплового генератора, МЭ-накопителя и сердца; карта должна вести к их материалам.",
+        "Откройте руководства и несколько подсказок русских модов; проверьте читаемость и форматирование. Откройте инвентарь: фиолетовых стрелок нет, автопополнение не отключено."
     };
     public Probe(){
         if(!Files.isRegularFile(MARKER))return;
@@ -202,6 +202,16 @@ public final class Probe {
                         require(r instanceof owmii.powah.block.energizing.EnergizingRecipe p
                                 && p.getEnergy()==spec.get("energy").getAsLong(),"orb energy mismatch");
                         result=((Recipe)r).assemble(input,access);
+                    }else if(type.equals("create:sequenced_assembly")){
+                        // The live Create codec proves registration, input, 5 loops, deployer
+                        // stages and exact deterministic output; it does not simulate a real belt.
+                        var encoded=Recipe.CODEC.encodeStart(access.createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE),r)
+                                .getOrThrow().getAsJsonObject();
+                        for(String field:List.of("type","ingredient","transitional_item","sequence","loops"))
+                            require(Objects.equals(encoded.get(field),spec.get(field)),"sequence field differs "+field);
+                        var results=encoded.getAsJsonArray("results");require(results.size()==1,"sequence must have one deterministic result");
+                        var out=results.get(0).getAsJsonObject();
+                        result=stack(out.get("id").getAsString());result.setCount(out.has("count")?out.get("count").getAsInt():1);
                     }else if(type.equals("create:pressing")||type.equals("mekanism:enriching")){
                         var i=type.equals("create:pressing")?spec.getAsJsonArray("ingredients").get(0).getAsJsonObject():spec.getAsJsonObject("input");
                         var st=stack(i.get("item").getAsString());
@@ -226,6 +236,8 @@ public final class Probe {
                     var input=CraftingInput.of(3,3,cells);
                     var hit=rm.getRecipeFor(RecipeType.CRAFTING,input,level).orElseThrow();
                     var result=hit.value().assemble(input,access);
+                    if(expected.getAsJsonObject("expert_gates").has(name))
+                        require(hit.id().toString().equals(name),"expert gate selected "+hit.id()+" instead of "+name);
                     require(id(result).equals(spec.get("item").getAsString())&&result.getCount()==spec.get("count").getAsInt(),"grid result: selected "+hit.id()+" -> "+id(result)+" x"+result.getCount()+", expected "+spec.get("item").getAsString()+" x"+spec.get("count").getAsInt());
                     record("GRID",name,id(result),Integer.toString(result.getCount()));
                 }catch(Throwable t){record("FAIL","grid "+name+": "+t);}
@@ -244,6 +256,39 @@ public final class Probe {
                     require(id(result).equals(spec.get("item").getAsString())&&result.getCount()==spec.get("count").getAsInt(),"process output mismatch: selected "+hit.id()+" -> "+id(result)+" x"+result.getCount()+", expected "+spec.get("item").getAsString()+" x"+spec.get("count").getAsInt());
                     record("PROCESS",name,id(result),Integer.toString(result.getCount()));
                 }catch(Throwable t){record("FAIL","process "+name+": "+t);}
+            }
+            for(var entry:expected.getAsJsonObject("expert_gates").entrySet()){
+                String name=entry.getKey();
+                try{
+                    var spec=entry.getValue().getAsJsonObject();String kind=spec.get("kind").getAsString();
+                    String target=spec.get("item").getAsString();
+                    if(kind.equals("old_grid")){
+                        var cells=new ArrayList<ItemStack>();
+                        for(var v:spec.getAsJsonArray("slots")){
+                            String item=v.getAsString();cells.add(item.equals("minecraft:air")?ItemStack.EMPTY:stack(item));
+                        }
+                        var input=CraftingInput.of(3,3,cells);
+                        var hit=rm.getRecipeFor(RecipeType.CRAFTING,input,level);
+                        require(hit.isEmpty()||!id(hit.get().value().assemble(input,access)).equals(target),
+                                "old recipe still crafts "+target);
+                    }else if(kind.equals("old_orb")){
+                        var cells=new ArrayList<ItemStack>();cells.add(ItemStack.EMPTY);
+                        for(var v:spec.getAsJsonArray("inputs"))cells.add(stack(v.getAsString()));
+                        while(cells.size()<7)cells.add(ItemStack.EMPTY);
+                        RecipeInput input=new RecipeInput(){
+                            public int size(){return cells.size();}
+                            public ItemStack getItem(int i){return cells.get(i);}
+                        };
+                        var holder=rm.byKey(ResourceLocation.parse(name)).orElseThrow();
+                        require(!((Recipe)holder.value()).matches(input,level),"old orb recipe still matches");
+                    }else throw new IllegalStateException("unknown gate control "+kind);
+                    record("GATE",name);
+                }catch(Throwable t){record("FAIL","expert gate "+name+": "+t);}
+            }
+            for(var v:expected.getAsJsonArray("removed_recipes")){
+                String name=v.getAsString();
+                if(rm.byKey(ResourceLocation.parse(name)).isPresent())record("FAIL","removed recipe remains "+name);
+                else record("REMOVED",name);
             }
             serverReady=true;
         }catch(Throwable t){fail("server initialization: "+t);}

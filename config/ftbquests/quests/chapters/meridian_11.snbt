@@ -9,344 +9,158 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["4100000000000838", "410000000000084C"]
-			id: "426D1610D7C56469"
+			dependencies: ["4236BCAC0694F600"]
+			id: "41000000000013FC"
 			rewards: [{
-				count: 2
-				id: "42E943E70216DBCC"
-				item: { count: 1, id: "minecraft:bread" }
+				count: 4
+				id: "41000000000013FE"
+				item: { count: 1, id: "minecraft:glass_bottle" }
 				type: "item"
 			}]
 			tasks: [{
-				id: "4214DE4BBCCE8C52"
-				item: { count: 1, id: "powah:energy_cable_starter" }
+				id: "41000000000013FD"
+				item: { count: 1, id: "minecraft:ender_eye" }
 				type: "item"
 			}]
 			x: 0.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["426D1610D7C56469"]
-			id: "42F189BC78F43FE4"
+			dependencies: ["41000000000013FC"]
+			id: "4100000000001400"
 			rewards: [{
 				count: 2
-				id: "426643EC00F55072"
-				item: { count: 1, id: "minecraft:bread" }
+				id: "4100000000001402"
+				item: { count: 1, id: "minecraft:diamond" }
 				type: "item"
 			}]
 			tasks: [{
-				id: "42131C4EC05E5FDF"
-				item: { count: 1, id: "powah:energy_cell_starter" }
+				id: "4100000000001401"
+				item: { count: 1, id: "minecraft:dragon_breath" }
 				type: "item"
 			}]
-			x: 2.5d
+			x: 2.7d
 			y: 0.0d
 		}
 		{
-			dependencies: ["426D1610D7C56469"]
-			id: "4251175109AAF490"
+			dependencies: ["4100000000001400"]
+			id: "4100000000001404"
 			rewards: [{
-				count: 2
-				id: "4242A6ABD88EF8AE"
-				item: { count: 1, id: "minecraft:bread" }
+				count: 32
+				id: "4100000000001406"
+				item: { count: 1, id: "minecraft:firework_rocket" }
 				type: "item"
 			}]
 			tasks: [{
-				id: "420507380187CEEC"
-				item: { count: 1, id: "powah:furnator_starter" }
+				id: "4100000000001405"
+				item: { count: 1, id: "minecraft:elytra" }
 				type: "item"
 			}]
-			x: 2.5d
-			y: 2.5d
-		}
-		{
-			dependencies: ["426D1610D7C56469"]
-			id: "4283FEE9D67F83EC"
-			rewards: [{
-				count: 2
-				id: "425B18F3AB8EC09A"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "42F10BD1AC9646DB"
-				item: { count: 1, id: "powah:thermo_generator_starter" }
-				type: "item"
-			}]
-			x: 2.5d
-			y: -5.0d
-		}
-		{
-			dependencies: ["4100000000000850", "426D1610D7C56469"]
-			id: "424BF9E5BB9CB074"
-			rewards: [{
-				count: 2
-				id: "42E8B635D8FA1289"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "422A07B5148514C1"
-				item: { count: 1, id: "powah:steel_energized" }
-				type: "item"
-			}]
-			x: 2.5d
-			y: 5.0d
-		}
-		{
-			dependencies: ["424BF9E5BB9CB074"]
-			id: "420C08A2C28D674C"
-			rewards: [{
-				count: 2
-				id: "42906265789DB964"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "4209233B1BC57CBF"
-				item: { count: 1, id: "powah:crystal_blazing" }
-				type: "item"
-			}]
-			x: 5.0d
+			x: 5.4d
 			y: 0.0d
 		}
 		{
-			dependencies: ["41000000000017E4"]
-			id: "4280C9222EC1F010"
+			dependencies: ["4100000000001404"]
+			id: "42493467D56CEAD8"
 			rewards: [{
 				count: 2
-				id: "429C15A1EBF929BC"
+				id: "421375ED79A9BC6E"
 				item: { count: 1, id: "minecraft:bread" }
 				type: "item"
 			}]
 			tasks: [{
-				id: "424C171971E088AE"
-				item: { count: 1, id: "powah:crystal_spirited" }
+				id: "42B4EAEB6EC4A57B"
+				item: { count: 1, id: "ars_nouveau:ritual_brazier" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 2.5d
-		}
-		{
-			dependencies: ["424BF9E5BB9CB074"]
-			id: "423EDDDF1E9C3D5B"
-			rewards: [{
-				count: 2
-				id: "42039B5818C137ED"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "424EA69CA1359528"
-				item: { count: 1, id: "powah:reactor_basic" }
-				type: "item"
-			}]
-			x: 5.0d
-			y: 2.5d
-		}
-		{
-			dependencies: ["42F189BC78F43FE4"]
-			id: "423A60F7E4A8CD9A"
-			rewards: [{
-				count: 2
-				id: "42C791FFDD91554F"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "42E41DA51522A9C0"
-				item: { count: 1, id: "powah:ender_gate_starter" }
-				type: "item"
-			}]
-			x: 5.0d
-			y: -5.0d
-		}
-		{
-			dependencies: ["42F189BC78F43FE4"]
-			id: "42E0ADBB371DF536"
-			rewards: [{
-				count: 2
-				id: "42A620BE66D05F10"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "42A9DEAF2238C6ED"
-				item: { count: 1, id: "powah:battery_basic" }
-				type: "item"
-			}]
-			x: 5.0d
-			y: 5.0d
-		}
-		{
-			dependencies: ["4100000000000468"]
-			id: "4257D42C34266A46"
-			rewards: [{
-				count: 2
-				id: "42CEE49C90E527A8"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "421932262B43B05D"
-				item: { count: 1, id: "immersiveengineering:manual" }
-				type: "item"
-			}]
-			x: 0.0d
-			y: -5.0d
-		}
-		{
-			dependencies: ["410000000000046C", "4257D42C34266A46"]
-			id: "42C4C6F88CF61E33"
-			rewards: [{
-				count: 2
-				id: "427B4180B0F583B0"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "42901D3C871E989E"
-				item: { count: 1, id: "immersiveengineering:connector_lv" }
-				type: "item"
-			}]
-			x: 2.5d
-			y: -7.5d
-		}
-		{
-			dependencies: ["42C4C6F88CF61E33"]
-			id: "42A5553C57D1D5F4"
-			rewards: [{
-				count: 2
-				id: "42BF08EDC5606139"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "423D170739F77D2E"
-				item: { count: 1, id: "immersiveengineering:connector_lv_relay" }
-				type: "item"
-			}]
-			x: 5.0d
-			y: -7.5d
-		}
-		{
-			dependencies: ["42C4C6F88CF61E33"]
-			id: "42DBA282E3D83950"
-			rewards: [{
-				count: 2
-				id: "423981D565D09016"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "421883FC408352D4"
-				item: { count: 1, id: "immersiveengineering:capacitor_lv" }
-				type: "item"
-			}]
-			x: 5.0d
-			y: 7.5d
-		}
-		{
-			dependencies: ["4257D42C34266A46"]
-			id: "42A9B221D9FE8CD5"
-			rewards: [{
-				count: 2
-				id: "42A30D3A059A851D"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "42126FAA39B78107"
-				item: { count: 1, id: "immersiveengineering:creosote_bucket" }
-				type: "item"
-			}]
-			x: 2.5d
-			y: 7.5d
-		}
-		{
-			dependencies: ["42A9B221D9FE8CD5"]
-			id: "42DBD4D33E01A261"
-			rewards: [{
-				count: 2
-				id: "42AEE9B43E975A56"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "42C146704655F252"
-				item: { count: 1, id: "immersiveengineering:ingot_steel" }
-				type: "item"
-			}]
-			x: 5.0d
-			y: -10.0d
-		}
-		{
-			dependencies: ["42A9B221D9FE8CD5"]
-			id: "42B70A700B9B180D"
-			rewards: [{
-				count: 2
-				id: "424154BCE9703BA1"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "42135ADE05500C56"
-				item: { count: 1, id: "immersiveengineering:conveyor_basic" }
-				type: "item"
-			}]
-			x: 5.0d
-			y: 10.0d
-		}
-		{
-			dependencies: ["42DBD4D33E01A261"]
-			id: "423D60273EC99F58"
-			rewards: [{
-				count: 2
-				id: "427F0E741F8AC4F3"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "42C528A2294FC0C5"
-				item: { count: 1, id: "immersiveengineering:fluid_pipe" }
-				type: "item"
-			}]
-			x: 7.5d
+			x: 8.1d
 			y: 0.0d
 		}
 		{
-			dependencies: ["42DBD4D33E01A261", "42B70A700B9B180D", "42DBA282E3D83950"]
-			id: "42ACB5C7CD8676B8"
+			dependencies: ["42493467D56CEAD8"]
+			id: "4100000000001408"
 			rewards: [{
-				count: 2
-				id: "4267E6E7FB5A7B51"
-				item: { count: 1, id: "minecraft:bread" }
+				count: 4
+				id: "410000000000140A"
+				item: { count: 1, id: "minecraft:golden_apple" }
 				type: "item"
 			}]
 			tasks: [{
-				id: "4288B49183D9BBD0"
-				item: { count: 1, id: "immersiveengineering:mold_plate" }
+				id: "4100000000001409"
+				item: { count: 1, id: "ars_nouveau:wilden_tribute" }
 				type: "item"
 			}]
-			x: 7.5d
-			y: 2.5d
+			x: 10.8d
+			y: 0.0d
 		}
 		{
-			dependencies: ["42DBD4D33E01A261", "42DBA282E3D83950"]
-			id: "423833F5A36A5C92"
+			dependencies: ["4100000000001408"]
+			id: "410000000000140C"
 			rewards: [{
-				count: 2
-				id: "42CA64AAD64D1B56"
-				item: { count: 1, id: "minecraft:bread" }
+				count: 1
+				id: "410000000000140E"
+				item: { count: 1, id: "minecraft:netherite_ingot" }
 				type: "item"
 			}]
 			tasks: [{
-				id: "42DB2D507D3278B0"
-				item: { count: 1, id: "immersiveengineering:heavy_engineering" }
+				id: "410000000000140D"
+				item: { count: 1, id: "cataclysm:ignitium_ingot" }
 				type: "item"
 			}]
-			x: 7.5d
-			y: -5.0d
+			x: 13.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["410000000000140C"]
+			id: "41000000000017EC"
+			rewards: [{
+				count: 4
+				id: "41000000000017EE"
+				item: { count: 1, id: "minecraft:golden_apple" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "41000000000017ED"
+				item: { count: 1, id: "minecraft:nether_star" }
+				type: "item"
+			}]
+			x: 16.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["41000000000017EC"]
+			id: "41000000000017F0"
+			rewards: [{
+				count: 2
+				id: "41000000000017F2"
+				item: { count: 1, id: "minecraft:netherite_scrap" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "41000000000017F1"
+				item: { count: 1, id: "meridian:heart" }
+				type: "item"
+			}]
+			x: 18.9d
+			y: 0.0d
+		}
+		{
+			dependencies: ["41000000000017F0"]
+			id: "41000000000017F4"
+			rewards: [{
+				count: 4
+				id: "41000000000017F6"
+				item: { count: 1, id: "minecraft:blaze_rod" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "41000000000017F5"
+				item: { count: 1, id: "powah:crystal_nitro" }
+				type: "item"
+			}]
+			x: 18.9d
+			y: 3.2d
+			size: 1.4d
 		}
 	]
 }

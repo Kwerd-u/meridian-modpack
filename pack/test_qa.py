@@ -1,7 +1,7 @@
 import json,tempfile,unittest,copy,hashlib
 from unittest.mock import patch
 from pathlib import Path
-from qa import patch_options,patch_ipn,expected_contract,apply,localization_contract,default_instance,remember_instance,recipe_fixes,render_recipe_fixes
+from qa import patch_options,patch_ipn,expected_contract,apply,localization_contract,default_instance,remember_instance,recipe_fixes,render_recipe_fixes,compatibility_fixes,expert_recipes
 from verify import parse_snbt,parse_runtime,verify_offline
 
 class QA(unittest.TestCase):
@@ -30,7 +30,7 @@ class QA(unittest.TestCase):
                 self.assertEqual(default_instance(),str(b))
     def test_recipe_conflicts(self):
         import routes
-        fixes=recipe_fixes()
+        fixes=compatibility_fixes()
         script=render_recipe_fixes(fixes)
         self.assertEqual(len(fixes),4);self.assertEqual(script.count('event.remove'),4)
         for metal,ring in [('iron','iron_ring'),('gold','golden_ring')]:
@@ -87,6 +87,95 @@ class QA(unittest.TestCase):
             self.assertTrue((game/'resourcepacks/Meridian-RU/pack.mcmeta').exists())
             self.assertTrue((game/'config/ftbquests/quests/chapters/meridian_20.snbt').exists())
             self.assertTrue((game/'kubejs/server_scripts/meridian_recipe_conflicts.js').exists())
+    def test_expert_continuous_spine_and_layout(self):
+        import guides
+        names,lang,chapters,records,main=guides.build()
+        by={q['key']:q for q in records}
+        self.assertEqual(len(records),320);self.assertEqual(len(main),186)
+        self.assertEqual(len(chapters),20);self.assertEqual(len(names),66)
+        for i,k in enumerate(main):
+            self.assertEqual(by[k]['deps'],[by[main[i-1]]['id']] if i else [])
+        self.assertEqual(len([q for q in records if q.get('checkpoint')]),12)
+        # Main chapters are production stages, not mod-isolated indexes.
+        for ch in range(1,13):
+            self.assertGreaterEqual(len({q['item'].split(':')[0] for q in chapters[ch]}),2)
+        self.assertEqual(verify_offline()['main_quests'],186)
+    def test_expert_recipes_and_gates(self):
+        import routes
+        x=expected_contract();e=expert_recipes();proof=routes.solve()
+        self.assertEqual(len(e['overrides']),22)
+        self.assertEqual(len(x['expert_gates']),len(e['overrides']))
+        self.assertEqual(x['removed_recipes'],['create:sequenced_assembly/precision_mechanism'])
+        self.assertNotIn(x['removed_recipes'][0],routes.R)
+        self.assertEqual(x['recipe_inputs']['meridian:precision']['type'],'create:sequenced_assembly')
+        self.assertEqual(x['recipe_inputs']['meridian:precision']['loops'],5)
+        self.assertEqual(x['recipes']['meridian:precision'],['create:precision_mechanism',2])
+        for item in ('meridian:blank','meridian:matrix','meridian:coil','meridian:chip','meridian:lens','meridian:heart','meridian:crown'):
+            self.assertIn(item,proof)
+        self.assertEqual(proof['create:precision_mechanism'][0],'meridian:precision')
+        self.assertIn('industrialforegoing:machine_frame_advanced',proof['meridian:heart'][1])
+        self.assertIn('appmek:chemical_storage_cell_1k',proof['meridian:heart'][1])
+        self.assertIn('arseng:source_storage_cell_1k',proof['meridian:heart'][1])
+        for gate in e['overrides']:
+            if gate not in x['recipes']:self.assertIn(gate,x['grid'])
+        script=render_recipe_fixes(recipe_fixes(),e['remove'])
+        self.assertEqual(script.count('event.remove'),len(recipe_fixes())+1)
+    def test_expert_gate_examples_and_predecessors(self):
+        import routes
+        x=expected_contract()
+        qs=[q for q in x['quests'].values() if q['track']=='main']
+        indexes={}
+        for i,q in enumerate(qs):indexes.setdefault(q['item'],i)
+        links={
+            'mekanismgenerators:heat_generator':['create:copper_sheet','immersiveengineering:wirecoil_copper'],
+            'powah:energizing_orb':['mekanism:alloy_infused'],
+            'ars_nouveau:imbuement_chamber':['powah:steel_energized'],
+            'meridian:blank':['ars_nouveau:manipulation_essence','powah:steel_energized'],
+            'meridian:coil':['occultism:spirit_attuned_gem','primalmagick:primalite_ingot'],
+            'ae2:charger':['meridian:matrix'],'ae2:inscriber':['meridian:coil'],
+            'ae2:drive':['meridian:chip'],'ae2:controller':['meridian:chip'],'ae2:pattern_provider':['meridian:chip'],
+            'industrialforegoing:machine_frame_pity':['meridian:chip','immersiveengineering:ingot_steel'],
+            'xnet:controller':['ae2:logic_processor'],'modularrouters:modular_router':['ae2:logic_processor'],
+            'functionalstorage:storage_controller':['ae2:logic_processor'],
+            'create:mechanical_crafter':['meridian:chip'],'create:precision_mechanism':['meridian:coil','create:deployer'],
+            'meridian:lens':['industrialforegoing:plastic','ae2:logic_processor'],
+            'meridian:heart':['industrialforegoing:machine_frame_advanced','arseng:source_storage_cell_1k','appmek:chemical_storage_cell_1k'],
+            'mekanism:pressurized_reaction_chamber':['industrialforegoing:plastic'],
+            'mekanism:solar_neutron_activator':['meridian:lens']}
+        for target,materials in links.items():
+            for item in materials:self.assertLess(indexes[item],indexes[target],(target,item))
+        def matches(r,grid):
+            t=r.get('type')
+            if t in ('minecraft:crafting_shaped','mekanism:mek_data','sophisticatedbackpacks:basic_backpack') and 'pattern' in r and 'key' in r:
+                pat=r['pattern'];h=len(pat);w=max(map(len,pat))
+                for mirror in (False,True):
+                    for y in range(4-h):
+                        for xx in range(4-w):
+                            ok=True
+                            for i,item in enumerate(grid):
+                                yy,xi=divmod(i,3);sym=' '
+                                if xx<=xi<xx+w and y<=yy<y+h:
+                                    row=pat[yy-y].ljust(w);sym=row[w-1-(xi-xx) if mirror else xi-xx]
+                                if item not in (['minecraft:air'] if sym==' ' else routes.opt(r['key'][sym])):
+                                    ok=False;break
+                            if ok:return True
+            elif t=='minecraft:crafting_shapeless':
+                ins=r.get('ingredients',[]);v=[v for v in grid if v!='minecraft:air']
+                if len(ins)!=len(v):return False
+                def rec(i,left):
+                    if i==len(ins):return True
+                    return any(a in routes.opt(ins[i]) and rec(i+1,left[:j]+left[j+1:]) for j,a in enumerate(left))
+                return rec(0,v)
+            return False
+        def output(r):
+            o=r.get('result',{});return o.get('id') if isinstance(o,dict) else o
+        for key,g in x['expert_gates'].items():
+            if g['kind']!='old_grid':continue
+            bypass=[k for k,r in routes.R.items() if output(r)==g['item'] and matches(r,g['slots'])]
+            self.assertEqual(bypass,[],(key,'old grid still works'))
+            if key in x['grid']:
+                hits=[(k,output(r)) for k,r in routes.R.items() if matches(r,x['grid'][key]['slots'])]
+                self.assertEqual(hits,[(key,g['item'])],(key,'new grid collision'))
     def test_contract(self):
         r=expected_contract()
         self.assertEqual(len(r['recipes']),21);self.assertGreater(len(r['grid']),148);self.assertGreater(len(r['language']),10000)

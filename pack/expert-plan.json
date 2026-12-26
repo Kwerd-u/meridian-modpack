@@ -1,0 +1,352 @@
+{
+  "main": [
+    {
+      "title": "I. Мастерская: первые механизмы",
+      "path": "base iron bag pot 15.drawer alloy 08.rot wheel 08.ratio 08.stress 08.gearbox 08.belt 08.depot press 08.sheet 08.funnel hammer wire"
+    },
+    {
+      "title": "II. Кинетика → электричество",
+      "path": "os gen 09.cable inf red steel enrich 09.configurator 09.trans 09.pipe 09.tank 09.tube 09.chemicaltank 09.smelter 09.crusher 09.ore2 nether 11.powcab 11.powcell 11.furnator orb rod"
+    },
+    {
+      "title": "III. Энергия → источник и глифы",
+      "path": "11.energized book 12.scriber 12.glyph imb gem jar 12.source arc apparatus 12.pedestal 12.wand 12.relay 12.essence"
+    },
+    {
+      "title": "IV. Духи, исследования и магическое ремесло",
+      "path": "13.occbook spirit 13.chalk 13.bound 13.wand 13.arcane 13.research primal ess 13.ink 13.forge 13.book 13.inscribe 18.crystal 18.hephaestus 18.pedestal"
+    },
+    {
+      "title": "V. От магической заготовки к МЭ-процессору",
+      "path": "blank matrix coil cert charge fluix 10.compass ins 10.silicon 10.logic proc chip"
+    },
+    {
+      "title": "VI. МЭ-сети и автоматический крафт",
+      "path": "10.acceptor 10.wire drive cell 10.terminal 10.craftterminal 10.import 10.export 15.controller 10.storage 10.smart 10.controller 10.dense 10.pattern 10.provider 10.assembler 10.cpu 10.processing 10.level"
+    },
+    {
+      "title": "VII. Провода, маршрутизация и жидкостные линии",
+      "path": "11.manual 11.creosote 11.steel 11.connector 11.relay 11.capacitor 11.conveyor 11.pipe 15.router 15.puller 15.sender 15.xnet 15.xconnector 15.xroute 15.xadvanced 08.fluid 08.pump 09.side"
+    },
+    {
+      "title": "VIII. Биофабрика: цифровые компоненты → полимеры",
+      "path": "09.pump 14.pity 14.manual extract 14.latex latex 14.rubber plastic 14.dissolution 14.simple 14.range 14.sower 14.gather 14.water 14.slaughter 14.pink 14.advanced 14.mob 14.duplicate 14.laser"
+    },
+    {
+      "title": "IX. Латунь и экспедиция за линзой",
+      "path": "08.mix 08.burner 08.brass expert.mechanical_crafter 08.filter 08.crush 08.deploy precision sky 17.aetheraltar zan lens"
+    },
+    {
+      "title": "X. Химические линии, энергия и специальное хранение",
+      "path": "sep 09.sepwater 09.purify 09.inject 09.dissolve 09.wash 09.crystal 09.factory 09.upgrades atomic niotic gas mana 10.chem 10.source"
+    },
+    {
+      "title": "XI. Экспедиции и сердце станции",
+      "path": "eye breath wing 12.ritual wild ign star heart nitro"
+    },
+    {
+      "title": "XII. Реактор, полоний и корона Меридиана",
+      "path": "case 09.fuelguide 09.waste 09.turbine fuel prc 09.prcguide sun pol crown anti"
+    }
+  ],
+  "side": [
+    {
+      "title": "Практикум A. Create: конвейеры, движители и поезда",
+      "lanes": [
+        {
+          "title": "Лента, помол и обдув",
+          "unlock": "08.funnel",
+          "path": "08.chute 08.mill 08.fan"
+        },
+        {
+          "title": "Настоящая последовательная сборка",
+          "unlock": "precision",
+          "path": "08.prec_line"
+        },
+        {
+          "title": "Пар, фермы и механические руки",
+          "unlock": "08.brass",
+          "path": "08.steam 08.bearing 08.harvest 08.arm"
+        },
+        {
+          "title": "Поезда и логистическая сеть",
+          "unlock": "08.brass",
+          "path": "08.train 08.signal 08.logistics"
+        },
+        {
+          "title": "Вращение от FE",
+          "unlock": "expert.mechanical_crafter",
+          "path": "08.motor 08.alternator 08.rolling"
+        },
+        {
+          "title": "Кинетика от старбакла",
+          "unlock": "12.ritual",
+          "path": "08.starwheel"
+        },
+        {
+          "title": "Жидкий опыт и зачарование",
+          "unlock": "breath",
+          "path": "08.exp 08.enchant 08.dragonfluid"
+        }
+      ]
+    },
+    {
+      "title": "Практикум B. Энергетика и высокая химия",
+      "lanes": [
+        {
+          "title": "Буфер, ветер и биотопливо",
+          "unlock": "gen",
+          "path": "09.cube 09.wind 09.bio"
+        },
+        {
+          "title": "Выпаривание и термоядерный реактор",
+          "unlock": "crown",
+          "path": "09.evap 09.fusion"
+        },
+        {
+          "title": "Переработка отходов",
+          "unlock": "pol",
+          "path": "09.polguide"
+        },
+        {
+          "title": "Тепловой генератор и кристаллы",
+          "unlock": "11.energized",
+          "path": "11.thermo 11.blazing 11.spirited"
+        },
+        {
+          "title": "Реактор Powah, передача и батареи",
+          "unlock": "chip",
+          "path": "11.reactor 11.gate 11.battery"
+        },
+        {
+          "title": "Многоблоки IE",
+          "unlock": "11.steel",
+          "path": "11.press 11.crusher"
+        }
+      ]
+    },
+    {
+      "title": "Практикум C. Хранилища и сети",
+      "lanes": [
+        {
+          "title": "Умные ячейки, P2P, беспроводная МЭ-сеть",
+          "unlock": "10.controller",
+          "path": "10.cell4 10.workbench 10.p2p 10.wireless 10.universal"
+        },
+        {
+          "title": "Массовый склад",
+          "unlock": "15.drawer",
+          "path": "15.upgrade 15.compact"
+        },
+        {
+          "title": "Улучшения инвентаря",
+          "unlock": "bag",
+          "path": "15.soph 15.pickup 15.storage"
+        },
+        {
+          "title": "Настройка маршрутизатора",
+          "unlock": "15.sender",
+          "path": "15.routeradv"
+        }
+      ]
+    },
+    {
+      "title": "Практикум D. Магические инструменты и помощники",
+      "lanes": [
+        {
+          "title": "Ступени книги Ars",
+          "unlock": "apparatus",
+          "path": "12.apprentice 12.archmage"
+        },
+        {
+          "title": "Духи-помощники Ars",
+          "unlock": "12.ritual",
+          "path": "12.starbuncle 12.drygmy 12.wixie"
+        },
+        {
+          "title": "Шахтёры и склад духов",
+          "unlock": "13.bound",
+          "path": "13.miner 13.store 13.remote 13.transport"
+        },
+        {
+          "title": "Развитие первобытной магии",
+          "unlock": "primal",
+          "path": "13.analysis 13.essence 13.nexus 13.altar"
+        },
+        {
+          "title": "Усиление снаряжения мага",
+          "unlock": "13.inscribe",
+          "path": "13.upgrade"
+        },
+        {
+          "title": "Насыщение полок",
+          "unlock": "nether",
+          "path": "18.shelf 18.infuse"
+        },
+        {
+          "title": "Самоцветы, аффиксы и спавнеры",
+          "unlock": "eye",
+          "path": "18.salvage 18.reforge 18.gem 18.spawner"
+        }
+      ]
+    },
+    {
+      "title": "Практикум E. Массовое производство",
+      "lanes": [
+        {
+          "title": "Жидкостный лазер и старшие корпуса",
+          "unlock": "14.laser",
+          "path": "14.ether 14.supreme 14.enchant 14.black"
+        },
+        {
+          "title": "Сбор предметов и удалённый доступ",
+          "unlock": "15.xadvanced",
+          "path": "15.entangle 15.collector"
+        },
+        {
+          "title": "Карьер QuarryPlus",
+          "unlock": "heart",
+          "path": "15.quarry 15.qfilter"
+        },
+        {
+          "title": "Цифровой шахтёр, QIO и меха-инструменты",
+          "unlock": "heart",
+          "path": "09.digital 09.qio 09.suit"
+        }
+      ]
+    },
+    {
+      "title": "Практикум F. Мир, боссы и исследование",
+      "lanes": [
+        {
+          "title": "Поиск биомов и структур",
+          "unlock": "bag",
+          "path": "17.nature 17.explorer 17.map 17.lootr"
+        },
+        {
+          "title": "Три подземелья Эфира",
+          "unlock": "sky",
+          "path": "17.bronze 17.silver 17.gold"
+        },
+        {
+          "title": "Боссы Mass Destruction",
+          "unlock": "breath",
+          "path": "17.soul 17.gauntlet 17.obsid"
+        },
+        {
+          "title": "Катаклизм и врата",
+          "unlock": "ign",
+          "path": "17.cat 17.forger 17.leviathan 17.gateway"
+        },
+        {
+          "title": "Драконы",
+          "unlock": "breath",
+          "path": "17.dragon 20.draconic"
+        },
+        {
+          "title": "Артефакты и могилы",
+          "unlock": "iron",
+          "path": "18.curios 18.grave"
+        },
+        {
+          "title": "Новые существа и биомы",
+          "unlock": "bag",
+          "path": "20.monster 20.biome"
+        }
+      ]
+    },
+    {
+      "title": "Практикум G. Быт и интерфейсы",
+      "lanes": [
+        {
+          "title": "Кухня Farmer’s Delight",
+          "unlock": "pot",
+          "path": "16.cut 16.knife 16.stove 16.skillet 16.soil"
+        },
+        {
+          "title": "Кухня Cooking for Blockheads",
+          "unlock": "pot",
+          "path": "16.kitchen 16.sink"
+        },
+        {
+          "title": "Семена и животные",
+          "unlock": "iron",
+          "path": "16.market 16.feed"
+        },
+        {
+          "title": "Лагерь",
+          "unlock": "bag",
+          "path": "16.sleep 16.hammock"
+        },
+        {
+          "title": "Путевые камни",
+          "unlock": "iron",
+          "path": "way 16.way"
+        },
+        {
+          "title": "Строительный жезл",
+          "unlock": "iron",
+          "path": "16.wand"
+        },
+        {
+          "title": "JEI, JER, Jade и клавиши",
+          "unlock": "base",
+          "path": "19.jei 19.jer 19.jade 19.controls"
+        },
+        {
+          "title": "Инвентарь и крафт",
+          "unlock": "base",
+          "path": "19.ipn 19.crafting 19.carry"
+        },
+        {
+          "title": "Команда и карты",
+          "unlock": "base",
+          "path": "19.team 19.chunks 19.map"
+        },
+        {
+          "title": "Торговля, происхождение, питание и чары",
+          "unlock": "base",
+          "path": "19.merchant 19.origin 19.nutrition 19.enchdesc"
+        }
+      ]
+    },
+    {
+      "title": "Практикум H. Строительство и дополнительные устройства",
+      "lanes": [
+        {
+          "title": "Верёвки и подъёмники",
+          "unlock": "iron",
+          "path": "20.rope 20.pulley"
+        },
+        {
+          "title": "Банки и краны",
+          "unlock": "pot",
+          "path": "20.jar 20.faucet"
+        },
+        {
+          "title": "Мешки и флюгер",
+          "unlock": "bag",
+          "path": "20.sack 20.wind"
+        },
+        {
+          "title": "Устройства Quark",
+          "unlock": "iron",
+          "path": "20.trowel 20.chute 20.magnet 20.seed"
+        },
+        {
+          "title": "Дополнения Mekanism",
+          "unlock": "os",
+          "path": "20.pick 20.balloon"
+        }
+      ]
+    }
+  ],
+  "new_quests": [
+    {
+      "key": "expert.mechanical_crafter",
+      "item": "create:mechanical_crafter",
+      "title": "Механический крафт из МЭ-компонентов",
+      "guide": "Создайте механический сборщик из латунного кожуха, электронной лампы, верстака и рунного процессора Меридиана. Три блока за крафт. Разместите сборщики рядом сеткой, ключом направьте выход каждого к соседнему и сведите стрелки в один выход. Подключите вал и вращение. Заполняйте слоты ингредиентами точно по рецепту JEI, закройте пустые места крышками, если требуется; запустите сигналом или заполнением. Изучите Ponder и испытайте крупный рецепт перед сборкой мотора и генератора."
+    }
+  ]
+}

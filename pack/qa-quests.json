@@ -8,7 +8,10 @@
     "item": "minecraft:crafting_table",
     "reward": "410000000000044E",
     "reward_item": "minecraft:bread",
-    "reward_count": 8
+    "reward_count": 8,
+    "x": 0.0,
+    "y": 0.0,
+    "track": "main"
   },
   {
     "id": "4100000000000450",
@@ -21,7 +24,10 @@
     "item": "minecraft:iron_ingot",
     "reward": "4100000000000452",
     "reward_item": "minecraft:coal",
-    "reward_count": 8
+    "reward_count": 8,
+    "x": 2.7,
+    "y": 0.0,
+    "track": "main"
   },
   {
     "id": "4100000000000454",
@@ -34,72 +40,234 @@
     "item": "sophisticatedbackpacks:backpack",
     "reward": "4100000000000456",
     "reward_item": "minecraft:leather",
-    "reward_count": 4
+    "reward_count": 4,
+    "x": 5.4,
+    "y": 0.0,
+    "track": "main"
   },
   {
     "id": "4100000000000458",
     "chapter": 1,
     "key": "pot",
     "deps": [
-      "4100000000000450"
+      "4100000000000454"
     ],
     "task": "4100000000000459",
     "item": "farmersdelight:cooking_pot",
     "reward": "410000000000045A",
     "reward_item": "minecraft:carrot",
-    "reward_count": 12
+    "reward_count": 12,
+    "x": 8.1,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42731596EF74217D",
+    "chapter": 1,
+    "key": "15.drawer",
+    "deps": [
+      "4100000000000458"
+    ],
+    "task": "42350B75E23EC32B",
+    "item": "functionalstorage:oak_1",
+    "reward": "42B7302C8E0A78EA",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 10.8,
+    "y": 0.0,
+    "track": "main"
   },
   {
     "id": "410000000000045C",
     "chapter": 1,
     "key": "alloy",
     "deps": [
-      "4100000000000450"
+      "42731596EF74217D"
     ],
     "task": "410000000000045D",
     "item": "create:andesite_alloy",
     "reward": "410000000000045E",
     "reward_item": "minecraft:andesite",
-    "reward_count": 8
+    "reward_count": 8,
+    "x": 13.5,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42797F8C0B261933",
+    "chapter": 1,
+    "key": "08.rot",
+    "deps": [
+      "410000000000045C"
+    ],
+    "task": "4221844913FBF144",
+    "item": "create:cogwheel",
+    "reward": "4226C844549E2A80",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 16.2,
+    "y": 0.0,
+    "track": "main"
   },
   {
     "id": "4100000000000460",
     "chapter": 1,
     "key": "wheel",
     "deps": [
-      "410000000000045C"
+      "42797F8C0B261933"
     ],
     "task": "4100000000000461",
     "item": "create:water_wheel",
     "reward": "4100000000000462",
     "reward_item": "create:shaft",
-    "reward_count": 4
+    "reward_count": 4,
+    "x": 18.9,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42A9667B451C8C97",
+    "chapter": 1,
+    "key": "08.ratio",
+    "deps": [
+      "4100000000000460"
+    ],
+    "task": "42BECDF4C1D5AF97",
+    "item": "create:large_cogwheel",
+    "reward": "428601C62A7CAAA5",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 18.9,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "428D340F132A0100",
+    "chapter": 1,
+    "key": "08.stress",
+    "deps": [
+      "42A9667B451C8C97"
+    ],
+    "task": "4288B154BA5AA5FE",
+    "item": "create:stressometer",
+    "reward": "42C2E16CAB46D18A",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 16.2,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "429C2F0CBEF689B2",
+    "chapter": 1,
+    "key": "08.gearbox",
+    "deps": [
+      "428D340F132A0100"
+    ],
+    "task": "42C5C883C7BE9D28",
+    "item": "create:gearbox",
+    "reward": "42115BA1B5A17AD2",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 13.5,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "42150F84A904E04C",
+    "chapter": 1,
+    "key": "08.belt",
+    "deps": [
+      "429C2F0CBEF689B2"
+    ],
+    "task": "42795BFBB861A85A",
+    "item": "create:belt_connector",
+    "reward": "427472ADC192817A",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 10.8,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "42948804366E78A4",
+    "chapter": 1,
+    "key": "08.depot",
+    "deps": [
+      "42150F84A904E04C"
+    ],
+    "task": "42C7356A1CD99DA2",
+    "item": "create:depot",
+    "reward": "427511AA28A1B139",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 8.1,
+    "y": 3.2,
+    "track": "main"
   },
   {
     "id": "4100000000000464",
     "chapter": 1,
     "key": "press",
     "deps": [
-      "4100000000000460"
+      "42948804366E78A4"
     ],
     "task": "4100000000000465",
     "item": "create:mechanical_press",
     "reward": "4100000000000466",
     "reward_item": "minecraft:copper_ingot",
-    "reward_count": 4
+    "reward_count": 4,
+    "x": 5.4,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "42DD7A0B1FCD1D40",
+    "chapter": 1,
+    "key": "08.sheet",
+    "deps": [
+      "4100000000000464"
+    ],
+    "task": "42A344206BD9E5AE",
+    "item": "create:copper_sheet",
+    "reward": "4252B5535F139AD1",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "42A50995CAA8404E",
+    "chapter": 1,
+    "key": "08.funnel",
+    "deps": [
+      "42DD7A0B1FCD1D40"
+    ],
+    "task": "423FB0BF22B58F19",
+    "item": "create:andesite_funnel",
+    "reward": "42C29228D3180B6C",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 3.2,
+    "track": "main"
   },
   {
     "id": "4100000000000468",
     "chapter": 1,
     "key": "hammer",
     "deps": [
-      "4100000000000450"
+      "42A50995CAA8404E"
     ],
     "task": "4100000000000469",
     "item": "immersiveengineering:hammer",
     "reward": "410000000000046A",
     "reward_item": "minecraft:iron_ingot",
-    "reward_count": 4
+    "reward_count": 4,
+    "x": 0.0,
+    "y": 6.4,
+    "track": "main"
   },
   {
     "id": "410000000000046C",
@@ -112,33 +280,27 @@
     "item": "immersiveengineering:wirecoil_copper",
     "reward": "410000000000046E",
     "reward_item": "minecraft:redstone",
-    "reward_count": 4
-  },
-  {
-    "id": "4100000000000470",
-    "chapter": 1,
-    "key": "way",
-    "deps": [
-      "4100000000000454"
-    ],
-    "task": "4100000000000471",
-    "item": "waystones:waystone",
-    "reward": "4100000000000472",
-    "reward_item": "minecraft:emerald",
-    "reward_count": 3
+    "reward_count": 4,
+    "x": 2.7,
+    "y": 6.4,
+    "track": "main",
+    "checkpoint": true
   },
   {
     "id": "4100000000000834",
     "chapter": 2,
     "key": "os",
     "deps": [
-      "4100000000000450"
+      "410000000000046C"
     ],
     "task": "4100000000000835",
     "item": "mekanism:ingot_osmium",
     "reward": "4100000000000836",
     "reward_item": "minecraft:redstone",
-    "reward_count": 6
+    "reward_count": 6,
+    "x": 0.0,
+    "y": 0.0,
+    "track": "main"
   },
   {
     "id": "4100000000000838",
@@ -151,20 +313,42 @@
     "item": "mekanismgenerators:heat_generator",
     "reward": "410000000000083A",
     "reward_item": "minecraft:coal",
-    "reward_count": 8
+    "reward_count": 8,
+    "x": 2.7,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "4271D50CD2A49756",
+    "chapter": 2,
+    "key": "09.cable",
+    "deps": [
+      "4100000000000838"
+    ],
+    "task": "42427C8CDE197FA4",
+    "item": "mekanism:basic_universal_cable",
+    "reward": "422953891AE40A4F",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 0.0,
+    "track": "main"
   },
   {
     "id": "410000000000083C",
     "chapter": 2,
     "key": "inf",
     "deps": [
-      "4100000000000838"
+      "4271D50CD2A49756"
     ],
     "task": "410000000000083D",
     "item": "mekanism:metallurgic_infuser",
     "reward": "410000000000083E",
     "reward_item": "minecraft:iron_ingot",
-    "reward_count": 6
+    "reward_count": 6,
+    "x": 8.1,
+    "y": 0.0,
+    "track": "main"
   },
   {
     "id": "4100000000000840",
@@ -177,20 +361,26 @@
     "item": "mekanism:alloy_infused",
     "reward": "4100000000000842",
     "reward_item": "minecraft:redstone",
-    "reward_count": 8
+    "reward_count": 8,
+    "x": 10.8,
+    "y": 0.0,
+    "track": "main"
   },
   {
     "id": "4100000000000844",
     "chapter": 2,
     "key": "steel",
     "deps": [
-      "410000000000083C"
+      "4100000000000840"
     ],
     "task": "4100000000000845",
     "item": "mekanism:steel_casing",
     "reward": "4100000000000846",
     "reward_item": "minecraft:glass",
-    "reward_count": 4
+    "reward_count": 4,
+    "x": 13.5,
+    "y": 0.0,
+    "track": "main"
   },
   {
     "id": "4100000000000848",
@@ -203,20 +393,234 @@
     "item": "mekanism:enrichment_chamber",
     "reward": "410000000000084A",
     "reward_item": "minecraft:amethyst_shard",
-    "reward_count": 4
+    "reward_count": 4,
+    "x": 16.2,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42F423C8438DA24D",
+    "chapter": 2,
+    "key": "09.configurator",
+    "deps": [
+      "4100000000000848"
+    ],
+    "task": "422DDC4102BC2709",
+    "item": "mekanism:configurator",
+    "reward": "4289116ED4D87148",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 18.9,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "420BC4BE1E9A2A48",
+    "chapter": 2,
+    "key": "09.trans",
+    "deps": [
+      "42F423C8438DA24D"
+    ],
+    "task": "42D06C70C5CF6DA4",
+    "item": "mekanism:basic_logistical_transporter",
+    "reward": "42FFC502A88A72E2",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 18.9,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "42C2A2271ACD8EEF",
+    "chapter": 2,
+    "key": "09.pipe",
+    "deps": [
+      "420BC4BE1E9A2A48"
+    ],
+    "task": "42A71C004CBA84B9",
+    "item": "mekanism:basic_mechanical_pipe",
+    "reward": "42C05960AB517D0E",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 16.2,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "421902A3CEC2B41C",
+    "chapter": 2,
+    "key": "09.tank",
+    "deps": [
+      "42C2A2271ACD8EEF"
+    ],
+    "task": "4287E59C0394AF37",
+    "item": "mekanism:basic_fluid_tank",
+    "reward": "42C5D59E32CD747C",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 13.5,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "42B2B52A1C962D67",
+    "chapter": 2,
+    "key": "09.tube",
+    "deps": [
+      "421902A3CEC2B41C"
+    ],
+    "task": "42057993037D8911",
+    "item": "mekanism:basic_pressurized_tube",
+    "reward": "42A6A54825A79EFE",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 10.8,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "4235CFB3EE41A949",
+    "chapter": 2,
+    "key": "09.chemicaltank",
+    "deps": [
+      "42B2B52A1C962D67"
+    ],
+    "task": "42F63C3DED6DDEEE",
+    "item": "mekanism:basic_chemical_tank",
+    "reward": "42C3C2790A39B9A8",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 8.1,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "427C7B0AFA9727A7",
+    "chapter": 2,
+    "key": "09.smelter",
+    "deps": [
+      "4235CFB3EE41A949"
+    ],
+    "task": "420C91C9CE7D41B2",
+    "item": "mekanism:energized_smelter",
+    "reward": "4245319144FC3C7F",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "424F36A1B211AEDF",
+    "chapter": 2,
+    "key": "09.crusher",
+    "deps": [
+      "427C7B0AFA9727A7"
+    ],
+    "task": "4287DAF4D4DFCDDE",
+    "item": "mekanism:crusher",
+    "reward": "4270CF4422BE8DE7",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "42CFB3213638F9CD",
+    "chapter": 2,
+    "key": "09.ore2",
+    "deps": [
+      "424F36A1B211AEDF"
+    ],
+    "task": "4228B24ED81F3169",
+    "item": "mekanism:dust_osmium",
+    "reward": "42CF572239604C1E",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "41000000000013EC",
+    "chapter": 2,
+    "key": "nether",
+    "deps": [
+      "42CFB3213638F9CD"
+    ],
+    "task": "41000000000013ED",
+    "item": "minecraft:blaze_rod",
+    "reward": "41000000000013EE",
+    "reward_item": "minecraft:glowstone",
+    "reward_count": 8,
+    "x": 0.0,
+    "y": 6.4,
+    "track": "main"
+  },
+  {
+    "id": "426D1610D7C56469",
+    "chapter": 2,
+    "key": "11.powcab",
+    "deps": [
+      "41000000000013EC"
+    ],
+    "task": "4214DE4BBCCE8C52",
+    "item": "powah:energy_cable_starter",
+    "reward": "42E943E70216DBCC",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 6.4,
+    "track": "main"
+  },
+  {
+    "id": "42F189BC78F43FE4",
+    "chapter": 2,
+    "key": "11.powcell",
+    "deps": [
+      "426D1610D7C56469"
+    ],
+    "task": "42131C4EC05E5FDF",
+    "item": "powah:energy_cell_starter",
+    "reward": "426643EC00F55072",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 6.4,
+    "track": "main"
+  },
+  {
+    "id": "4251175109AAF490",
+    "chapter": 2,
+    "key": "11.furnator",
+    "deps": [
+      "42F189BC78F43FE4"
+    ],
+    "task": "420507380187CEEC",
+    "item": "powah:furnator_starter",
+    "reward": "4242A6ABD88EF8AE",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 8.1,
+    "y": 6.4,
+    "track": "main"
   },
   {
     "id": "410000000000084C",
     "chapter": 2,
     "key": "orb",
     "deps": [
-      "4100000000000840"
+      "4251175109AAF490"
     ],
     "task": "410000000000084D",
     "item": "powah:energizing_orb",
     "reward": "410000000000084E",
     "reward_item": "minecraft:quartz",
-    "reward_count": 8
+    "reward_count": 8,
+    "x": 10.8,
+    "y": 6.4,
+    "track": "main"
   },
   {
     "id": "4100000000000850",
@@ -229,33 +633,91 @@
     "item": "powah:energizing_rod_basic",
     "reward": "4100000000000852",
     "reward_item": "minecraft:gold_ingot",
-    "reward_count": 4
+    "reward_count": 4,
+    "x": 13.5,
+    "y": 6.4,
+    "track": "main",
+    "checkpoint": true
+  },
+  {
+    "id": "424BF9E5BB9CB074",
+    "chapter": 3,
+    "key": "11.energized",
+    "deps": [
+      "4100000000000850"
+    ],
+    "task": "422A07B5148514C1",
+    "item": "powah:steel_energized",
+    "reward": "42E8B635D8FA1289",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 0.0,
+    "track": "main"
   },
   {
     "id": "4100000000000C1C",
     "chapter": 3,
     "key": "book",
     "deps": [
-      "4100000000000450"
+      "424BF9E5BB9CB074"
     ],
     "task": "4100000000000C1D",
     "item": "ars_nouveau:novice_spell_book",
     "reward": "4100000000000C1E",
     "reward_item": "minecraft:lapis_lazuli",
-    "reward_count": 6
+    "reward_count": 6,
+    "x": 2.7,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42F804811E709B75",
+    "chapter": 3,
+    "key": "12.scriber",
+    "deps": [
+      "4100000000000C1C"
+    ],
+    "task": "420CADF3E8D92B7B",
+    "item": "ars_nouveau:scribes_table",
+    "reward": "42B3517E856C3208",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42BD19A3CA30CEF1",
+    "chapter": 3,
+    "key": "12.glyph",
+    "deps": [
+      "42F804811E709B75"
+    ],
+    "task": "4222D076CB2D2B53",
+    "item": "ars_nouveau:glyph_light",
+    "reward": "4245CCDB7DD6C894",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 8.1,
+    "y": 0.0,
+    "track": "main"
   },
   {
     "id": "4100000000000C20",
     "chapter": 3,
     "key": "imb",
     "deps": [
-      "4100000000000C1C"
+      "42BD19A3CA30CEF1"
     ],
     "task": "4100000000000C21",
     "item": "ars_nouveau:imbuement_chamber",
     "reward": "4100000000000C22",
     "reward_item": "minecraft:amethyst_shard",
-    "reward_count": 4
+    "reward_count": 4,
+    "x": 10.8,
+    "y": 0.0,
+    "track": "main"
   },
   {
     "id": "4100000000000C24",
@@ -268,7 +730,10 @@
     "item": "ars_nouveau:source_gem",
     "reward": "4100000000000C26",
     "reward_item": "minecraft:gold_ingot",
-    "reward_count": 4
+    "reward_count": 4,
+    "x": 13.5,
+    "y": 0.0,
+    "track": "main"
   },
   {
     "id": "4100000000000C28",
@@ -281,20 +746,42 @@
     "item": "ars_nouveau:source_jar",
     "reward": "4100000000000C2A",
     "reward_item": "minecraft:wheat_seeds",
-    "reward_count": 8
+    "reward_count": 8,
+    "x": 16.2,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42895D0D32E2E00D",
+    "chapter": 3,
+    "key": "12.source",
+    "deps": [
+      "4100000000000C28"
+    ],
+    "task": "425ABD0C89F15BB2",
+    "item": "ars_nouveau:agronomic_sourcelink",
+    "reward": "423C027F1BFA7012",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 18.9,
+    "y": 0.0,
+    "track": "main"
   },
   {
     "id": "4100000000000C2C",
     "chapter": 3,
     "key": "arc",
     "deps": [
-      "4100000000000C28"
+      "42895D0D32E2E00D"
     ],
     "task": "4100000000000C2D",
     "item": "ars_nouveau:arcane_core",
     "reward": "4100000000000C2E",
     "reward_item": "minecraft:obsidian",
-    "reward_count": 4
+    "reward_count": 4,
+    "x": 18.9,
+    "y": 3.2,
+    "track": "main"
   },
   {
     "id": "4100000000000C30",
@@ -307,2405 +794,14 @@
     "item": "ars_nouveau:enchanting_apparatus",
     "reward": "4100000000000C32",
     "reward_item": "minecraft:blaze_powder",
-    "reward_count": 4
-  },
-  {
-    "id": "4100000000000C34",
-    "chapter": 3,
-    "key": "ess",
-    "deps": [
-      "4100000000000C24"
-    ],
-    "task": "4100000000000C35",
-    "item": "irons_spellbooks:arcane_essence",
-    "reward": "4100000000000C36",
-    "reward_item": "minecraft:glowstone_dust",
-    "reward_count": 3
-  },
-  {
-    "id": "4100000000000C38",
-    "chapter": 3,
-    "key": "spirit",
-    "deps": [
-      "4100000000000C24"
-    ],
-    "task": "4100000000000C39",
-    "item": "occultism:spirit_attuned_gem",
-    "reward": "4100000000000C3A",
-    "reward_item": "minecraft:diamond",
-    "reward_count": 2
-  },
-  {
-    "id": "4100000000000C3C",
-    "chapter": 3,
-    "key": "primal",
-    "deps": [
-      "4100000000000C24"
-    ],
-    "task": "4100000000000C3D",
-    "item": "primalmagick:primalite_ingot",
-    "reward": "4100000000000C3E",
-    "reward_item": "minecraft:gold_ingot",
-    "reward_count": 4
-  },
-  {
-    "id": "4100000000001004",
-    "chapter": 4,
-    "key": "blank",
-    "deps": [
-      "4100000000000464",
-      "410000000000046C",
-      "4100000000000834",
-      "4100000000000C24"
-    ],
-    "task": "4100000000001005",
-    "item": "meridian:blank",
-    "reward": "4100000000001006",
-    "reward_item": "minecraft:copper_ingot",
-    "reward_count": 4
-  },
-  {
-    "id": "4100000000001008",
-    "chapter": 4,
-    "key": "matrix",
-    "deps": [
-      "4100000000001004"
-    ],
-    "task": "4100000000001009",
-    "item": "meridian:matrix",
-    "reward": "410000000000100A",
-    "reward_item": "minecraft:redstone",
-    "reward_count": 4
-  },
-  {
-    "id": "410000000000100C",
-    "chapter": 4,
-    "key": "coil",
-    "deps": [
-      "4100000000001008",
-      "4100000000000C34",
-      "4100000000000850"
-    ],
-    "task": "410000000000100D",
-    "item": "meridian:coil",
-    "reward": "410000000000100E",
-    "reward_item": "ae2:certus_quartz_crystal",
-    "reward_count": 2
-  },
-  {
-    "id": "4100000000001010",
-    "chapter": 4,
-    "key": "cert",
-    "deps": [
-      "4100000000000848",
-      "4100000000000C24"
-    ],
-    "task": "4100000000001011",
-    "item": "ae2:certus_quartz_crystal",
-    "reward": "4100000000001012",
-    "reward_item": "minecraft:quartz",
-    "reward_count": 4
-  },
-  {
-    "id": "4100000000001014",
-    "chapter": 4,
-    "key": "charge",
-    "deps": [
-      "4100000000001010"
-    ],
-    "task": "4100000000001015",
-    "item": "ae2:charger",
-    "reward": "4100000000001016",
-    "reward_item": "minecraft:redstone",
-    "reward_count": 4
-  },
-  {
-    "id": "4100000000001018",
-    "chapter": 4,
-    "key": "fluix",
-    "deps": [
-      "4100000000001014"
-    ],
-    "task": "4100000000001019",
-    "item": "ae2:fluix_crystal",
-    "reward": "410000000000101A",
-    "reward_item": "minecraft:gold_ingot",
-    "reward_count": 4
-  },
-  {
-    "id": "410000000000101C",
-    "chapter": 4,
-    "key": "ins",
-    "deps": [
-      "4100000000001018"
-    ],
-    "task": "410000000000101D",
-    "item": "ae2:inscriber",
-    "reward": "410000000000101E",
-    "reward_item": "minecraft:diamond",
-    "reward_count": 2
-  },
-  {
-    "id": "4100000000001020",
-    "chapter": 4,
-    "key": "proc",
-    "deps": [
-      "410000000000101C"
-    ],
-    "task": "4100000000001021",
-    "item": "ae2:engineering_processor",
-    "reward": "4100000000001022",
-    "reward_item": "minecraft:redstone",
-    "reward_count": 4
-  },
-  {
-    "id": "4100000000001024",
-    "chapter": 4,
-    "key": "chip",
-    "deps": [
-      "4100000000001020",
-      "410000000000100C"
-    ],
-    "task": "4100000000001025",
-    "item": "meridian:chip",
-    "reward": "4100000000001026",
-    "reward_item": "ae2:fluix_crystal",
-    "reward_count": 2
-  },
-  {
-    "id": "4100000000001028",
-    "chapter": 4,
-    "key": "drive",
-    "deps": [
-      "4100000000001020"
-    ],
-    "task": "4100000000001029",
-    "item": "ae2:drive",
-    "reward": "410000000000102A",
-    "reward_item": "minecraft:glass",
-    "reward_count": 4
-  },
-  {
-    "id": "410000000000102C",
-    "chapter": 4,
-    "key": "cell",
-    "deps": [
-      "4100000000001028"
-    ],
-    "task": "410000000000102D",
-    "item": "ae2:item_storage_cell_1k",
-    "reward": "410000000000102E",
-    "reward_item": "minecraft:redstone",
-    "reward_count": 4
-  },
-  {
-    "id": "4100000000001030",
-    "chapter": 4,
-    "key": "gas",
-    "deps": [
-      "410000000000102C"
-    ],
-    "task": "4100000000001031",
-    "item": "appmek:chemical_storage_cell_1k",
-    "reward": "4100000000001032",
-    "reward_item": "minecraft:iron_ingot",
-    "reward_count": 4
-  },
-  {
-    "id": "4100000000001034",
-    "chapter": 4,
-    "key": "mana",
-    "deps": [
-      "410000000000102C",
-      "4100000000000C28"
-    ],
-    "task": "4100000000001035",
-    "item": "arseng:source_storage_cell_1k",
-    "reward": "4100000000001036",
-    "reward_item": "ars_nouveau:source_gem",
-    "reward_count": 4
-  },
-  {
-    "id": "41000000000013EC",
-    "chapter": 5,
-    "key": "nether",
-    "deps": [
-      "4100000000000840"
-    ],
-    "task": "41000000000013ED",
-    "item": "minecraft:blaze_rod",
-    "reward": "41000000000013EE",
-    "reward_item": "minecraft:glowstone",
-    "reward_count": 8
-  },
-  {
-    "id": "41000000000013F0",
-    "chapter": 5,
-    "key": "sky",
-    "deps": [
-      "41000000000013EC"
-    ],
-    "task": "41000000000013F1",
-    "item": "aether:ambrosium_shard",
-    "reward": "41000000000013F2",
-    "reward_item": "minecraft:bread",
-    "reward_count": 8
-  },
-  {
-    "id": "41000000000013F4",
-    "chapter": 5,
-    "key": "zan",
-    "deps": [
-      "41000000000013F0"
-    ],
-    "task": "41000000000013F5",
-    "item": "aether:zanite_gemstone",
-    "reward": "41000000000013F6",
-    "reward_item": "minecraft:golden_apple",
-    "reward_count": 3
-  },
-  {
-    "id": "41000000000013F8",
-    "chapter": 5,
-    "key": "lens",
-    "deps": [
-      "41000000000013F4",
-      "4100000000000C38",
-      "4100000000000C3C",
-      "410000000000100C"
-    ],
-    "task": "41000000000013F9",
-    "item": "meridian:lens",
-    "reward": "41000000000013FA",
-    "reward_item": "minecraft:ender_pearl",
-    "reward_count": 4
-  },
-  {
-    "id": "41000000000013FC",
-    "chapter": 5,
-    "key": "eye",
-    "deps": [
-      "41000000000013EC"
-    ],
-    "task": "41000000000013FD",
-    "item": "minecraft:ender_eye",
-    "reward": "41000000000013FE",
-    "reward_item": "minecraft:glass_bottle",
-    "reward_count": 4
-  },
-  {
-    "id": "4100000000001400",
-    "chapter": 5,
-    "key": "breath",
-    "deps": [
-      "41000000000013FC"
-    ],
-    "task": "4100000000001401",
-    "item": "minecraft:dragon_breath",
-    "reward": "4100000000001402",
-    "reward_item": "minecraft:diamond",
-    "reward_count": 2
-  },
-  {
-    "id": "4100000000001404",
-    "chapter": 5,
-    "key": "wing",
-    "deps": [
-      "4100000000001400"
-    ],
-    "task": "4100000000001405",
-    "item": "minecraft:elytra",
-    "reward": "4100000000001406",
-    "reward_item": "minecraft:firework_rocket",
-    "reward_count": 32
-  },
-  {
-    "id": "4100000000001408",
-    "chapter": 5,
-    "key": "wild",
-    "deps": [
-      "4100000000000C30"
-    ],
-    "task": "4100000000001409",
-    "item": "ars_nouveau:wilden_tribute",
-    "reward": "410000000000140A",
-    "reward_item": "minecraft:golden_apple",
-    "reward_count": 4
-  },
-  {
-    "id": "410000000000140C",
-    "chapter": 5,
-    "key": "ign",
-    "deps": [
-      "41000000000013EC"
-    ],
-    "task": "410000000000140D",
-    "item": "cataclysm:ignitium_ingot",
-    "reward": "410000000000140E",
-    "reward_item": "minecraft:netherite_ingot",
-    "reward_count": 1
-  },
-  {
-    "id": "41000000000017D4",
-    "chapter": 6,
-    "key": "extract",
-    "deps": [
-      "4100000000001024"
-    ],
-    "task": "41000000000017D5",
-    "item": "industrialforegoing:fluid_extractor",
-    "reward": "41000000000017D6",
-    "reward_item": "minecraft:oak_log",
-    "reward_count": 8
-  },
-  {
-    "id": "41000000000017D8",
-    "chapter": 6,
-    "key": "latex",
-    "deps": [
-      "41000000000017D4"
-    ],
-    "task": "41000000000017D9",
-    "item": "industrialforegoing:latex_processing_unit",
-    "reward": "41000000000017DA",
-    "reward_item": "minecraft:iron_ingot",
-    "reward_count": 4
-  },
-  {
-    "id": "41000000000017DC",
-    "chapter": 6,
-    "key": "plastic",
-    "deps": [
-      "41000000000017D8"
-    ],
-    "task": "41000000000017DD",
-    "item": "industrialforegoing:plastic",
-    "reward": "41000000000017DE",
-    "reward_item": "minecraft:redstone",
-    "reward_count": 4
-  },
-  {
-    "id": "41000000000017E0",
-    "chapter": 6,
-    "key": "precision",
-    "deps": [
-      "410000000000100C"
-    ],
-    "task": "41000000000017E1",
-    "item": "create:precision_mechanism",
-    "reward": "41000000000017E2",
-    "reward_item": "minecraft:gold_ingot",
-    "reward_count": 4
-  },
-  {
-    "id": "41000000000017E4",
-    "chapter": 6,
-    "key": "niotic",
-    "deps": [
-      "4100000000000850"
-    ],
-    "task": "41000000000017E5",
-    "item": "powah:crystal_niotic",
-    "reward": "41000000000017E6",
-    "reward_item": "minecraft:diamond",
-    "reward_count": 2
-  },
-  {
-    "id": "41000000000017E8",
-    "chapter": 6,
-    "key": "atomic",
-    "deps": [
-      "4100000000000848"
-    ],
-    "task": "41000000000017E9",
-    "item": "mekanism:alloy_atomic",
-    "reward": "41000000000017EA",
-    "reward_item": "minecraft:obsidian",
-    "reward_count": 4
-  },
-  {
-    "id": "41000000000017EC",
-    "chapter": 6,
-    "key": "star",
-    "deps": [
-      "41000000000013EC"
-    ],
-    "task": "41000000000017ED",
-    "item": "minecraft:nether_star",
-    "reward": "41000000000017EE",
-    "reward_item": "minecraft:golden_apple",
-    "reward_count": 4
-  },
-  {
-    "id": "41000000000017F0",
-    "chapter": 6,
-    "key": "heart",
-    "deps": [
-      "41000000000017DC",
-      "41000000000017E0",
-      "41000000000017E4",
-      "41000000000017E8",
-      "41000000000017EC",
-      "41000000000013F8",
-      "4100000000001024",
-      "4100000000000C2C",
-      "4100000000001018"
-    ],
-    "task": "41000000000017F1",
-    "item": "meridian:heart",
-    "reward": "41000000000017F2",
-    "reward_item": "minecraft:netherite_scrap",
-    "reward_count": 2
-  },
-  {
-    "id": "41000000000017F4",
-    "chapter": 6,
-    "key": "nitro",
-    "deps": [
-      "41000000000017E4",
-      "41000000000017EC"
-    ],
-    "task": "41000000000017F5",
-    "item": "powah:crystal_nitro",
-    "reward": "41000000000017F6",
-    "reward_item": "minecraft:blaze_rod",
-    "reward_count": 4
-  },
-  {
-    "id": "4100000000001BBC",
-    "chapter": 7,
-    "key": "sep",
-    "deps": [
-      "41000000000017E8"
-    ],
-    "task": "4100000000001BBD",
-    "item": "mekanism:electrolytic_separator",
-    "reward": "4100000000001BBE",
-    "reward_item": "minecraft:iron_ingot",
-    "reward_count": 4
-  },
-  {
-    "id": "4100000000001BC0",
-    "chapter": 7,
-    "key": "case",
-    "deps": [
-      "4100000000001BBC"
-    ],
-    "task": "4100000000001BC1",
-    "item": "mekanismgenerators:fission_reactor_casing",
-    "reward": "4100000000001BC2",
-    "reward_item": "mekanism:ingot_lead",
-    "reward_count": 8
-  },
-  {
-    "id": "4100000000001BC4",
-    "chapter": 7,
-    "key": "fuel",
-    "deps": [
-      "4100000000001BC0"
-    ],
-    "task": "4100000000001BC5",
-    "item": "mekanismgenerators:fission_fuel_assembly",
-    "reward": "4100000000001BC6",
-    "reward_item": "minecraft:gold_ingot",
-    "reward_count": 4
-  },
-  {
-    "id": "4100000000001BC8",
-    "chapter": 7,
-    "key": "sun",
-    "deps": [
-      "4100000000001BC4"
-    ],
-    "task": "4100000000001BC9",
-    "item": "mekanism:solar_neutron_activator",
-    "reward": "4100000000001BCA",
-    "reward_item": "minecraft:glass",
-    "reward_count": 4
-  },
-  {
-    "id": "4100000000001BCC",
-    "chapter": 7,
-    "key": "prc",
-    "deps": [
-      "4100000000001BBC"
-    ],
-    "task": "4100000000001BCD",
-    "item": "mekanism:pressurized_reaction_chamber",
-    "reward": "4100000000001BCE",
-    "reward_item": "minecraft:redstone",
-    "reward_count": 8
-  },
-  {
-    "id": "4100000000001BD0",
-    "chapter": 7,
-    "key": "pol",
-    "deps": [
-      "4100000000001BC8",
-      "4100000000001BCC"
-    ],
-    "task": "4100000000001BD1",
-    "item": "mekanism:pellet_polonium",
-    "reward": "4100000000001BD2",
-    "reward_item": "minecraft:diamond",
-    "reward_count": 2
-  },
-  {
-    "id": "4100000000001BD4",
-    "chapter": 7,
-    "key": "crown",
-    "deps": [
-      "4100000000001BD0",
-      "41000000000017F0",
-      "4100000000001408",
-      "410000000000140C",
-      "4100000000001400",
-      "41000000000017F4"
-    ],
-    "task": "4100000000001BD5",
-    "item": "meridian:crown",
-    "reward": "4100000000001BD6",
-    "reward_item": "minecraft:dragon_egg",
-    "reward_count": 1
-  },
-  {
-    "id": "4100000000001BD8",
-    "chapter": 7,
-    "key": "anti",
-    "deps": [
-      "4100000000001BD4"
-    ],
-    "task": "4100000000001BD9",
-    "item": "mekanism:pellet_antimatter",
-    "reward": "4100000000001BDA",
-    "reward_item": "meridian:crown",
-    "reward_count": 1
-  },
-  {
-    "id": "42797F8C0B261933",
-    "chapter": 8,
-    "key": "08.rot",
-    "deps": [
-      "410000000000045C"
-    ],
-    "task": "4221844913FBF144",
-    "item": "create:cogwheel",
-    "reward": "4226C844549E2A80",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": 0
-  },
-  {
-    "id": "42A9667B451C8C97",
-    "chapter": 8,
-    "key": "08.ratio",
-    "deps": [
-      "42797F8C0B261933",
-      "4100000000000460"
-    ],
-    "task": "42BECDF4C1D5AF97",
-    "item": "create:large_cogwheel",
-    "reward": "428601C62A7CAAA5",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 0
-  },
-  {
-    "id": "428D340F132A0100",
-    "chapter": 8,
-    "key": "08.stress",
-    "deps": [
-      "42A9667B451C8C97"
-    ],
-    "task": "4288B154BA5AA5FE",
-    "item": "create:stressometer",
-    "reward": "42C2E16CAB46D18A",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": 0
-  },
-  {
-    "id": "429C2F0CBEF689B2",
-    "chapter": 8,
-    "key": "08.gearbox",
-    "deps": [
-      "42797F8C0B261933"
-    ],
-    "task": "42C5C883C7BE9D28",
-    "item": "create:gearbox",
-    "reward": "42115BA1B5A17AD2",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 2.5
-  },
-  {
-    "id": "42150F84A904E04C",
-    "chapter": 8,
-    "key": "08.belt",
-    "deps": [
-      "42797F8C0B261933"
-    ],
-    "task": "42795BFBB861A85A",
-    "item": "create:belt_connector",
-    "reward": "427472ADC192817A",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": -5.0
-  },
-  {
-    "id": "42948804366E78A4",
-    "chapter": 8,
-    "key": "08.depot",
-    "deps": [
-      "42150F84A904E04C"
-    ],
-    "task": "42C7356A1CD99DA2",
-    "item": "create:depot",
-    "reward": "427511AA28A1B139",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": 2.5
-  },
-  {
-    "id": "42A50995CAA8404E",
-    "chapter": 8,
-    "key": "08.funnel",
-    "deps": [
-      "42150F84A904E04C"
-    ],
-    "task": "423FB0BF22B58F19",
-    "item": "create:andesite_funnel",
-    "reward": "42C29228D3180B6C",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": -5.0
-  },
-  {
-    "id": "42385958BCA643DC",
-    "chapter": 8,
-    "key": "08.chute",
-    "deps": [
-      "42A50995CAA8404E"
-    ],
-    "task": "42C100BA1ADA0BCA",
-    "item": "create:chute",
-    "reward": "4249C65F5FE97863",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 7.5,
-    "y": 0
-  },
-  {
-    "id": "42DD7A0B1FCD1D40",
-    "chapter": 8,
-    "key": "08.sheet",
-    "deps": [
-      "4100000000000464",
-      "42948804366E78A4"
-    ],
-    "task": "42A344206BD9E5AE",
-    "item": "create:copper_sheet",
-    "reward": "4252B5535F139AD1",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 7.5,
-    "y": 2.5
-  },
-  {
-    "id": "4289F9DF46224DC8",
-    "chapter": 8,
-    "key": "08.mill",
-    "deps": [
-      "42797F8C0B261933"
-    ],
-    "task": "42146CE88C7DE553",
-    "item": "create:millstone",
-    "reward": "424A436CF173C436",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 5.0
-  },
-  {
-    "id": "4239D2339558F619",
-    "chapter": 8,
-    "key": "08.fan",
-    "deps": [
-      "42797F8C0B261933"
-    ],
-    "task": "4218082AC02C78C8",
-    "item": "create:encased_fan",
-    "reward": "4225458E11C3328F",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": -7.5
-  },
-  {
-    "id": "42C7698AFEE2A04D",
-    "chapter": 8,
-    "key": "08.mix",
-    "deps": [
-      "42797F8C0B261933"
-    ],
-    "task": "42CB7B4F647BB581",
-    "item": "create:mechanical_mixer",
-    "reward": "42ECD8B8BE2D862D",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 7.5
-  },
-  {
-    "id": "42D9CBC55B71AE30",
-    "chapter": 8,
-    "key": "08.burner",
-    "deps": [
-      "42C7698AFEE2A04D",
-      "41000000000013EC"
-    ],
-    "task": "42DB4BB0AFE2783A",
-    "item": "create:blaze_burner",
-    "reward": "4236DDE33A0AA289",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": 5.0
-  },
-  {
-    "id": "425741352B1C3F54",
-    "chapter": 8,
-    "key": "08.brass",
-    "deps": [
-      "42D9CBC55B71AE30"
-    ],
-    "task": "427858524C9B71EE",
-    "item": "create:brass_ingot",
-    "reward": "42ED01B820D12A08",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 7.5,
-    "y": -5.0
-  },
-  {
-    "id": "425739AE8611042D",
-    "chapter": 8,
-    "key": "08.filter",
-    "deps": [
-      "425741352B1C3F54",
-      "42A50995CAA8404E"
-    ],
-    "task": "420F2BE5E83F4CA7",
-    "item": "create:brass_funnel",
-    "reward": "429627ACF2AB5008",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 10.0,
-    "y": 0
-  },
-  {
-    "id": "423395E958673977",
-    "chapter": 8,
-    "key": "08.crush",
-    "deps": [
-      "425741352B1C3F54",
-      "4289F9DF46224DC8"
-    ],
-    "task": "42887EB0A995DD8A",
-    "item": "create:crushing_wheel",
-    "reward": "42CFCD3C8E6840E9",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 10.0,
-    "y": 2.5
-  },
-  {
-    "id": "42D47FCBB9ED9439",
-    "chapter": 8,
-    "key": "08.deploy",
-    "deps": [
-      "425741352B1C3F54",
-      "42150F84A904E04C"
-    ],
-    "task": "42DDDF98DD53E38D",
-    "item": "create:deployer",
-    "reward": "42F11E0017CD0D35",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 10.0,
-    "y": -5.0
-  },
-  {
-    "id": "422F31059A9FAA43",
-    "chapter": 8,
-    "key": "08.prec_line",
-    "deps": [
-      "42D47FCBB9ED9439",
-      "4100000000000464"
-    ],
-    "task": "421A07E98ACA2E7A",
-    "item": "create:precision_mechanism",
-    "reward": "420F763C0FDBB5E2",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 12.5,
-    "y": 0
-  },
-  {
-    "id": "42ACA5CD351658FE",
-    "chapter": 8,
-    "key": "08.fluid",
-    "deps": [
-      "42C7698AFEE2A04D"
-    ],
-    "task": "428914D7994BB1A5",
-    "item": "create:fluid_pipe",
-    "reward": "425CA0D922C9F379",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": -7.5
-  },
-  {
-    "id": "42827A7305B2F070",
-    "chapter": 8,
-    "key": "08.pump",
-    "deps": [
-      "42ACA5CD351658FE",
-      "42797F8C0B261933"
-    ],
-    "task": "424A93F76FDE321A",
-    "item": "create:mechanical_pump",
-    "reward": "420511A3F92E9DAF",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 7.5,
-    "y": 5.0
-  },
-  {
-    "id": "42C067F6CDD86DA3",
-    "chapter": 8,
-    "key": "08.steam",
-    "deps": [
-      "42827A7305B2F070",
-      "42D9CBC55B71AE30"
-    ],
-    "task": "420401426660BF8F",
-    "item": "create:steam_engine",
-    "reward": "426BAB3E427969F4",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 10.0,
-    "y": 5.0
-  },
-  {
-    "id": "42AC980BA2E0F152",
-    "chapter": 8,
-    "key": "08.bearing",
-    "deps": [
-      "42797F8C0B261933"
-    ],
-    "task": "425C77E80AC10422",
-    "item": "create:mechanical_bearing",
-    "reward": "42B4443DE19A2D3A",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": -10.0
-  },
-  {
-    "id": "420B1DD7BB07538A",
-    "chapter": 8,
-    "key": "08.harvest",
-    "deps": [
-      "42AC980BA2E0F152",
-      "42385958BCA643DC"
-    ],
-    "task": "42F9622554A7C0C3",
-    "item": "create:mechanical_harvester",
-    "reward": "4217797279C72DF6",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 10.0,
-    "y": -7.5
-  },
-  {
-    "id": "42A0558897E4A542",
-    "chapter": 8,
-    "key": "08.arm",
-    "deps": [
-      "425739AE8611042D",
-      "42D47FCBB9ED9439"
-    ],
-    "task": "425CC614C2402C7C",
-    "item": "create:mechanical_arm",
-    "reward": "42BB5465E374C337",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 12.5,
-    "y": 2.5
-  },
-  {
-    "id": "4205CE708A5CDC19",
-    "chapter": 8,
-    "key": "08.train",
-    "deps": [
-      "425741352B1C3F54"
-    ],
-    "task": "421E45DA1911BA7D",
-    "item": "create:track_station",
-    "reward": "42DD6BD1E7CD39FC",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 10.0,
-    "y": 7.5
-  },
-  {
-    "id": "423FE828CC09E498",
-    "chapter": 8,
-    "key": "08.signal",
-    "deps": [
-      "4205CE708A5CDC19"
-    ],
-    "task": "423580B8F241FEF5",
-    "item": "create:track_signal",
-    "reward": "423E98655B82BA51",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 12.5,
-    "y": -5.0
-  },
-  {
-    "id": "42186F39CD3BFEC1",
-    "chapter": 8,
-    "key": "08.logistics",
-    "deps": [
-      "425739AE8611042D"
-    ],
-    "task": "42F238DD7BA6498B",
-    "item": "create:factory_gauge",
-    "reward": "42A1A2EA8418D79A",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 12.5,
-    "y": 5.0
-  },
-  {
-    "id": "428C7F2CF96B87C5",
-    "chapter": 8,
-    "key": "08.motor",
-    "deps": [
-      "42797F8C0B261933",
-      "4100000000000838"
-    ],
-    "task": "42CA923333BDE602",
-    "item": "createaddition:electric_motor",
-    "reward": "42B2D50DAADDAD12",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 10.0
-  },
-  {
-    "id": "42793CE864A8743D",
-    "chapter": 8,
-    "key": "08.alternator",
-    "deps": [
-      "428C7F2CF96B87C5"
-    ],
-    "task": "4203E8D841DFA6EE",
-    "item": "createaddition:alternator",
-    "reward": "426794B83EFE1FF1",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": 7.5
-  },
-  {
-    "id": "424B9B06B5CDFC10",
-    "chapter": 8,
-    "key": "08.rolling",
-    "deps": [
-      "428C7F2CF96B87C5"
-    ],
-    "task": "42A0FC7E6573F85F",
-    "item": "createaddition:rolling_mill",
-    "reward": "42E616857FDE4634",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": -10.0
-  },
-  {
-    "id": "42FA171FCFBB0547",
-    "chapter": 8,
-    "key": "08.starwheel",
-    "deps": [
-      "4100000000000C28",
-      "42797F8C0B261933"
-    ],
-    "task": "426094916C9F45A3",
-    "item": "ars_creo:starbuncle_wheel",
-    "reward": "428C3BA914EA0299",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": -12.5
-  },
-  {
-    "id": "427C2F3DE0B2BC89",
-    "chapter": 8,
-    "key": "08.exp",
-    "deps": [
-      "4100000000000464"
-    ],
-    "task": "42D3A66D0CC6C094",
-    "item": "create_enchantment_industry:mechanical_grindstone",
-    "reward": "42606D399C82D631",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": 2.5
-  },
-  {
-    "id": "424A2D279406C962",
-    "chapter": 8,
-    "key": "08.enchant",
-    "deps": [
-      "427C2F3DE0B2BC89",
-      "42D9CBC55B71AE30"
-    ],
-    "task": "42F67CD35A1DFCA5",
-    "item": "create_enchantment_industry:blaze_enchanter",
-    "reward": "425D8D35927D343B",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 7.5,
-    "y": -7.5
-  },
-  {
-    "id": "424B0A8D2191EDA2",
-    "chapter": 8,
-    "key": "08.dragonfluid",
-    "deps": [
-      "42827A7305B2F070",
-      "4100000000001400"
-    ],
-    "task": "429D83E857E8A5A1",
-    "item": "create_dragons_plus:dragon_breath_bucket",
-    "reward": "42C67AD7171E5EB0",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 10.0,
-    "y": -10.0
-  },
-  {
-    "id": "4271D50CD2A49756",
-    "chapter": 9,
-    "key": "09.cable",
-    "deps": [
-      "4100000000000838"
-    ],
-    "task": "42427C8CDE197FA4",
-    "item": "mekanism:basic_universal_cable",
-    "reward": "422953891AE40A4F",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": 0
-  },
-  {
-    "id": "42F423C8438DA24D",
-    "chapter": 9,
-    "key": "09.configurator",
-    "deps": [
-      "410000000000083C"
-    ],
-    "task": "422DDC4102BC2709",
-    "item": "mekanism:configurator",
-    "reward": "4289116ED4D87148",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": 2.5
-  },
-  {
-    "id": "42C728E96F95F87A",
-    "chapter": 9,
-    "key": "09.cube",
-    "deps": [
-      "4271D50CD2A49756",
-      "4100000000000844"
-    ],
-    "task": "424A7C0BBB62B3A6",
-    "item": "mekanism:basic_energy_cube",
-    "reward": "4238E5723D37D034",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 0
-  },
-  {
-    "id": "420BC4BE1E9A2A48",
-    "chapter": 9,
-    "key": "09.trans",
-    "deps": [
-      "42F423C8438DA24D"
-    ],
-    "task": "42D06C70C5CF6DA4",
-    "item": "mekanism:basic_logistical_transporter",
-    "reward": "42FFC502A88A72E2",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 2.5
-  },
-  {
-    "id": "42AF6D0B0780D891",
-    "chapter": 9,
-    "key": "09.side",
-    "deps": [
-      "420BC4BE1E9A2A48"
-    ],
-    "task": "424F671BABA79AD6",
-    "item": "mekanism:logistical_sorter",
-    "reward": "423A7D2C9CB85AE5",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": 0
-  },
-  {
-    "id": "42C2A2271ACD8EEF",
-    "chapter": 9,
-    "key": "09.pipe",
-    "deps": [
-      "42F423C8438DA24D"
-    ],
-    "task": "42A71C004CBA84B9",
-    "item": "mekanism:basic_mechanical_pipe",
-    "reward": "42C05960AB517D0E",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": -5.0
-  },
-  {
-    "id": "421902A3CEC2B41C",
-    "chapter": 9,
-    "key": "09.tank",
-    "deps": [
-      "42C2A2271ACD8EEF"
-    ],
-    "task": "4287E59C0394AF37",
-    "item": "mekanism:basic_fluid_tank",
-    "reward": "42C5D59E32CD747C",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": 2.5
-  },
-  {
-    "id": "42B2B52A1C962D67",
-    "chapter": 9,
-    "key": "09.tube",
-    "deps": [
-      "42F423C8438DA24D"
-    ],
-    "task": "42057993037D8911",
-    "item": "mekanism:basic_pressurized_tube",
-    "reward": "42A6A54825A79EFE",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 5.0
-  },
-  {
-    "id": "4235CFB3EE41A949",
-    "chapter": 9,
-    "key": "09.chemicaltank",
-    "deps": [
-      "42B2B52A1C962D67"
-    ],
-    "task": "42F63C3DED6DDEEE",
-    "item": "mekanism:basic_chemical_tank",
-    "reward": "42C3C2790A39B9A8",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": -5.0
-  },
-  {
-    "id": "427C7B0AFA9727A7",
-    "chapter": 9,
-    "key": "09.smelter",
-    "deps": [
-      "4100000000000848",
-      "4271D50CD2A49756"
-    ],
-    "task": "420C91C9CE7D41B2",
-    "item": "mekanism:energized_smelter",
-    "reward": "4245319144FC3C7F",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": -7.5
-  },
-  {
-    "id": "424F36A1B211AEDF",
-    "chapter": 9,
-    "key": "09.crusher",
-    "deps": [
-      "4100000000000848"
-    ],
-    "task": "4287DAF4D4DFCDDE",
-    "item": "mekanism:crusher",
-    "reward": "4270CF4422BE8DE7",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": -5.0
-  },
-  {
-    "id": "42CFB3213638F9CD",
-    "chapter": 9,
-    "key": "09.ore2",
-    "deps": [
-      "427C7B0AFA9727A7",
-      "4100000000000848"
-    ],
-    "task": "4228B24ED81F3169",
-    "item": "mekanism:dust_osmium",
-    "reward": "42CF572239604C1E",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": 5.0
-  },
-  {
-    "id": "420814309CF09943",
-    "chapter": 9,
-    "key": "09.sepwater",
-    "deps": [
-      "421902A3CEC2B41C",
-      "4235CFB3EE41A949",
-      "4100000000001BBC"
-    ],
-    "task": "429C8CEDFCB8D270",
-    "item": "mekanism:electrolytic_separator",
-    "reward": "426C54461D594A7E",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 7.5,
-    "y": 0
-  },
-  {
-    "id": "421171340E1910B7",
-    "chapter": 9,
-    "key": "09.purify",
-    "deps": [
-      "420814309CF09943"
-    ],
-    "task": "42C06D64D2200253",
-    "item": "mekanism:purification_chamber",
-    "reward": "42A9342A1DE2EAD5",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 10.0,
-    "y": 0
-  },
-  {
-    "id": "42EAE16D7CD8DB6A",
-    "chapter": 9,
-    "key": "09.inject",
-    "deps": [
-      "421171340E1910B7"
-    ],
-    "task": "421022155E0B3CDC",
-    "item": "mekanism:chemical_injection_chamber",
-    "reward": "427E318B81CF620A",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 12.5,
-    "y": 0
-  },
-  {
-    "id": "42A93710D4082225",
-    "chapter": 9,
-    "key": "09.dissolve",
-    "deps": [
-      "42EAE16D7CD8DB6A"
-    ],
-    "task": "42A66DC9854614D4",
-    "item": "mekanism:chemical_dissolution_chamber",
-    "reward": "42D37DF2130B9125",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 15.0,
-    "y": 0
-  },
-  {
-    "id": "42DC8364CD09EE66",
-    "chapter": 9,
-    "key": "09.wash",
-    "deps": [
-      "42A93710D4082225"
-    ],
-    "task": "42F7566201D7E674",
-    "item": "mekanism:chemical_washer",
-    "reward": "42B76CE06C576A81",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 17.5,
-    "y": 0
-  },
-  {
-    "id": "4292BDF1ECD1ECB9",
-    "chapter": 9,
-    "key": "09.crystal",
-    "deps": [
-      "42DC8364CD09EE66"
-    ],
-    "task": "42DFB60876473EF1",
-    "item": "mekanism:chemical_crystallizer",
-    "reward": "42042C21760C7379",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 20.0,
-    "y": 0
-  },
-  {
-    "id": "42CA3491CA11D44F",
-    "chapter": 9,
-    "key": "09.factory",
-    "deps": [
-      "427C7B0AFA9727A7"
-    ],
-    "task": "428C947DA3883445",
-    "item": "mekanism:basic_smelting_factory",
-    "reward": "4255BE294B73939D",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": -7.5
-  },
-  {
-    "id": "4244519988C5A847",
-    "chapter": 9,
-    "key": "09.upgrades",
-    "deps": [
-      "42CA3491CA11D44F"
-    ],
-    "task": "4253132BF192E1AA",
-    "item": "mekanism:upgrade_speed",
-    "reward": "4294B6E5012A88A8",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 7.5,
-    "y": 2.5
-  },
-  {
-    "id": "4247E49AB8359141",
-    "chapter": 9,
-    "key": "09.wind",
-    "deps": [
-      "42C728E96F95F87A"
-    ],
-    "task": "42444BF3C2DC15E8",
-    "item": "mekanismgenerators:wind_generator",
-    "reward": "425CBB2D52A82BF0",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": 7.5
-  },
-  {
-    "id": "42532362A14265B2",
-    "chapter": 9,
-    "key": "09.bio",
-    "deps": [
-      "424F36A1B211AEDF"
-    ],
-    "task": "4291E4BB5175BD8A",
-    "item": "mekanismgenerators:bio_generator",
-    "reward": "42BB5ED51B91564D",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 7.5
-  },
-  {
-    "id": "42936983FF478F53",
-    "chapter": 9,
-    "key": "09.pump",
-    "deps": [
-      "421902A3CEC2B41C"
-    ],
-    "task": "4293A6E24D2C303D",
-    "item": "mekanism:electric_pump",
-    "reward": "425E2BC652DBF718",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 7.5,
-    "y": -5.0
-  },
-  {
-    "id": "42741FDF6654F3E8",
-    "chapter": 9,
-    "key": "09.evap",
-    "deps": [
-      "420814309CF09943"
-    ],
-    "task": "423DD3969A6A04EC",
-    "item": "mekanism:thermal_evaporation_controller",
-    "reward": "426AF7D9CDC5EA61",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 10.0,
-    "y": 2.5
-  },
-  {
-    "id": "42860F4EB63F4ADE",
-    "chapter": 9,
-    "key": "09.prcguide",
-    "deps": [
-      "4100000000001BCC",
-      "42B2B52A1C962D67"
-    ],
-    "task": "421E9E59428DC1A0",
-    "item": "mekanism:hdpe_sheet",
-    "reward": "42171EE050FB106D",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": -10.0
-  },
-  {
-    "id": "420B2DB1AF44A5B0",
-    "chapter": 9,
-    "key": "09.fuelguide",
-    "deps": [
-      "4100000000001BC0",
-      "4235CFB3EE41A949"
-    ],
-    "task": "4211243457A3E8F5",
-    "item": "mekanismgenerators:fission_reactor_port",
-    "reward": "4208AC55A574193F",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 7.5,
-    "y": 5.0
-  },
-  {
-    "id": "42708D9CDB37D5C5",
-    "chapter": 9,
-    "key": "09.waste",
-    "deps": [
-      "420B2DB1AF44A5B0"
-    ],
-    "task": "42F47834F1ACB14A",
-    "item": "mekanism:radioactive_waste_barrel",
-    "reward": "423AC9FFD500BA72",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 10.0,
-    "y": -5.0
-  },
-  {
-    "id": "42D132F41413238A",
-    "chapter": 9,
-    "key": "09.turbine",
-    "deps": [
-      "420B2DB1AF44A5B0"
-    ],
-    "task": "4279C45E614C85FB",
-    "item": "mekanismgenerators:turbine_casing",
-    "reward": "4263A9D73A7ACCE0",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 10.0,
-    "y": 5.0
-  },
-  {
-    "id": "4244CBC919B6AF98",
-    "chapter": 9,
-    "key": "09.polguide",
-    "deps": [
-      "42708D9CDB37D5C5",
-      "4100000000001BC8",
-      "42860F4EB63F4ADE"
-    ],
-    "task": "4243A8A4C9A3985D",
-    "item": "mekanism:pellet_polonium",
-    "reward": "4288504EB5B3C643",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 12.5,
-    "y": 2.5
-  },
-  {
-    "id": "42A8CA2CCB706218",
-    "chapter": 9,
-    "key": "09.fusion",
-    "deps": [
-      "42741FDF6654F3E8",
-      "42B2B52A1C962D67"
-    ],
-    "task": "42460E108832ED0E",
-    "item": "mekanismgenerators:fusion_reactor_controller",
-    "reward": "42EED42E4C079DD6",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 12.5,
-    "y": -5.0
-  },
-  {
-    "id": "42975E9C3AE12BA5",
-    "chapter": 9,
-    "key": "09.digital",
-    "deps": [
-      "42CA3491CA11D44F"
-    ],
-    "task": "42DA9CAE9D6D1033",
-    "item": "mekanism:digital_miner",
-    "reward": "42FE1EAB59BB7658",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 7.5,
-    "y": -7.5
-  },
-  {
-    "id": "42535A27CF8C0B3D",
-    "chapter": 9,
-    "key": "09.qio",
-    "deps": [
-      "41000000000017E8"
-    ],
-    "task": "422CEB9F4B3EAE68",
-    "item": "mekanism:qio_drive_array",
-    "reward": "42DD2FCA6BE51EF6",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": 5.0
-  },
-  {
-    "id": "42C5A4B8101B0A69",
-    "chapter": 9,
-    "key": "09.suit",
-    "deps": [
-      "41000000000017E8"
-    ],
-    "task": "42A507E81971F7AC",
-    "item": "mekanism:meka_tool",
-    "reward": "423C48215464F83F",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": -7.5
-  },
-  {
-    "id": "42F112084D2CBB46",
-    "chapter": 10,
-    "key": "10.compass",
-    "deps": [
-      "4100000000001010"
-    ],
-    "task": "4257FF7A3A88E1D2",
-    "item": "ae2:meteorite_compass",
-    "reward": "42A5738C72C18106",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": 0
-  },
-  {
-    "id": "42FFB06BB5366B21",
-    "chapter": 10,
-    "key": "10.silicon",
-    "deps": [
-      "410000000000101C"
-    ],
-    "task": "428D02D1B4BBD323",
-    "item": "ae2:silicon",
-    "reward": "42BC6899539461F9",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": 2.5
-  },
-  {
-    "id": "42CA1FD15BF18BF9",
-    "chapter": 10,
-    "key": "10.logic",
-    "deps": [
-      "42FFB06BB5366B21"
-    ],
-    "task": "428221B0B2092F54",
-    "item": "ae2:logic_processor",
-    "reward": "42EF9AADBF339422",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 0
-  },
-  {
-    "id": "42AD1010B1A2FF7A",
-    "chapter": 10,
-    "key": "10.acceptor",
-    "deps": [
-      "42CA1FD15BF18BF9",
-      "4100000000001018"
-    ],
-    "task": "4201FB003BE7E2B4",
-    "item": "ae2:energy_acceptor",
-    "reward": "423D3A84349D3E44",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": 0
-  },
-  {
-    "id": "429A57F995885EB7",
-    "chapter": 10,
-    "key": "10.wire",
-    "deps": [
-      "42AD1010B1A2FF7A"
-    ],
-    "task": "424EA2D52ECB3E09",
-    "item": "ae2:fluix_glass_cable",
-    "reward": "42AA322BEC4EEF78",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 7.5,
-    "y": 0
-  },
-  {
-    "id": "42EA8135ED0BF982",
-    "chapter": 10,
-    "key": "10.terminal",
-    "deps": [
-      "429A57F995885EB7",
-      "410000000000102C"
-    ],
-    "task": "42B3722D0E4F6FCE",
-    "item": "ae2:terminal",
-    "reward": "4234F7CFC19A1281",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 10.0,
-    "y": 0
-  },
-  {
-    "id": "42BE70AB0BA26A11",
-    "chapter": 10,
-    "key": "10.craftterminal",
-    "deps": [
-      "42EA8135ED0BF982"
-    ],
-    "task": "421204154D7742C0",
-    "item": "ae2:crafting_terminal",
-    "reward": "42C0B4EFD83DEFD1",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 12.5,
-    "y": 0
-  },
-  {
-    "id": "4242F58DA5E438BC",
-    "chapter": 10,
-    "key": "10.cell4",
-    "deps": [
-      "42EA8135ED0BF982"
-    ],
-    "task": "42C6410950FBFA4F",
-    "item": "ae2:item_storage_cell_4k",
-    "reward": "42228E8BCE528FE0",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 12.5,
-    "y": 2.5
-  },
-  {
-    "id": "42EFC8C2420CC8E5",
-    "chapter": 10,
-    "key": "10.workbench",
-    "deps": [
-      "4242F58DA5E438BC"
-    ],
-    "task": "425B67672C2DBD90",
-    "item": "ae2:cell_workbench",
-    "reward": "4208C7F6E0177CAE",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 15.0,
-    "y": 0
-  },
-  {
-    "id": "420D252DC3091812",
-    "chapter": 10,
-    "key": "10.import",
-    "deps": [
-      "42EA8135ED0BF982"
-    ],
-    "task": "424B710A44F7DDEE",
-    "item": "ae2:import_bus",
-    "reward": "42245FD55E59D1F3",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 12.5,
-    "y": -5.0
-  },
-  {
-    "id": "42C2D3134BCCB00D",
-    "chapter": 10,
-    "key": "10.export",
-    "deps": [
-      "42EA8135ED0BF982"
-    ],
-    "task": "42AF4F9FC885DF27",
-    "item": "ae2:export_bus",
-    "reward": "421F6161A9A22AD0",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 12.5,
-    "y": 5.0
-  },
-  {
-    "id": "42D8D433F2907E41",
-    "chapter": 10,
-    "key": "10.storage",
-    "deps": [
-      "42EA8135ED0BF982"
-    ],
-    "task": "42B8DAB41C96DF2C",
-    "item": "ae2:storage_bus",
-    "reward": "420D45101818BAB6",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 12.5,
-    "y": -7.5
-  },
-  {
-    "id": "42D32C4680969C94",
-    "chapter": 10,
-    "key": "10.smart",
-    "deps": [
-      "429A57F995885EB7"
-    ],
-    "task": "42C1F89B01AA0681",
-    "item": "ae2:fluix_smart_cable",
-    "reward": "42302E4ABDED3C1D",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 10.0,
-    "y": 2.5
-  },
-  {
-    "id": "4264E27286DC77FD",
-    "chapter": 10,
-    "key": "10.controller",
-    "deps": [
-      "42D32C4680969C94",
-      "42CA1FD15BF18BF9"
-    ],
-    "task": "427D689491688AB0",
-    "item": "ae2:controller",
-    "reward": "42741A9A5E68A02F",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 12.5,
-    "y": 7.5
-  },
-  {
-    "id": "4235B1474D4DE947",
-    "chapter": 10,
-    "key": "10.dense",
-    "deps": [
-      "4264E27286DC77FD"
-    ],
-    "task": "42B5759EACBD0CA6",
-    "item": "ae2:fluix_smart_dense_cable",
-    "reward": "42B166E590C75730",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 15.0,
-    "y": 2.5
-  },
-  {
-    "id": "4252CE0D1EE8E281",
-    "chapter": 10,
-    "key": "10.p2p",
-    "deps": [
-      "4235B1474D4DE947"
-    ],
-    "task": "42B4FBAD5F2B52FF",
-    "item": "ae2:me_p2p_tunnel",
-    "reward": "426941F3EB401CF9",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 17.5,
-    "y": 0
-  },
-  {
-    "id": "4231C6ACD99CAD6C",
-    "chapter": 10,
-    "key": "10.pattern",
-    "deps": [
-      "42BE70AB0BA26A11"
-    ],
-    "task": "4288EEBF6C694396",
-    "item": "ae2:pattern_encoding_terminal",
-    "reward": "42002A6BEF45AB38",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 15.0,
-    "y": -5.0
-  },
-  {
-    "id": "42BCBBB9C839DDDC",
-    "chapter": 10,
-    "key": "10.provider",
-    "deps": [
-      "4231C6ACD99CAD6C"
-    ],
-    "task": "425AFDB540842407",
-    "item": "ae2:pattern_provider",
-    "reward": "42F8213ECE4CD507",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 17.5,
-    "y": 2.5
-  },
-  {
-    "id": "42D6808185F529DD",
-    "chapter": 10,
-    "key": "10.assembler",
-    "deps": [
-      "42BCBBB9C839DDDC"
-    ],
-    "task": "4246353E771386CD",
-    "item": "ae2:molecular_assembler",
-    "reward": "4235983339835A1C",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 20.0,
-    "y": 0
-  },
-  {
-    "id": "42B4A189CEEA461A",
-    "chapter": 10,
-    "key": "10.cpu",
-    "deps": [
-      "42BCBBB9C839DDDC"
-    ],
-    "task": "42975EA89669CF17",
-    "item": "ae2:1k_crafting_storage",
-    "reward": "42AF7F0035882FFC",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 20.0,
-    "y": 2.5
-  },
-  {
-    "id": "42DEDB3575A82A67",
-    "chapter": 10,
-    "key": "10.processing",
-    "deps": [
-      "42B4A189CEEA461A",
-      "42C2D3134BCCB00D"
-    ],
-    "task": "42D656302E008B3F",
-    "item": "ae2:processing_pattern",
-    "reward": "42E103918EA58E9B",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 22.5,
-    "y": 0
-  },
-  {
-    "id": "424C931E06D1A271",
-    "chapter": 10,
-    "key": "10.level",
-    "deps": [
-      "42DEDB3575A82A67"
-    ],
-    "task": "424C49EDE8658373",
-    "item": "ae2:level_emitter",
-    "reward": "4207DEDB7A08C450",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 25.0,
-    "y": 0
-  },
-  {
-    "id": "42F1E03273FA80A0",
-    "chapter": 10,
-    "key": "10.wireless",
-    "deps": [
-      "4264E27286DC77FD"
-    ],
-    "task": "426AE8A01F952CE6",
-    "item": "ae2:wireless_access_point",
-    "reward": "42F9992C5E17334B",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 15.0,
-    "y": 5.0
-  },
-  {
-    "id": "420DBC4898A4E614",
-    "chapter": 10,
-    "key": "10.universal",
-    "deps": [
-      "42F1E03273FA80A0"
-    ],
-    "task": "42E214E88481D32C",
-    "item": "ae2wtlib:wireless_universal_terminal",
-    "reward": "423C9DB93C1422DA",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 17.5,
-    "y": -5.0
-  },
-  {
-    "id": "42861825E5CE1F56",
-    "chapter": 10,
-    "key": "10.chem",
-    "deps": [
-      "4100000000001030",
-      "420D252DC3091812"
-    ],
-    "task": "4256A346AB7957FF",
-    "item": "appmek:chemical_storage_cell_4k",
-    "reward": "427A2E41A61FCD48",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 15.0,
-    "y": -7.5
-  },
-  {
-    "id": "4236BCAC0694F600",
-    "chapter": 10,
-    "key": "10.source",
-    "deps": [
-      "4100000000001034",
-      "42EA8135ED0BF982"
-    ],
-    "task": "4276DE67EB80E178",
-    "item": "arseng:source_acceptor",
-    "reward": "422424EE1891F613",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 12.5,
-    "y": -10.0
-  },
-  {
-    "id": "426D1610D7C56469",
-    "chapter": 11,
-    "key": "11.powcab",
-    "deps": [
-      "4100000000000838",
-      "410000000000084C"
-    ],
-    "task": "4214DE4BBCCE8C52",
-    "item": "powah:energy_cable_starter",
-    "reward": "42E943E70216DBCC",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": 0
-  },
-  {
-    "id": "42F189BC78F43FE4",
-    "chapter": 11,
-    "key": "11.powcell",
-    "deps": [
-      "426D1610D7C56469"
-    ],
-    "task": "42131C4EC05E5FDF",
-    "item": "powah:energy_cell_starter",
-    "reward": "426643EC00F55072",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 0
-  },
-  {
-    "id": "4251175109AAF490",
-    "chapter": 11,
-    "key": "11.furnator",
-    "deps": [
-      "426D1610D7C56469"
-    ],
-    "task": "420507380187CEEC",
-    "item": "powah:furnator_starter",
-    "reward": "4242A6ABD88EF8AE",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 2.5
-  },
-  {
-    "id": "4283FEE9D67F83EC",
-    "chapter": 11,
-    "key": "11.thermo",
-    "deps": [
-      "426D1610D7C56469"
-    ],
-    "task": "42F10BD1AC9646DB",
-    "item": "powah:thermo_generator_starter",
-    "reward": "425B18F3AB8EC09A",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": -5.0
-  },
-  {
-    "id": "424BF9E5BB9CB074",
-    "chapter": 11,
-    "key": "11.energized",
-    "deps": [
-      "4100000000000850",
-      "426D1610D7C56469"
-    ],
-    "task": "422A07B5148514C1",
-    "item": "powah:steel_energized",
-    "reward": "42E8B635D8FA1289",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 5.0
-  },
-  {
-    "id": "420C08A2C28D674C",
-    "chapter": 11,
-    "key": "11.blazing",
-    "deps": [
-      "424BF9E5BB9CB074"
-    ],
-    "task": "4209233B1BC57CBF",
-    "item": "powah:crystal_blazing",
-    "reward": "42906265789DB964",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": 0
-  },
-  {
-    "id": "4280C9222EC1F010",
-    "chapter": 11,
-    "key": "11.spirited",
-    "deps": [
-      "41000000000017E4"
-    ],
-    "task": "424C171971E088AE",
-    "item": "powah:crystal_spirited",
-    "reward": "429C15A1EBF929BC",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": 2.5
-  },
-  {
-    "id": "423EDDDF1E9C3D5B",
-    "chapter": 11,
-    "key": "11.reactor",
-    "deps": [
-      "424BF9E5BB9CB074"
-    ],
-    "task": "424EA69CA1359528",
-    "item": "powah:reactor_basic",
-    "reward": "42039B5818C137ED",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": 2.5
-  },
-  {
-    "id": "423A60F7E4A8CD9A",
-    "chapter": 11,
-    "key": "11.gate",
-    "deps": [
-      "42F189BC78F43FE4"
-    ],
-    "task": "42E41DA51522A9C0",
-    "item": "powah:ender_gate_starter",
-    "reward": "42C791FFDD91554F",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": -5.0
-  },
-  {
-    "id": "42E0ADBB371DF536",
-    "chapter": 11,
-    "key": "11.battery",
-    "deps": [
-      "42F189BC78F43FE4"
-    ],
-    "task": "42A9DEAF2238C6ED",
-    "item": "powah:battery_basic",
-    "reward": "42A620BE66D05F10",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": 5.0
-  },
-  {
-    "id": "4257D42C34266A46",
-    "chapter": 11,
-    "key": "11.manual",
-    "deps": [
-      "4100000000000468"
-    ],
-    "task": "421932262B43B05D",
-    "item": "immersiveengineering:manual",
-    "reward": "42CEE49C90E527A8",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": -5.0
-  },
-  {
-    "id": "42C4C6F88CF61E33",
-    "chapter": 11,
-    "key": "11.connector",
-    "deps": [
-      "410000000000046C",
-      "4257D42C34266A46"
-    ],
-    "task": "42901D3C871E989E",
-    "item": "immersiveengineering:connector_lv",
-    "reward": "427B4180B0F583B0",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": -7.5
-  },
-  {
-    "id": "42A5553C57D1D5F4",
-    "chapter": 11,
-    "key": "11.relay",
-    "deps": [
-      "42C4C6F88CF61E33"
-    ],
-    "task": "423D170739F77D2E",
-    "item": "immersiveengineering:connector_lv_relay",
-    "reward": "42BF08EDC5606139",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": -7.5
-  },
-  {
-    "id": "42DBA282E3D83950",
-    "chapter": 11,
-    "key": "11.capacitor",
-    "deps": [
-      "42C4C6F88CF61E33"
-    ],
-    "task": "421883FC408352D4",
-    "item": "immersiveengineering:capacitor_lv",
-    "reward": "423981D565D09016",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": 7.5
-  },
-  {
-    "id": "42A9B221D9FE8CD5",
-    "chapter": 11,
-    "key": "11.creosote",
-    "deps": [
-      "4257D42C34266A46"
-    ],
-    "task": "42126FAA39B78107",
-    "item": "immersiveengineering:creosote_bucket",
-    "reward": "42A30D3A059A851D",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 7.5
-  },
-  {
-    "id": "42DBD4D33E01A261",
-    "chapter": 11,
-    "key": "11.steel",
-    "deps": [
-      "42A9B221D9FE8CD5"
-    ],
-    "task": "42C146704655F252",
-    "item": "immersiveengineering:ingot_steel",
-    "reward": "42AEE9B43E975A56",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": -10.0
-  },
-  {
-    "id": "42B70A700B9B180D",
-    "chapter": 11,
-    "key": "11.conveyor",
-    "deps": [
-      "42A9B221D9FE8CD5"
-    ],
-    "task": "42135ADE05500C56",
-    "item": "immersiveengineering:conveyor_basic",
-    "reward": "424154BCE9703BA1",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": 10.0
-  },
-  {
-    "id": "423D60273EC99F58",
-    "chapter": 11,
-    "key": "11.pipe",
-    "deps": [
-      "42DBD4D33E01A261"
-    ],
-    "task": "42C528A2294FC0C5",
-    "item": "immersiveengineering:fluid_pipe",
-    "reward": "427F0E741F8AC4F3",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 7.5,
-    "y": 0
-  },
-  {
-    "id": "42ACB5C7CD8676B8",
-    "chapter": 11,
-    "key": "11.press",
-    "deps": [
-      "42DBD4D33E01A261",
-      "42B70A700B9B180D",
-      "42DBA282E3D83950"
-    ],
-    "task": "4288B49183D9BBD0",
-    "item": "immersiveengineering:mold_plate",
-    "reward": "4267E6E7FB5A7B51",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 7.5,
-    "y": 2.5
-  },
-  {
-    "id": "423833F5A36A5C92",
-    "chapter": 11,
-    "key": "11.crusher",
-    "deps": [
-      "42DBD4D33E01A261",
-      "42DBA282E3D83950"
-    ],
-    "task": "42DB2D507D3278B0",
-    "item": "immersiveengineering:heavy_engineering",
-    "reward": "42CA64AAD64D1B56",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 7.5,
-    "y": -5.0
-  },
-  {
-    "id": "42F804811E709B75",
-    "chapter": 12,
-    "key": "12.scriber",
-    "deps": [
-      "4100000000000C1C"
-    ],
-    "task": "420CADF3E8D92B7B",
-    "item": "ars_nouveau:scribes_table",
-    "reward": "42B3517E856C3208",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": 0
-  },
-  {
-    "id": "42BD19A3CA30CEF1",
-    "chapter": 12,
-    "key": "12.glyph",
-    "deps": [
-      "42F804811E709B75"
-    ],
-    "task": "4222D076CB2D2B53",
-    "item": "ars_nouveau:glyph_light",
-    "reward": "4245CCDB7DD6C894",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 0
-  },
-  {
-    "id": "42643A74BD972FD6",
-    "chapter": 12,
-    "key": "12.essence",
-    "deps": [
-      "4100000000000C24"
-    ],
-    "task": "42046AF37773A427",
-    "item": "ars_nouveau:manipulation_essence",
-    "reward": "42A780A868BD9560",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": 2.5
-  },
-  {
-    "id": "42895D0D32E2E00D",
-    "chapter": 12,
-    "key": "12.source",
-    "deps": [
-      "4100000000000C28"
-    ],
-    "task": "425ABD0C89F15BB2",
-    "item": "ars_nouveau:agronomic_sourcelink",
-    "reward": "423C027F1BFA7012",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": -5.0
-  },
-  {
-    "id": "42AAA85805FD3DB8",
-    "chapter": 12,
-    "key": "12.relay",
-    "deps": [
-      "42895D0D32E2E00D"
-    ],
-    "task": "423B37FF1702FBC4",
-    "item": "ars_nouveau:relay",
-    "reward": "429F1D77630FF929",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 2.5
-  },
-  {
-    "id": "42A6FE0B33DFCC62",
-    "chapter": 12,
-    "key": "12.wand",
-    "deps": [
-      "42895D0D32E2E00D"
-    ],
-    "task": "425F0B102708F849",
-    "item": "ars_nouveau:dominion_wand",
-    "reward": "4221783E45CAC9D3",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": -5.0
+    "reward_count": 4,
+    "x": 16.2,
+    "y": 3.2,
+    "track": "main"
   },
   {
     "id": "42591854EC2DF0E8",
-    "chapter": 12,
+    "chapter": 3,
     "key": "12.pedestal",
     "deps": [
       "4100000000000C30"
@@ -2715,106 +811,65 @@
     "reward": "42636823F73DB035",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 0.0,
-    "y": 5.0
+    "x": 13.5,
+    "y": 3.2,
+    "track": "main"
   },
   {
-    "id": "42E7A5DD82A6174F",
-    "chapter": 12,
-    "key": "12.apprentice",
-    "deps": [
-      "42591854EC2DF0E8",
-      "42BD19A3CA30CEF1"
-    ],
-    "task": "4202C536C02F5B71",
-    "item": "ars_nouveau:apprentice_spell_book",
-    "reward": "420DE357821F98D0",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": 0
-  },
-  {
-    "id": "42E81FE2E68AE7E5",
-    "chapter": 12,
-    "key": "12.archmage",
-    "deps": [
-      "42E7A5DD82A6174F"
-    ],
-    "task": "4201A6A092EBC276",
-    "item": "ars_nouveau:archmage_spell_book",
-    "reward": "4254550AADC12149",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 7.5,
-    "y": 0
-  },
-  {
-    "id": "42493467D56CEAD8",
-    "chapter": 12,
-    "key": "12.ritual",
+    "id": "42A6FE0B33DFCC62",
+    "chapter": 3,
+    "key": "12.wand",
     "deps": [
       "42591854EC2DF0E8"
     ],
-    "task": "42B4EAEB6EC4A57B",
-    "item": "ars_nouveau:ritual_brazier",
-    "reward": "421375ED79A9BC6E",
+    "task": "425F0B102708F849",
+    "item": "ars_nouveau:dominion_wand",
+    "reward": "4221783E45CAC9D3",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": 5.0
+    "x": 10.8,
+    "y": 3.2,
+    "track": "main"
   },
   {
-    "id": "42BDD53B0BBD8DE0",
-    "chapter": 12,
-    "key": "12.starbuncle",
+    "id": "42AAA85805FD3DB8",
+    "chapter": 3,
+    "key": "12.relay",
     "deps": [
-      "42493467D56CEAD8"
+      "42A6FE0B33DFCC62"
     ],
-    "task": "42432C75784AFB0E",
-    "item": "ars_nouveau:starbuncle_charm",
-    "reward": "42834B99A087C4A4",
+    "task": "423B37FF1702FBC4",
+    "item": "ars_nouveau:relay",
+    "reward": "429F1D77630FF929",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 5.0,
-    "y": 2.5
+    "x": 8.1,
+    "y": 3.2,
+    "track": "main"
   },
   {
-    "id": "427FC10396938B9E",
-    "chapter": 12,
-    "key": "12.drygmy",
+    "id": "42643A74BD972FD6",
+    "chapter": 3,
+    "key": "12.essence",
     "deps": [
-      "42493467D56CEAD8"
+      "42AAA85805FD3DB8"
     ],
-    "task": "4295A3AE03889E2D",
-    "item": "ars_nouveau:drygmy_charm",
-    "reward": "4209372E9DF90594",
+    "task": "42046AF37773A427",
+    "item": "ars_nouveau:manipulation_essence",
+    "reward": "42A780A868BD9560",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 5.0,
-    "y": -5.0
-  },
-  {
-    "id": "42C63E664561F392",
-    "chapter": 12,
-    "key": "12.wixie",
-    "deps": [
-      "42493467D56CEAD8"
-    ],
-    "task": "42DF54F20CBE1F29",
-    "item": "ars_nouveau:wixie_charm",
-    "reward": "422ABEB4521575D5",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": 5.0
+    "x": 5.4,
+    "y": 3.2,
+    "track": "main",
+    "checkpoint": true
   },
   {
     "id": "42F7CB37837B1032",
-    "chapter": 13,
+    "chapter": 4,
     "key": "13.occbook",
     "deps": [
-      "4100000000000450"
+      "42643A74BD972FD6"
     ],
     "task": "4255BD979B9D1F71",
     "item": "occultism:datura_seeds",
@@ -2822,14 +877,30 @@
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 0.0,
-    "y": 0
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "4100000000000C38",
+    "chapter": 4,
+    "key": "spirit",
+    "deps": [
+      "42F7CB37837B1032"
+    ],
+    "task": "4100000000000C39",
+    "item": "occultism:spirit_attuned_gem",
+    "reward": "4100000000000C3A",
+    "reward_item": "minecraft:diamond",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 0.0,
+    "track": "main"
   },
   {
     "id": "4288488BF8F9630F",
-    "chapter": 13,
+    "chapter": 4,
     "key": "13.chalk",
     "deps": [
-      "42F7CB37837B1032",
       "4100000000000C38"
     ],
     "task": "42B216670D6E4BEE",
@@ -2837,12 +908,13 @@
     "reward": "4257D14C307BF07A",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": 0
+    "x": 5.4,
+    "y": 0.0,
+    "track": "main"
   },
   {
     "id": "422BE6BBEBC6D0A7",
-    "chapter": 13,
+    "chapter": 4,
     "key": "13.bound",
     "deps": [
       "4288488BF8F9630F"
@@ -2852,178 +924,93 @@
     "reward": "42C3580623DBABED",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 5.0,
-    "y": 0
-  },
-  {
-    "id": "42C926CB76FF0085",
-    "chapter": 13,
-    "key": "13.miner",
-    "deps": [
-      "422BE6BBEBC6D0A7"
-    ],
-    "task": "426F66487078869A",
-    "item": "occultism:miner_foliot_unspecialized",
-    "reward": "423912E355CF6C9E",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 7.5,
-    "y": 0
-  },
-  {
-    "id": "42CAA72EA939840A",
-    "chapter": 13,
-    "key": "13.store",
-    "deps": [
-      "422BE6BBEBC6D0A7"
-    ],
-    "task": "42EB3FCF0270457F",
-    "item": "occultism:storage_controller",
-    "reward": "42ABFC55E101CC05",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 7.5,
-    "y": 2.5
-  },
-  {
-    "id": "422C4BF83F764DBB",
-    "chapter": 13,
-    "key": "13.remote",
-    "deps": [
-      "42CAA72EA939840A"
-    ],
-    "task": "42ACE42252ECEDD7",
-    "item": "occultism:storage_remote",
-    "reward": "4241C8F6A9BEFEF5",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 10.0,
-    "y": 0
-  },
-  {
-    "id": "42E73CB056440EE3",
-    "chapter": 13,
-    "key": "13.transport",
-    "deps": [
-      "422BE6BBEBC6D0A7"
-    ],
-    "task": "42C6A2C3C915DA53",
-    "item": "occultism:book_of_calling_foliot_transport_items",
-    "reward": "42C1925E9B6440CC",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 7.5,
-    "y": -5.0
+    "x": 8.1,
+    "y": 0.0,
+    "track": "main"
   },
   {
     "id": "42A733FC2BD5EEF5",
-    "chapter": 13,
+    "chapter": 4,
     "key": "13.wand",
     "deps": [
-      "4100000000000450"
+      "422BE6BBEBC6D0A7"
     ],
     "task": "42D2FCEF1AC038B4",
     "item": "primalmagick:mundane_wand",
     "reward": "42F84EFE88C7EC88",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 0.0,
-    "y": 2.5
-  },
-  {
-    "id": "42554440D19756AB",
-    "chapter": 13,
-    "key": "13.research",
-    "deps": [
-      "42A733FC2BD5EEF5"
-    ],
-    "task": "42FF44C059349BD0",
-    "item": "primalmagick:research_table",
-    "reward": "4200E75539B4782E",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 2.5
+    "x": 10.8,
+    "y": 0.0,
+    "track": "main"
   },
   {
     "id": "42ABDD674B25B34E",
-    "chapter": 13,
+    "chapter": 4,
     "key": "13.arcane",
     "deps": [
-      "42554440D19756AB"
+      "42A733FC2BD5EEF5"
     ],
     "task": "42F1AFC90689E83E",
     "item": "primalmagick:arcane_workbench",
     "reward": "423719C18010817D",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 5.0,
-    "y": 2.5
+    "x": 13.5,
+    "y": 0.0,
+    "track": "main"
   },
   {
-    "id": "426CC461E94BE994",
-    "chapter": 13,
-    "key": "13.analysis",
-    "deps": [
-      "42554440D19756AB"
-    ],
-    "task": "427AFFB738EBE082",
-    "item": "primalmagick:analysis_table",
-    "reward": "421F43F24C87F598",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": -5.0
-  },
-  {
-    "id": "4218D41FA1E5850E",
-    "chapter": 13,
-    "key": "13.essence",
+    "id": "42554440D19756AB",
+    "chapter": 4,
+    "key": "13.research",
     "deps": [
       "42ABDD674B25B34E"
     ],
-    "task": "42B90B60C8E4D9BC",
-    "item": "primalmagick:essence_furnace",
-    "reward": "42354F9713C5963A",
+    "task": "42FF44C059349BD0",
+    "item": "primalmagick:research_table",
+    "reward": "4200E75539B4782E",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 7.5,
-    "y": 5.0
+    "x": 16.2,
+    "y": 0.0,
+    "track": "main"
   },
   {
-    "id": "423BBCAEE10B47BE",
-    "chapter": 13,
-    "key": "13.nexus",
+    "id": "4100000000000C3C",
+    "chapter": 4,
+    "key": "primal",
     "deps": [
-      "4218D41FA1E5850E",
+      "42554440D19756AB"
+    ],
+    "task": "4100000000000C3D",
+    "item": "primalmagick:primalite_ingot",
+    "reward": "4100000000000C3E",
+    "reward_item": "minecraft:gold_ingot",
+    "reward_count": 4,
+    "x": 18.9,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "4100000000000C34",
+    "chapter": 4,
+    "key": "ess",
+    "deps": [
       "4100000000000C3C"
     ],
-    "task": "4260B3279EC2AB2E",
-    "item": "primalmagick:mana_nexus",
-    "reward": "4239DD61835F7ABE",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 10.0,
-    "y": 2.5
-  },
-  {
-    "id": "429C882DCD6E80D3",
-    "chapter": 13,
-    "key": "13.altar",
-    "deps": [
-      "423BBCAEE10B47BE"
-    ],
-    "task": "424CF93DE9E85528",
-    "item": "primalmagick:ritual_altar",
-    "reward": "423390645631F6D9",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 12.5,
-    "y": 0
+    "task": "4100000000000C35",
+    "item": "irons_spellbooks:arcane_essence",
+    "reward": "4100000000000C36",
+    "reward_item": "minecraft:glowstone_dust",
+    "reward_count": 3,
+    "x": 18.9,
+    "y": 3.2,
+    "track": "main"
   },
   {
     "id": "42CA00BD7454F150",
-    "chapter": 13,
+    "chapter": 4,
     "key": "13.ink",
     "deps": [
       "4100000000000C34"
@@ -3033,12 +1020,13 @@
     "reward": "42ABD1DBBD746DF3",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 0.0,
-    "y": -5.0
+    "x": 16.2,
+    "y": 3.2,
+    "track": "main"
   },
   {
     "id": "424164756D97167A",
-    "chapter": 13,
+    "chapter": 4,
     "key": "13.forge",
     "deps": [
       "42CA00BD7454F150"
@@ -3048,12 +1036,13 @@
     "reward": "42D5DC2F0AEFBAFD",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": -5.0
+    "x": 13.5,
+    "y": 3.2,
+    "track": "main"
   },
   {
     "id": "4218C67E503B88E2",
-    "chapter": 13,
+    "chapter": 4,
     "key": "13.book",
     "deps": [
       "424164756D97167A"
@@ -3063,12 +1052,13 @@
     "reward": "4212F37B508C98CD",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 5.0,
-    "y": 5.0
+    "x": 10.8,
+    "y": 3.2,
+    "track": "main"
   },
   {
     "id": "42970A66E896F7EC",
-    "chapter": 13,
+    "chapter": 4,
     "key": "13.inscribe",
     "deps": [
       "4218C67E503B88E2"
@@ -3078,119 +1068,1009 @@
     "reward": "4281CBA616D68DF0",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 7.5,
-    "y": -7.5
+    "x": 8.1,
+    "y": 3.2,
+    "track": "main"
   },
   {
-    "id": "42F5A0845760D9DE",
-    "chapter": 13,
-    "key": "13.upgrade",
+    "id": "42CB415ED67A0E4C",
+    "chapter": 4,
+    "key": "18.crystal",
     "deps": [
       "42970A66E896F7EC"
     ],
-    "task": "429B23E4C39328F4",
-    "item": "irons_spellbooks:mana_upgrade_orb",
-    "reward": "420FEFA22A725F8F",
+    "task": "42D0A2C3A5FDF216",
+    "item": "forbidden_arcanus:arcane_crystal",
+    "reward": "4250D254C741BA12",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 10.0,
-    "y": -5.0
+    "x": 5.4,
+    "y": 3.2,
+    "track": "main"
   },
   {
-    "id": "42B19264A2EE25D0",
-    "chapter": 14,
-    "key": "14.manual",
+    "id": "42F72E679EFA15A7",
+    "chapter": 4,
+    "key": "18.hephaestus",
     "deps": [
-      "41000000000017D4"
+      "42CB415ED67A0E4C"
     ],
-    "task": "42CF0FCBAB65CFEA",
-    "item": "industrialforegoing:pitiful_generator",
-    "reward": "42A7C7FEAF69EE7E",
+    "task": "4216E9CE4F851D1F",
+    "item": "forbidden_arcanus:arcane_polished_darkstone",
+    "reward": "42C53059EAC2DD21",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "425A74F211FAB309",
+    "chapter": 4,
+    "key": "18.pedestal",
+    "deps": [
+      "42F72E679EFA15A7"
+    ],
+    "task": "429C3053BC29B133",
+    "item": "forbidden_arcanus:darkstone_pedestal",
+    "reward": "42675815CFCB8D69",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 0.0,
-    "y": 0
+    "y": 3.2,
+    "track": "main",
+    "checkpoint": true
   },
   {
-    "id": "42906C6680156717",
-    "chapter": 14,
-    "key": "14.latex",
+    "id": "4100000000001004",
+    "chapter": 5,
+    "key": "blank",
     "deps": [
-      "41000000000017D4",
-      "42C2A2271ACD8EEF"
+      "425A74F211FAB309"
     ],
-    "task": "42FFBCFE26016274",
-    "item": "industrialforegoing:latex_bucket",
-    "reward": "42C1A4D048EC41C6",
+    "task": "4100000000001005",
+    "item": "meridian:blank",
+    "reward": "4100000000001006",
+    "reward_item": "minecraft:copper_ingot",
+    "reward_count": 4,
+    "x": 0.0,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "4100000000001008",
+    "chapter": 5,
+    "key": "matrix",
+    "deps": [
+      "4100000000001004"
+    ],
+    "task": "4100000000001009",
+    "item": "meridian:matrix",
+    "reward": "410000000000100A",
+    "reward_item": "minecraft:redstone",
+    "reward_count": 4,
+    "x": 2.7,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "410000000000100C",
+    "chapter": 5,
+    "key": "coil",
+    "deps": [
+      "4100000000001008"
+    ],
+    "task": "410000000000100D",
+    "item": "meridian:coil",
+    "reward": "410000000000100E",
+    "reward_item": "ae2:certus_quartz_crystal",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "4100000000001010",
+    "chapter": 5,
+    "key": "cert",
+    "deps": [
+      "410000000000100C"
+    ],
+    "task": "4100000000001011",
+    "item": "ae2:certus_quartz_crystal",
+    "reward": "4100000000001012",
+    "reward_item": "minecraft:quartz",
+    "reward_count": 4,
+    "x": 8.1,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "4100000000001014",
+    "chapter": 5,
+    "key": "charge",
+    "deps": [
+      "4100000000001010"
+    ],
+    "task": "4100000000001015",
+    "item": "ae2:charger",
+    "reward": "4100000000001016",
+    "reward_item": "minecraft:redstone",
+    "reward_count": 4,
+    "x": 10.8,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "4100000000001018",
+    "chapter": 5,
+    "key": "fluix",
+    "deps": [
+      "4100000000001014"
+    ],
+    "task": "4100000000001019",
+    "item": "ae2:fluix_crystal",
+    "reward": "410000000000101A",
+    "reward_item": "minecraft:gold_ingot",
+    "reward_count": 4,
+    "x": 13.5,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42F112084D2CBB46",
+    "chapter": 5,
+    "key": "10.compass",
+    "deps": [
+      "4100000000001018"
+    ],
+    "task": "4257FF7A3A88E1D2",
+    "item": "ae2:meteorite_compass",
+    "reward": "42A5738C72C18106",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 16.2,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "410000000000101C",
+    "chapter": 5,
+    "key": "ins",
+    "deps": [
+      "42F112084D2CBB46"
+    ],
+    "task": "410000000000101D",
+    "item": "ae2:inscriber",
+    "reward": "410000000000101E",
+    "reward_item": "minecraft:diamond",
+    "reward_count": 2,
+    "x": 18.9,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42FFB06BB5366B21",
+    "chapter": 5,
+    "key": "10.silicon",
+    "deps": [
+      "410000000000101C"
+    ],
+    "task": "428D02D1B4BBD323",
+    "item": "ae2:silicon",
+    "reward": "42BC6899539461F9",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 18.9,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "42CA1FD15BF18BF9",
+    "chapter": 5,
+    "key": "10.logic",
+    "deps": [
+      "42FFB06BB5366B21"
+    ],
+    "task": "428221B0B2092F54",
+    "item": "ae2:logic_processor",
+    "reward": "42EF9AADBF339422",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 16.2,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "4100000000001020",
+    "chapter": 5,
+    "key": "proc",
+    "deps": [
+      "42CA1FD15BF18BF9"
+    ],
+    "task": "4100000000001021",
+    "item": "ae2:engineering_processor",
+    "reward": "4100000000001022",
+    "reward_item": "minecraft:redstone",
+    "reward_count": 4,
+    "x": 13.5,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "4100000000001024",
+    "chapter": 5,
+    "key": "chip",
+    "deps": [
+      "4100000000001020"
+    ],
+    "task": "4100000000001025",
+    "item": "meridian:chip",
+    "reward": "4100000000001026",
+    "reward_item": "ae2:fluix_crystal",
+    "reward_count": 2,
+    "x": 10.8,
+    "y": 3.2,
+    "track": "main",
+    "checkpoint": true
+  },
+  {
+    "id": "42AD1010B1A2FF7A",
+    "chapter": 6,
+    "key": "10.acceptor",
+    "deps": [
+      "4100000000001024"
+    ],
+    "task": "4201FB003BE7E2B4",
+    "item": "ae2:energy_acceptor",
+    "reward": "423D3A84349D3E44",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 0.0,
-    "y": 2.5
+    "y": 0.0,
+    "track": "main"
   },
   {
-    "id": "424291EFA230253A",
-    "chapter": 14,
-    "key": "14.rubber",
+    "id": "429A57F995885EB7",
+    "chapter": 6,
+    "key": "10.wire",
     "deps": [
-      "42906C6680156717"
+      "42AD1010B1A2FF7A"
     ],
-    "task": "4283D717B887D0DB",
-    "item": "industrialforegoing:dryrubber",
-    "reward": "42F226A4797F065E",
+    "task": "424EA2D52ECB3E09",
+    "item": "ae2:fluix_glass_cable",
+    "reward": "42AA322BEC4EEF78",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": 0
+    "x": 2.7,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "4100000000001028",
+    "chapter": 6,
+    "key": "drive",
+    "deps": [
+      "429A57F995885EB7"
+    ],
+    "task": "4100000000001029",
+    "item": "ae2:drive",
+    "reward": "410000000000102A",
+    "reward_item": "minecraft:glass",
+    "reward_count": 4,
+    "x": 5.4,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "410000000000102C",
+    "chapter": 6,
+    "key": "cell",
+    "deps": [
+      "4100000000001028"
+    ],
+    "task": "410000000000102D",
+    "item": "ae2:item_storage_cell_1k",
+    "reward": "410000000000102E",
+    "reward_item": "minecraft:redstone",
+    "reward_count": 4,
+    "x": 8.1,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42EA8135ED0BF982",
+    "chapter": 6,
+    "key": "10.terminal",
+    "deps": [
+      "410000000000102C"
+    ],
+    "task": "42B3722D0E4F6FCE",
+    "item": "ae2:terminal",
+    "reward": "4234F7CFC19A1281",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 10.8,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42BE70AB0BA26A11",
+    "chapter": 6,
+    "key": "10.craftterminal",
+    "deps": [
+      "42EA8135ED0BF982"
+    ],
+    "task": "421204154D7742C0",
+    "item": "ae2:crafting_terminal",
+    "reward": "42C0B4EFD83DEFD1",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 13.5,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "420D252DC3091812",
+    "chapter": 6,
+    "key": "10.import",
+    "deps": [
+      "42BE70AB0BA26A11"
+    ],
+    "task": "424B710A44F7DDEE",
+    "item": "ae2:import_bus",
+    "reward": "42245FD55E59D1F3",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 16.2,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42C2D3134BCCB00D",
+    "chapter": 6,
+    "key": "10.export",
+    "deps": [
+      "420D252DC3091812"
+    ],
+    "task": "42AF4F9FC885DF27",
+    "item": "ae2:export_bus",
+    "reward": "421F6161A9A22AD0",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 18.9,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "4223739477DFB140",
+    "chapter": 6,
+    "key": "15.controller",
+    "deps": [
+      "42C2D3134BCCB00D"
+    ],
+    "task": "4294D3158B1CCE6B",
+    "item": "functionalstorage:storage_controller",
+    "reward": "4232761AF42826AF",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 18.9,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "42D8D433F2907E41",
+    "chapter": 6,
+    "key": "10.storage",
+    "deps": [
+      "4223739477DFB140"
+    ],
+    "task": "42B8DAB41C96DF2C",
+    "item": "ae2:storage_bus",
+    "reward": "420D45101818BAB6",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 16.2,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "42D32C4680969C94",
+    "chapter": 6,
+    "key": "10.smart",
+    "deps": [
+      "42D8D433F2907E41"
+    ],
+    "task": "42C1F89B01AA0681",
+    "item": "ae2:fluix_smart_cable",
+    "reward": "42302E4ABDED3C1D",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 13.5,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "4264E27286DC77FD",
+    "chapter": 6,
+    "key": "10.controller",
+    "deps": [
+      "42D32C4680969C94"
+    ],
+    "task": "427D689491688AB0",
+    "item": "ae2:controller",
+    "reward": "42741A9A5E68A02F",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 10.8,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "4235B1474D4DE947",
+    "chapter": 6,
+    "key": "10.dense",
+    "deps": [
+      "4264E27286DC77FD"
+    ],
+    "task": "42B5759EACBD0CA6",
+    "item": "ae2:fluix_smart_dense_cable",
+    "reward": "42B166E590C75730",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 8.1,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "4231C6ACD99CAD6C",
+    "chapter": 6,
+    "key": "10.pattern",
+    "deps": [
+      "4235B1474D4DE947"
+    ],
+    "task": "4288EEBF6C694396",
+    "item": "ae2:pattern_encoding_terminal",
+    "reward": "42002A6BEF45AB38",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "42BCBBB9C839DDDC",
+    "chapter": 6,
+    "key": "10.provider",
+    "deps": [
+      "4231C6ACD99CAD6C"
+    ],
+    "task": "425AFDB540842407",
+    "item": "ae2:pattern_provider",
+    "reward": "42F8213ECE4CD507",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "42D6808185F529DD",
+    "chapter": 6,
+    "key": "10.assembler",
+    "deps": [
+      "42BCBBB9C839DDDC"
+    ],
+    "task": "4246353E771386CD",
+    "item": "ae2:molecular_assembler",
+    "reward": "4235983339835A1C",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "42B4A189CEEA461A",
+    "chapter": 6,
+    "key": "10.cpu",
+    "deps": [
+      "42D6808185F529DD"
+    ],
+    "task": "42975EA89669CF17",
+    "item": "ae2:1k_crafting_storage",
+    "reward": "42AF7F0035882FFC",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 6.4,
+    "track": "main"
+  },
+  {
+    "id": "42DEDB3575A82A67",
+    "chapter": 6,
+    "key": "10.processing",
+    "deps": [
+      "42B4A189CEEA461A"
+    ],
+    "task": "42D656302E008B3F",
+    "item": "ae2:processing_pattern",
+    "reward": "42E103918EA58E9B",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 6.4,
+    "track": "main"
+  },
+  {
+    "id": "424C931E06D1A271",
+    "chapter": 6,
+    "key": "10.level",
+    "deps": [
+      "42DEDB3575A82A67"
+    ],
+    "task": "424C49EDE8658373",
+    "item": "ae2:level_emitter",
+    "reward": "4207DEDB7A08C450",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 6.4,
+    "track": "main",
+    "checkpoint": true
+  },
+  {
+    "id": "4257D42C34266A46",
+    "chapter": 7,
+    "key": "11.manual",
+    "deps": [
+      "424C931E06D1A271"
+    ],
+    "task": "421932262B43B05D",
+    "item": "immersiveengineering:manual",
+    "reward": "42CEE49C90E527A8",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42A9B221D9FE8CD5",
+    "chapter": 7,
+    "key": "11.creosote",
+    "deps": [
+      "4257D42C34266A46"
+    ],
+    "task": "42126FAA39B78107",
+    "item": "immersiveengineering:creosote_bucket",
+    "reward": "42A30D3A059A851D",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42DBD4D33E01A261",
+    "chapter": 7,
+    "key": "11.steel",
+    "deps": [
+      "42A9B221D9FE8CD5"
+    ],
+    "task": "42C146704655F252",
+    "item": "immersiveengineering:ingot_steel",
+    "reward": "42AEE9B43E975A56",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42C4C6F88CF61E33",
+    "chapter": 7,
+    "key": "11.connector",
+    "deps": [
+      "42DBD4D33E01A261"
+    ],
+    "task": "42901D3C871E989E",
+    "item": "immersiveengineering:connector_lv",
+    "reward": "427B4180B0F583B0",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 8.1,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42A5553C57D1D5F4",
+    "chapter": 7,
+    "key": "11.relay",
+    "deps": [
+      "42C4C6F88CF61E33"
+    ],
+    "task": "423D170739F77D2E",
+    "item": "immersiveengineering:connector_lv_relay",
+    "reward": "42BF08EDC5606139",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 10.8,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42DBA282E3D83950",
+    "chapter": 7,
+    "key": "11.capacitor",
+    "deps": [
+      "42A5553C57D1D5F4"
+    ],
+    "task": "421883FC408352D4",
+    "item": "immersiveengineering:capacitor_lv",
+    "reward": "423981D565D09016",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 13.5,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42B70A700B9B180D",
+    "chapter": 7,
+    "key": "11.conveyor",
+    "deps": [
+      "42DBA282E3D83950"
+    ],
+    "task": "42135ADE05500C56",
+    "item": "immersiveengineering:conveyor_basic",
+    "reward": "424154BCE9703BA1",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 16.2,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "423D60273EC99F58",
+    "chapter": 7,
+    "key": "11.pipe",
+    "deps": [
+      "42B70A700B9B180D"
+    ],
+    "task": "42C528A2294FC0C5",
+    "item": "immersiveengineering:fluid_pipe",
+    "reward": "427F0E741F8AC4F3",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 18.9,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "4257EFEDF90CBA8D",
+    "chapter": 7,
+    "key": "15.router",
+    "deps": [
+      "423D60273EC99F58"
+    ],
+    "task": "425699DD773880BC",
+    "item": "modularrouters:modular_router",
+    "reward": "4255C2D17E2D6256",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 18.9,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "4286BB07A4C850EC",
+    "chapter": 7,
+    "key": "15.puller",
+    "deps": [
+      "4257EFEDF90CBA8D"
+    ],
+    "task": "421B1E5A6A67B3D6",
+    "item": "modularrouters:puller_module_1",
+    "reward": "42D1EDA632A0011E",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 16.2,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "4200189BDEE9ED82",
+    "chapter": 7,
+    "key": "15.sender",
+    "deps": [
+      "4286BB07A4C850EC"
+    ],
+    "task": "421C74A5AAA7F08A",
+    "item": "modularrouters:sender_module_1",
+    "reward": "422B7B4FECE33A18",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 13.5,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "4257C5847200B871",
+    "chapter": 7,
+    "key": "15.xnet",
+    "deps": [
+      "4200189BDEE9ED82"
+    ],
+    "task": "42A975A78A6A0DD7",
+    "item": "xnet:controller",
+    "reward": "42D35494AC61FCF8",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 10.8,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "42B203E681F2D191",
+    "chapter": 7,
+    "key": "15.xconnector",
+    "deps": [
+      "4257C5847200B871"
+    ],
+    "task": "42FE45E8927459A7",
+    "item": "xnet:connector_blue",
+    "reward": "42F9C3EB98D29EFE",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 8.1,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "42BC35EE37F6C56B",
+    "chapter": 7,
+    "key": "15.xroute",
+    "deps": [
+      "42B203E681F2D191"
+    ],
+    "task": "42BA4413BC2C565F",
+    "item": "xnet:netcable_blue",
+    "reward": "427A8E0B938CA19A",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "42F38560BCF59B04",
+    "chapter": 7,
+    "key": "15.xadvanced",
+    "deps": [
+      "42BC35EE37F6C56B"
+    ],
+    "task": "421D92B5A930977F",
+    "item": "xnet:advanced_connector_blue",
+    "reward": "425C8CBD72F7083E",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "42ACA5CD351658FE",
+    "chapter": 7,
+    "key": "08.fluid",
+    "deps": [
+      "42F38560BCF59B04"
+    ],
+    "task": "428914D7994BB1A5",
+    "item": "create:fluid_pipe",
+    "reward": "425CA0D922C9F379",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "42827A7305B2F070",
+    "chapter": 7,
+    "key": "08.pump",
+    "deps": [
+      "42ACA5CD351658FE"
+    ],
+    "task": "424A93F76FDE321A",
+    "item": "create:mechanical_pump",
+    "reward": "420511A3F92E9DAF",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 6.4,
+    "track": "main"
+  },
+  {
+    "id": "42AF6D0B0780D891",
+    "chapter": 7,
+    "key": "09.side",
+    "deps": [
+      "42827A7305B2F070"
+    ],
+    "task": "424F671BABA79AD6",
+    "item": "mekanism:logistical_sorter",
+    "reward": "423A7D2C9CB85AE5",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 6.4,
+    "track": "main",
+    "checkpoint": true
+  },
+  {
+    "id": "42936983FF478F53",
+    "chapter": 8,
+    "key": "09.pump",
+    "deps": [
+      "42AF6D0B0780D891"
+    ],
+    "task": "4293A6E24D2C303D",
+    "item": "mekanism:electric_pump",
+    "reward": "425E2BC652DBF718",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 0.0,
+    "track": "main"
   },
   {
     "id": "42293204CFE0485F",
-    "chapter": 14,
+    "chapter": 8,
     "key": "14.pity",
     "deps": [
-      "41000000000017DC"
+      "42936983FF478F53"
     ],
     "task": "4230E717D2181726",
     "item": "industrialforegoing:machine_frame_pity",
     "reward": "426080E9C6CCE2B6",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 0.0,
-    "y": -5.0
+    "x": 2.7,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42B19264A2EE25D0",
+    "chapter": 8,
+    "key": "14.manual",
+    "deps": [
+      "42293204CFE0485F"
+    ],
+    "task": "42CF0FCBAB65CFEA",
+    "item": "industrialforegoing:pitiful_generator",
+    "reward": "42A7C7FEAF69EE7E",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "41000000000017D4",
+    "chapter": 8,
+    "key": "extract",
+    "deps": [
+      "42B19264A2EE25D0"
+    ],
+    "task": "41000000000017D5",
+    "item": "industrialforegoing:fluid_extractor",
+    "reward": "41000000000017D6",
+    "reward_item": "minecraft:oak_log",
+    "reward_count": 8,
+    "x": 8.1,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42906C6680156717",
+    "chapter": 8,
+    "key": "14.latex",
+    "deps": [
+      "41000000000017D4"
+    ],
+    "task": "42FFBCFE26016274",
+    "item": "industrialforegoing:latex_bucket",
+    "reward": "42C1A4D048EC41C6",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 10.8,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "41000000000017D8",
+    "chapter": 8,
+    "key": "latex",
+    "deps": [
+      "42906C6680156717"
+    ],
+    "task": "41000000000017D9",
+    "item": "industrialforegoing:latex_processing_unit",
+    "reward": "41000000000017DA",
+    "reward_item": "minecraft:iron_ingot",
+    "reward_count": 4,
+    "x": 13.5,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "424291EFA230253A",
+    "chapter": 8,
+    "key": "14.rubber",
+    "deps": [
+      "41000000000017D8"
+    ],
+    "task": "4283D717B887D0DB",
+    "item": "industrialforegoing:dryrubber",
+    "reward": "42F226A4797F065E",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 16.2,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "41000000000017DC",
+    "chapter": 8,
+    "key": "plastic",
+    "deps": [
+      "424291EFA230253A"
+    ],
+    "task": "41000000000017DD",
+    "item": "industrialforegoing:plastic",
+    "reward": "41000000000017DE",
+    "reward_item": "minecraft:redstone",
+    "reward_count": 4,
+    "x": 18.9,
+    "y": 0.0,
+    "track": "main"
   },
   {
     "id": "42D5B5911A2A5E9B",
-    "chapter": 14,
+    "chapter": 8,
     "key": "14.dissolution",
     "deps": [
-      "42293204CFE0485F"
+      "41000000000017DC"
     ],
     "task": "42803214EA206FA1",
     "item": "industrialforegoing:dissolution_chamber",
     "reward": "4226EA4C090F303A",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": 2.5
+    "x": 18.9,
+    "y": 3.2,
+    "track": "main"
   },
   {
     "id": "42683BD8E43661DF",
-    "chapter": 14,
+    "chapter": 8,
     "key": "14.simple",
     "deps": [
-      "42D5B5911A2A5E9B",
-      "4100000000001024"
+      "42D5B5911A2A5E9B"
     ],
     "task": "4255E72ED0F1C9D7",
     "item": "industrialforegoing:machine_frame_simple",
     "reward": "42A4C23B561BA40A",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 5.0,
-    "y": 0
+    "x": 16.2,
+    "y": 3.2,
+    "track": "main"
   },
   {
     "id": "426828B5AE5DBFAB",
-    "chapter": 14,
+    "chapter": 8,
     "key": "14.range",
     "deps": [
       "42683BD8E43661DF"
@@ -3200,15 +2080,15 @@
     "reward": "424D47881E25A445",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 7.5,
-    "y": 0
+    "x": 13.5,
+    "y": 3.2,
+    "track": "main"
   },
   {
     "id": "421D2C8B0287D090",
-    "chapter": 14,
+    "chapter": 8,
     "key": "14.sower",
     "deps": [
-      "42683BD8E43661DF",
       "426828B5AE5DBFAB"
     ],
     "task": "42468027BBEE60D3",
@@ -3216,12 +2096,13 @@
     "reward": "4216ADA8F4CA0A84",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 10.0,
-    "y": 0
+    "x": 10.8,
+    "y": 3.2,
+    "track": "main"
   },
   {
     "id": "42D105F80EA4D60F",
-    "chapter": 14,
+    "chapter": 8,
     "key": "14.gather",
     "deps": [
       "421D2C8B0287D090"
@@ -3231,42 +2112,45 @@
     "reward": "423D1E6009498007",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 12.5,
-    "y": 0
+    "x": 8.1,
+    "y": 3.2,
+    "track": "main"
   },
   {
     "id": "42B3E3292F926CAC",
-    "chapter": 14,
+    "chapter": 8,
     "key": "14.water",
     "deps": [
-      "42683BD8E43661DF"
+      "42D105F80EA4D60F"
     ],
     "task": "42996FEC334FE599",
     "item": "industrialforegoing:water_condensator",
     "reward": "42E683CD13A1151A",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 7.5,
-    "y": 2.5
+    "x": 5.4,
+    "y": 3.2,
+    "track": "main"
   },
   {
     "id": "4236036C5F1F4800",
-    "chapter": 14,
+    "chapter": 8,
     "key": "14.slaughter",
     "deps": [
-      "42683BD8E43661DF"
+      "42B3E3292F926CAC"
     ],
     "task": "42334F370A932076",
     "item": "industrialforegoing:mob_slaughter_factory",
     "reward": "427F7D3CBCE0F55F",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 7.5,
-    "y": -5.0
+    "x": 2.7,
+    "y": 3.2,
+    "track": "main"
   },
   {
     "id": "42114393BBEF1579",
-    "chapter": 14,
+    "chapter": 8,
     "key": "14.pink",
     "deps": [
       "4236036C5F1F4800"
@@ -3276,12 +2160,13 @@
     "reward": "429A94ED1D333881",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 10.0,
-    "y": 2.5
+    "x": 0.0,
+    "y": 3.2,
+    "track": "main"
   },
   {
     "id": "42C56874858F73DE",
-    "chapter": 14,
+    "chapter": 8,
     "key": "14.advanced",
     "deps": [
       "42114393BBEF1579"
@@ -3291,12 +2176,13 @@
     "reward": "42E79452C124E061",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 12.5,
-    "y": 2.5
+    "x": 0.0,
+    "y": 6.4,
+    "track": "main"
   },
   {
     "id": "42B78AA922ABD0FC",
-    "chapter": 14,
+    "chapter": 8,
     "key": "14.mob",
     "deps": [
       "42C56874858F73DE"
@@ -3306,12 +2192,13 @@
     "reward": "422811F08F926E38",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 15.0,
-    "y": 0
+    "x": 2.7,
+    "y": 6.4,
+    "track": "main"
   },
   {
     "id": "429985B8C7154035",
-    "chapter": 14,
+    "chapter": 8,
     "key": "14.duplicate",
     "deps": [
       "42B78AA922ABD0FC"
@@ -3321,113 +2208,1374 @@
     "reward": "42FA1C53B1134853",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 17.5,
-    "y": 0
+    "x": 5.4,
+    "y": 6.4,
+    "track": "main"
   },
   {
     "id": "42A0BFB67F150699",
-    "chapter": 14,
+    "chapter": 8,
     "key": "14.laser",
     "deps": [
-      "42C56874858F73DE"
+      "429985B8C7154035"
     ],
     "task": "429610EDD60F9AE2",
     "item": "industrialforegoing:laser_drill",
     "reward": "42BD2E8132224390",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 15.0,
-    "y": 2.5
+    "x": 8.1,
+    "y": 6.4,
+    "track": "main",
+    "checkpoint": true
   },
   {
-    "id": "421ABD1C8D38CC6E",
-    "chapter": 14,
-    "key": "14.ether",
+    "id": "42C7698AFEE2A04D",
+    "chapter": 9,
+    "key": "08.mix",
     "deps": [
       "42A0BFB67F150699"
     ],
-    "task": "421F1EB1E7CDB757",
-    "item": "industrialforegoing:fluid_laser_base",
-    "reward": "4293E803649284E9",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 17.5,
-    "y": 2.5
-  },
-  {
-    "id": "42E64FFE77E5A9DF",
-    "chapter": 14,
-    "key": "14.supreme",
-    "deps": [
-      "421ABD1C8D38CC6E"
-    ],
-    "task": "4239711D8F8940FA",
-    "item": "industrialforegoing:machine_frame_supreme",
-    "reward": "429C318171959AE5",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 20.0,
-    "y": 0
-  },
-  {
-    "id": "4264D7C94B06F5A7",
-    "chapter": 14,
-    "key": "14.enchant",
-    "deps": [
-      "42C56874858F73DE"
-    ],
-    "task": "420B6FC21EA4653F",
-    "item": "industrialforegoing:enchantment_extractor",
-    "reward": "429A5BEA25EB4F5A",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 15.0,
-    "y": -5.0
-  },
-  {
-    "id": "42C4A24E27CE8E6F",
-    "chapter": 14,
-    "key": "14.black",
-    "deps": [
-      "42683BD8E43661DF"
-    ],
-    "task": "421E98276B340B9F",
-    "item": "industrialforegoing:machine_settings_copier",
-    "reward": "429F7B26D44418C8",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 7.5,
-    "y": 5.0
-  },
-  {
-    "id": "42731596EF74217D",
-    "chapter": 15,
-    "key": "15.drawer",
-    "deps": [
-      "410000000000044C"
-    ],
-    "task": "42350B75E23EC32B",
-    "item": "functionalstorage:oak_1",
-    "reward": "42B7302C8E0A78EA",
+    "task": "42CB7B4F647BB581",
+    "item": "create:mechanical_mixer",
+    "reward": "42ECD8B8BE2D862D",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 0.0,
-    "y": 0
+    "y": 0.0,
+    "track": "main"
   },
   {
-    "id": "4223739477DFB140",
-    "chapter": 15,
-    "key": "15.controller",
+    "id": "42D9CBC55B71AE30",
+    "chapter": 9,
+    "key": "08.burner",
     "deps": [
-      "42731596EF74217D"
+      "42C7698AFEE2A04D"
     ],
-    "task": "4294D3158B1CCE6B",
-    "item": "functionalstorage:storage_controller",
-    "reward": "4232761AF42826AF",
+    "task": "42DB4BB0AFE2783A",
+    "item": "create:blaze_burner",
+    "reward": "4236DDE33A0AA289",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": 0
+    "x": 2.7,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "425741352B1C3F54",
+    "chapter": 9,
+    "key": "08.brass",
+    "deps": [
+      "42D9CBC55B71AE30"
+    ],
+    "task": "427858524C9B71EE",
+    "item": "create:brass_ingot",
+    "reward": "42ED01B820D12A08",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "4359490AD544B2EA",
+    "key": "expert.mechanical_crafter",
+    "task": "4321DB2C7938DC36",
+    "item": "create:mechanical_crafter",
+    "reward": "431FADA59C66AAF2",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 9,
+    "deps": [
+      "425741352B1C3F54"
+    ],
+    "x": 8.1,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "425739AE8611042D",
+    "chapter": 9,
+    "key": "08.filter",
+    "deps": [
+      "4359490AD544B2EA"
+    ],
+    "task": "420F2BE5E83F4CA7",
+    "item": "create:brass_funnel",
+    "reward": "429627ACF2AB5008",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 10.8,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "423395E958673977",
+    "chapter": 9,
+    "key": "08.crush",
+    "deps": [
+      "425739AE8611042D"
+    ],
+    "task": "42887EB0A995DD8A",
+    "item": "create:crushing_wheel",
+    "reward": "42CFCD3C8E6840E9",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 13.5,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42D47FCBB9ED9439",
+    "chapter": 9,
+    "key": "08.deploy",
+    "deps": [
+      "423395E958673977"
+    ],
+    "task": "42DDDF98DD53E38D",
+    "item": "create:deployer",
+    "reward": "42F11E0017CD0D35",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 16.2,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "41000000000017E0",
+    "chapter": 9,
+    "key": "precision",
+    "deps": [
+      "42D47FCBB9ED9439"
+    ],
+    "task": "41000000000017E1",
+    "item": "create:precision_mechanism",
+    "reward": "41000000000017E2",
+    "reward_item": "minecraft:gold_ingot",
+    "reward_count": 4,
+    "x": 18.9,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "41000000000013F0",
+    "chapter": 9,
+    "key": "sky",
+    "deps": [
+      "41000000000017E0"
+    ],
+    "task": "41000000000013F1",
+    "item": "aether:ambrosium_shard",
+    "reward": "41000000000013F2",
+    "reward_item": "minecraft:bread",
+    "reward_count": 8,
+    "x": 18.9,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "42DBD8BC7F9271C6",
+    "chapter": 9,
+    "key": "17.aetheraltar",
+    "deps": [
+      "41000000000013F0"
+    ],
+    "task": "42E23E16A3B353B4",
+    "item": "aether:altar",
+    "reward": "427E73AEF5C51F49",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 16.2,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "41000000000013F4",
+    "chapter": 9,
+    "key": "zan",
+    "deps": [
+      "42DBD8BC7F9271C6"
+    ],
+    "task": "41000000000013F5",
+    "item": "aether:zanite_gemstone",
+    "reward": "41000000000013F6",
+    "reward_item": "minecraft:golden_apple",
+    "reward_count": 3,
+    "x": 13.5,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "41000000000013F8",
+    "chapter": 9,
+    "key": "lens",
+    "deps": [
+      "41000000000013F4"
+    ],
+    "task": "41000000000013F9",
+    "item": "meridian:lens",
+    "reward": "41000000000013FA",
+    "reward_item": "minecraft:ender_pearl",
+    "reward_count": 4,
+    "x": 10.8,
+    "y": 3.2,
+    "track": "main",
+    "checkpoint": true
+  },
+  {
+    "id": "4100000000001BBC",
+    "chapter": 10,
+    "key": "sep",
+    "deps": [
+      "41000000000013F8"
+    ],
+    "task": "4100000000001BBD",
+    "item": "mekanism:electrolytic_separator",
+    "reward": "4100000000001BBE",
+    "reward_item": "minecraft:iron_ingot",
+    "reward_count": 4,
+    "x": 0.0,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "420814309CF09943",
+    "chapter": 10,
+    "key": "09.sepwater",
+    "deps": [
+      "4100000000001BBC"
+    ],
+    "task": "429C8CEDFCB8D270",
+    "item": "mekanism:electrolytic_separator",
+    "reward": "426C54461D594A7E",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "421171340E1910B7",
+    "chapter": 10,
+    "key": "09.purify",
+    "deps": [
+      "420814309CF09943"
+    ],
+    "task": "42C06D64D2200253",
+    "item": "mekanism:purification_chamber",
+    "reward": "42A9342A1DE2EAD5",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42EAE16D7CD8DB6A",
+    "chapter": 10,
+    "key": "09.inject",
+    "deps": [
+      "421171340E1910B7"
+    ],
+    "task": "421022155E0B3CDC",
+    "item": "mekanism:chemical_injection_chamber",
+    "reward": "427E318B81CF620A",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 8.1,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42A93710D4082225",
+    "chapter": 10,
+    "key": "09.dissolve",
+    "deps": [
+      "42EAE16D7CD8DB6A"
+    ],
+    "task": "42A66DC9854614D4",
+    "item": "mekanism:chemical_dissolution_chamber",
+    "reward": "42D37DF2130B9125",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 10.8,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42DC8364CD09EE66",
+    "chapter": 10,
+    "key": "09.wash",
+    "deps": [
+      "42A93710D4082225"
+    ],
+    "task": "42F7566201D7E674",
+    "item": "mekanism:chemical_washer",
+    "reward": "42B76CE06C576A81",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 13.5,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "4292BDF1ECD1ECB9",
+    "chapter": 10,
+    "key": "09.crystal",
+    "deps": [
+      "42DC8364CD09EE66"
+    ],
+    "task": "42DFB60876473EF1",
+    "item": "mekanism:chemical_crystallizer",
+    "reward": "42042C21760C7379",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 16.2,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42CA3491CA11D44F",
+    "chapter": 10,
+    "key": "09.factory",
+    "deps": [
+      "4292BDF1ECD1ECB9"
+    ],
+    "task": "428C947DA3883445",
+    "item": "mekanism:basic_smelting_factory",
+    "reward": "4255BE294B73939D",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 18.9,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "4244519988C5A847",
+    "chapter": 10,
+    "key": "09.upgrades",
+    "deps": [
+      "42CA3491CA11D44F"
+    ],
+    "task": "4253132BF192E1AA",
+    "item": "mekanism:upgrade_speed",
+    "reward": "4294B6E5012A88A8",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 18.9,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "41000000000017E8",
+    "chapter": 10,
+    "key": "atomic",
+    "deps": [
+      "4244519988C5A847"
+    ],
+    "task": "41000000000017E9",
+    "item": "mekanism:alloy_atomic",
+    "reward": "41000000000017EA",
+    "reward_item": "minecraft:obsidian",
+    "reward_count": 4,
+    "x": 16.2,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "41000000000017E4",
+    "chapter": 10,
+    "key": "niotic",
+    "deps": [
+      "41000000000017E8"
+    ],
+    "task": "41000000000017E5",
+    "item": "powah:crystal_niotic",
+    "reward": "41000000000017E6",
+    "reward_item": "minecraft:diamond",
+    "reward_count": 2,
+    "x": 13.5,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "4100000000001030",
+    "chapter": 10,
+    "key": "gas",
+    "deps": [
+      "41000000000017E4"
+    ],
+    "task": "4100000000001031",
+    "item": "appmek:chemical_storage_cell_1k",
+    "reward": "4100000000001032",
+    "reward_item": "minecraft:iron_ingot",
+    "reward_count": 4,
+    "x": 10.8,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "4100000000001034",
+    "chapter": 10,
+    "key": "mana",
+    "deps": [
+      "4100000000001030"
+    ],
+    "task": "4100000000001035",
+    "item": "arseng:source_storage_cell_1k",
+    "reward": "4100000000001036",
+    "reward_item": "ars_nouveau:source_gem",
+    "reward_count": 4,
+    "x": 8.1,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "42861825E5CE1F56",
+    "chapter": 10,
+    "key": "10.chem",
+    "deps": [
+      "4100000000001034"
+    ],
+    "task": "4256A346AB7957FF",
+    "item": "appmek:chemical_storage_cell_4k",
+    "reward": "427A2E41A61FCD48",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "4236BCAC0694F600",
+    "chapter": 10,
+    "key": "10.source",
+    "deps": [
+      "42861825E5CE1F56"
+    ],
+    "task": "4276DE67EB80E178",
+    "item": "arseng:source_acceptor",
+    "reward": "422424EE1891F613",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 3.2,
+    "track": "main",
+    "checkpoint": true
+  },
+  {
+    "id": "41000000000013FC",
+    "chapter": 11,
+    "key": "eye",
+    "deps": [
+      "4236BCAC0694F600"
+    ],
+    "task": "41000000000013FD",
+    "item": "minecraft:ender_eye",
+    "reward": "41000000000013FE",
+    "reward_item": "minecraft:glass_bottle",
+    "reward_count": 4,
+    "x": 0.0,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "4100000000001400",
+    "chapter": 11,
+    "key": "breath",
+    "deps": [
+      "41000000000013FC"
+    ],
+    "task": "4100000000001401",
+    "item": "minecraft:dragon_breath",
+    "reward": "4100000000001402",
+    "reward_item": "minecraft:diamond",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "4100000000001404",
+    "chapter": 11,
+    "key": "wing",
+    "deps": [
+      "4100000000001400"
+    ],
+    "task": "4100000000001405",
+    "item": "minecraft:elytra",
+    "reward": "4100000000001406",
+    "reward_item": "minecraft:firework_rocket",
+    "reward_count": 32,
+    "x": 5.4,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42493467D56CEAD8",
+    "chapter": 11,
+    "key": "12.ritual",
+    "deps": [
+      "4100000000001404"
+    ],
+    "task": "42B4EAEB6EC4A57B",
+    "item": "ars_nouveau:ritual_brazier",
+    "reward": "421375ED79A9BC6E",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 8.1,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "4100000000001408",
+    "chapter": 11,
+    "key": "wild",
+    "deps": [
+      "42493467D56CEAD8"
+    ],
+    "task": "4100000000001409",
+    "item": "ars_nouveau:wilden_tribute",
+    "reward": "410000000000140A",
+    "reward_item": "minecraft:golden_apple",
+    "reward_count": 4,
+    "x": 10.8,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "410000000000140C",
+    "chapter": 11,
+    "key": "ign",
+    "deps": [
+      "4100000000001408"
+    ],
+    "task": "410000000000140D",
+    "item": "cataclysm:ignitium_ingot",
+    "reward": "410000000000140E",
+    "reward_item": "minecraft:netherite_ingot",
+    "reward_count": 1,
+    "x": 13.5,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "41000000000017EC",
+    "chapter": 11,
+    "key": "star",
+    "deps": [
+      "410000000000140C"
+    ],
+    "task": "41000000000017ED",
+    "item": "minecraft:nether_star",
+    "reward": "41000000000017EE",
+    "reward_item": "minecraft:golden_apple",
+    "reward_count": 4,
+    "x": 16.2,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "41000000000017F0",
+    "chapter": 11,
+    "key": "heart",
+    "deps": [
+      "41000000000017EC"
+    ],
+    "task": "41000000000017F1",
+    "item": "meridian:heart",
+    "reward": "41000000000017F2",
+    "reward_item": "minecraft:netherite_scrap",
+    "reward_count": 2,
+    "x": 18.9,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "41000000000017F4",
+    "chapter": 11,
+    "key": "nitro",
+    "deps": [
+      "41000000000017F0"
+    ],
+    "task": "41000000000017F5",
+    "item": "powah:crystal_nitro",
+    "reward": "41000000000017F6",
+    "reward_item": "minecraft:blaze_rod",
+    "reward_count": 4,
+    "x": 18.9,
+    "y": 3.2,
+    "track": "main",
+    "checkpoint": true
+  },
+  {
+    "id": "4100000000001BC0",
+    "chapter": 12,
+    "key": "case",
+    "deps": [
+      "41000000000017F4"
+    ],
+    "task": "4100000000001BC1",
+    "item": "mekanismgenerators:fission_reactor_casing",
+    "reward": "4100000000001BC2",
+    "reward_item": "mekanism:ingot_lead",
+    "reward_count": 8,
+    "x": 0.0,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "420B2DB1AF44A5B0",
+    "chapter": 12,
+    "key": "09.fuelguide",
+    "deps": [
+      "4100000000001BC0"
+    ],
+    "task": "4211243457A3E8F5",
+    "item": "mekanismgenerators:fission_reactor_port",
+    "reward": "4208AC55A574193F",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42708D9CDB37D5C5",
+    "chapter": 12,
+    "key": "09.waste",
+    "deps": [
+      "420B2DB1AF44A5B0"
+    ],
+    "task": "42F47834F1ACB14A",
+    "item": "mekanism:radioactive_waste_barrel",
+    "reward": "423AC9FFD500BA72",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42D132F41413238A",
+    "chapter": 12,
+    "key": "09.turbine",
+    "deps": [
+      "42708D9CDB37D5C5"
+    ],
+    "task": "4279C45E614C85FB",
+    "item": "mekanismgenerators:turbine_casing",
+    "reward": "4263A9D73A7ACCE0",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 8.1,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "4100000000001BC4",
+    "chapter": 12,
+    "key": "fuel",
+    "deps": [
+      "42D132F41413238A"
+    ],
+    "task": "4100000000001BC5",
+    "item": "mekanismgenerators:fission_fuel_assembly",
+    "reward": "4100000000001BC6",
+    "reward_item": "minecraft:gold_ingot",
+    "reward_count": 4,
+    "x": 10.8,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "4100000000001BCC",
+    "chapter": 12,
+    "key": "prc",
+    "deps": [
+      "4100000000001BC4"
+    ],
+    "task": "4100000000001BCD",
+    "item": "mekanism:pressurized_reaction_chamber",
+    "reward": "4100000000001BCE",
+    "reward_item": "minecraft:redstone",
+    "reward_count": 8,
+    "x": 13.5,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "42860F4EB63F4ADE",
+    "chapter": 12,
+    "key": "09.prcguide",
+    "deps": [
+      "4100000000001BCC"
+    ],
+    "task": "421E9E59428DC1A0",
+    "item": "mekanism:hdpe_sheet",
+    "reward": "42171EE050FB106D",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 16.2,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "4100000000001BC8",
+    "chapter": 12,
+    "key": "sun",
+    "deps": [
+      "42860F4EB63F4ADE"
+    ],
+    "task": "4100000000001BC9",
+    "item": "mekanism:solar_neutron_activator",
+    "reward": "4100000000001BCA",
+    "reward_item": "minecraft:glass",
+    "reward_count": 4,
+    "x": 18.9,
+    "y": 0.0,
+    "track": "main"
+  },
+  {
+    "id": "4100000000001BD0",
+    "chapter": 12,
+    "key": "pol",
+    "deps": [
+      "4100000000001BC8"
+    ],
+    "task": "4100000000001BD1",
+    "item": "mekanism:pellet_polonium",
+    "reward": "4100000000001BD2",
+    "reward_item": "minecraft:diamond",
+    "reward_count": 2,
+    "x": 18.9,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "4100000000001BD4",
+    "chapter": 12,
+    "key": "crown",
+    "deps": [
+      "4100000000001BD0"
+    ],
+    "task": "4100000000001BD5",
+    "item": "meridian:crown",
+    "reward": "4100000000001BD6",
+    "reward_item": "minecraft:dragon_egg",
+    "reward_count": 1,
+    "x": 16.2,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "4100000000001BD8",
+    "chapter": 12,
+    "key": "anti",
+    "deps": [
+      "4100000000001BD4"
+    ],
+    "task": "4100000000001BD9",
+    "item": "mekanism:pellet_antimatter",
+    "reward": "4100000000001BDA",
+    "reward_item": "meridian:crown",
+    "reward_count": 1,
+    "x": 13.5,
+    "y": 3.2,
+    "track": "main",
+    "checkpoint": true
+  },
+  {
+    "id": "42385958BCA643DC",
+    "chapter": 13,
+    "key": "08.chute",
+    "deps": [
+      "42A50995CAA8404E"
+    ],
+    "task": "42C100BA1ADA0BCA",
+    "item": "create:chute",
+    "reward": "4249C65F5FE97863",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "4289F9DF46224DC8",
+    "chapter": 13,
+    "key": "08.mill",
+    "deps": [
+      "42385958BCA643DC"
+    ],
+    "task": "42146CE88C7DE553",
+    "item": "create:millstone",
+    "reward": "424A436CF173C436",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "4239D2339558F619",
+    "chapter": 13,
+    "key": "08.fan",
+    "deps": [
+      "4289F9DF46224DC8"
+    ],
+    "task": "4218082AC02C78C8",
+    "item": "create:encased_fan",
+    "reward": "4225458E11C3328F",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "422F31059A9FAA43",
+    "chapter": 13,
+    "key": "08.prec_line",
+    "deps": [
+      "41000000000017E0"
+    ],
+    "task": "421A07E98ACA2E7A",
+    "item": "create:precision_mechanism",
+    "reward": "420F763C0FDBB5E2",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 3.2,
+    "track": "optional"
+  },
+  {
+    "id": "42C067F6CDD86DA3",
+    "chapter": 13,
+    "key": "08.steam",
+    "deps": [
+      "425741352B1C3F54"
+    ],
+    "task": "420401426660BF8F",
+    "item": "create:steam_engine",
+    "reward": "426BAB3E427969F4",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 6.4,
+    "track": "optional"
+  },
+  {
+    "id": "42AC980BA2E0F152",
+    "chapter": 13,
+    "key": "08.bearing",
+    "deps": [
+      "42C067F6CDD86DA3"
+    ],
+    "task": "425C77E80AC10422",
+    "item": "create:mechanical_bearing",
+    "reward": "42B4443DE19A2D3A",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 6.4,
+    "track": "optional"
+  },
+  {
+    "id": "420B1DD7BB07538A",
+    "chapter": 13,
+    "key": "08.harvest",
+    "deps": [
+      "42AC980BA2E0F152"
+    ],
+    "task": "42F9622554A7C0C3",
+    "item": "create:mechanical_harvester",
+    "reward": "4217797279C72DF6",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 6.4,
+    "track": "optional"
+  },
+  {
+    "id": "42A0558897E4A542",
+    "chapter": 13,
+    "key": "08.arm",
+    "deps": [
+      "420B1DD7BB07538A"
+    ],
+    "task": "425CC614C2402C7C",
+    "item": "create:mechanical_arm",
+    "reward": "42BB5465E374C337",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 8.1,
+    "y": 6.4,
+    "track": "optional"
+  },
+  {
+    "id": "4205CE708A5CDC19",
+    "chapter": 13,
+    "key": "08.train",
+    "deps": [
+      "425741352B1C3F54"
+    ],
+    "task": "421E45DA1911BA7D",
+    "item": "create:track_station",
+    "reward": "42DD6BD1E7CD39FC",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 9.6,
+    "track": "optional"
+  },
+  {
+    "id": "423FE828CC09E498",
+    "chapter": 13,
+    "key": "08.signal",
+    "deps": [
+      "4205CE708A5CDC19"
+    ],
+    "task": "423580B8F241FEF5",
+    "item": "create:track_signal",
+    "reward": "423E98655B82BA51",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 9.6,
+    "track": "optional"
+  },
+  {
+    "id": "42186F39CD3BFEC1",
+    "chapter": 13,
+    "key": "08.logistics",
+    "deps": [
+      "423FE828CC09E498"
+    ],
+    "task": "42F238DD7BA6498B",
+    "item": "create:factory_gauge",
+    "reward": "42A1A2EA8418D79A",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 9.6,
+    "track": "optional"
+  },
+  {
+    "id": "428C7F2CF96B87C5",
+    "chapter": 13,
+    "key": "08.motor",
+    "deps": [
+      "4359490AD544B2EA"
+    ],
+    "task": "42CA923333BDE602",
+    "item": "createaddition:electric_motor",
+    "reward": "42B2D50DAADDAD12",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 12.8,
+    "track": "optional"
+  },
+  {
+    "id": "42793CE864A8743D",
+    "chapter": 13,
+    "key": "08.alternator",
+    "deps": [
+      "428C7F2CF96B87C5"
+    ],
+    "task": "4203E8D841DFA6EE",
+    "item": "createaddition:alternator",
+    "reward": "426794B83EFE1FF1",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 12.8,
+    "track": "optional"
+  },
+  {
+    "id": "424B9B06B5CDFC10",
+    "chapter": 13,
+    "key": "08.rolling",
+    "deps": [
+      "42793CE864A8743D"
+    ],
+    "task": "42A0FC7E6573F85F",
+    "item": "createaddition:rolling_mill",
+    "reward": "42E616857FDE4634",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 12.8,
+    "track": "optional"
+  },
+  {
+    "id": "42FA171FCFBB0547",
+    "chapter": 13,
+    "key": "08.starwheel",
+    "deps": [
+      "42493467D56CEAD8"
+    ],
+    "task": "426094916C9F45A3",
+    "item": "ars_creo:starbuncle_wheel",
+    "reward": "428C3BA914EA0299",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 16.0,
+    "track": "optional"
+  },
+  {
+    "id": "427C2F3DE0B2BC89",
+    "chapter": 13,
+    "key": "08.exp",
+    "deps": [
+      "4100000000001400"
+    ],
+    "task": "42D3A66D0CC6C094",
+    "item": "create_enchantment_industry:mechanical_grindstone",
+    "reward": "42606D399C82D631",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 19.2,
+    "track": "optional"
+  },
+  {
+    "id": "424A2D279406C962",
+    "chapter": 13,
+    "key": "08.enchant",
+    "deps": [
+      "427C2F3DE0B2BC89"
+    ],
+    "task": "42F67CD35A1DFCA5",
+    "item": "create_enchantment_industry:blaze_enchanter",
+    "reward": "425D8D35927D343B",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 19.2,
+    "track": "optional"
+  },
+  {
+    "id": "424B0A8D2191EDA2",
+    "chapter": 13,
+    "key": "08.dragonfluid",
+    "deps": [
+      "424A2D279406C962"
+    ],
+    "task": "429D83E857E8A5A1",
+    "item": "create_dragons_plus:dragon_breath_bucket",
+    "reward": "42C67AD7171E5EB0",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 19.2,
+    "track": "optional"
+  },
+  {
+    "id": "42C728E96F95F87A",
+    "chapter": 14,
+    "key": "09.cube",
+    "deps": [
+      "4100000000000838"
+    ],
+    "task": "424A7C0BBB62B3A6",
+    "item": "mekanism:basic_energy_cube",
+    "reward": "4238E5723D37D034",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "4247E49AB8359141",
+    "chapter": 14,
+    "key": "09.wind",
+    "deps": [
+      "42C728E96F95F87A"
+    ],
+    "task": "42444BF3C2DC15E8",
+    "item": "mekanismgenerators:wind_generator",
+    "reward": "425CBB2D52A82BF0",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "42532362A14265B2",
+    "chapter": 14,
+    "key": "09.bio",
+    "deps": [
+      "4247E49AB8359141"
+    ],
+    "task": "4291E4BB5175BD8A",
+    "item": "mekanismgenerators:bio_generator",
+    "reward": "42BB5ED51B91564D",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "42741FDF6654F3E8",
+    "chapter": 14,
+    "key": "09.evap",
+    "deps": [
+      "4100000000001BD4"
+    ],
+    "task": "423DD3969A6A04EC",
+    "item": "mekanism:thermal_evaporation_controller",
+    "reward": "426AF7D9CDC5EA61",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 3.2,
+    "track": "optional"
+  },
+  {
+    "id": "42A8CA2CCB706218",
+    "chapter": 14,
+    "key": "09.fusion",
+    "deps": [
+      "42741FDF6654F3E8"
+    ],
+    "task": "42460E108832ED0E",
+    "item": "mekanismgenerators:fusion_reactor_controller",
+    "reward": "42EED42E4C079DD6",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 3.2,
+    "track": "optional"
+  },
+  {
+    "id": "4244CBC919B6AF98",
+    "chapter": 14,
+    "key": "09.polguide",
+    "deps": [
+      "4100000000001BD0"
+    ],
+    "task": "4243A8A4C9A3985D",
+    "item": "mekanism:pellet_polonium",
+    "reward": "4288504EB5B3C643",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 6.4,
+    "track": "optional"
+  },
+  {
+    "id": "4283FEE9D67F83EC",
+    "chapter": 14,
+    "key": "11.thermo",
+    "deps": [
+      "424BF9E5BB9CB074"
+    ],
+    "task": "42F10BD1AC9646DB",
+    "item": "powah:thermo_generator_starter",
+    "reward": "425B18F3AB8EC09A",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 9.6,
+    "track": "optional"
+  },
+  {
+    "id": "420C08A2C28D674C",
+    "chapter": 14,
+    "key": "11.blazing",
+    "deps": [
+      "4283FEE9D67F83EC"
+    ],
+    "task": "4209233B1BC57CBF",
+    "item": "powah:crystal_blazing",
+    "reward": "42906265789DB964",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 9.6,
+    "track": "optional"
+  },
+  {
+    "id": "4280C9222EC1F010",
+    "chapter": 14,
+    "key": "11.spirited",
+    "deps": [
+      "420C08A2C28D674C"
+    ],
+    "task": "424C171971E088AE",
+    "item": "powah:crystal_spirited",
+    "reward": "429C15A1EBF929BC",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 9.6,
+    "track": "optional"
+  },
+  {
+    "id": "423EDDDF1E9C3D5B",
+    "chapter": 14,
+    "key": "11.reactor",
+    "deps": [
+      "4100000000001024"
+    ],
+    "task": "424EA69CA1359528",
+    "item": "powah:reactor_basic",
+    "reward": "42039B5818C137ED",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 12.8,
+    "track": "optional"
+  },
+  {
+    "id": "423A60F7E4A8CD9A",
+    "chapter": 14,
+    "key": "11.gate",
+    "deps": [
+      "423EDDDF1E9C3D5B"
+    ],
+    "task": "42E41DA51522A9C0",
+    "item": "powah:ender_gate_starter",
+    "reward": "42C791FFDD91554F",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 12.8,
+    "track": "optional"
+  },
+  {
+    "id": "42E0ADBB371DF536",
+    "chapter": 14,
+    "key": "11.battery",
+    "deps": [
+      "423A60F7E4A8CD9A"
+    ],
+    "task": "42A9DEAF2238C6ED",
+    "item": "powah:battery_basic",
+    "reward": "42A620BE66D05F10",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 12.8,
+    "track": "optional"
+  },
+  {
+    "id": "42ACB5C7CD8676B8",
+    "chapter": 14,
+    "key": "11.press",
+    "deps": [
+      "42DBD4D33E01A261"
+    ],
+    "task": "4288B49183D9BBD0",
+    "item": "immersiveengineering:mold_plate",
+    "reward": "4267E6E7FB5A7B51",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 16.0,
+    "track": "optional"
+  },
+  {
+    "id": "423833F5A36A5C92",
+    "chapter": 14,
+    "key": "11.crusher",
+    "deps": [
+      "42ACB5C7CD8676B8"
+    ],
+    "task": "42DB2D507D3278B0",
+    "item": "immersiveengineering:heavy_engineering",
+    "reward": "42CA64AAD64D1B56",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 16.0,
+    "track": "optional"
+  },
+  {
+    "id": "4242F58DA5E438BC",
+    "chapter": 15,
+    "key": "10.cell4",
+    "deps": [
+      "4264E27286DC77FD"
+    ],
+    "task": "42C6410950FBFA4F",
+    "item": "ae2:item_storage_cell_4k",
+    "reward": "42228E8BCE528FE0",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "42EFC8C2420CC8E5",
+    "chapter": 15,
+    "key": "10.workbench",
+    "deps": [
+      "4242F58DA5E438BC"
+    ],
+    "task": "425B67672C2DBD90",
+    "item": "ae2:cell_workbench",
+    "reward": "4208C7F6E0177CAE",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "4252CE0D1EE8E281",
+    "chapter": 15,
+    "key": "10.p2p",
+    "deps": [
+      "42EFC8C2420CC8E5"
+    ],
+    "task": "42B4FBAD5F2B52FF",
+    "item": "ae2:me_p2p_tunnel",
+    "reward": "426941F3EB401CF9",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "42F1E03273FA80A0",
+    "chapter": 15,
+    "key": "10.wireless",
+    "deps": [
+      "4252CE0D1EE8E281"
+    ],
+    "task": "426AE8A01F952CE6",
+    "item": "ae2:wireless_access_point",
+    "reward": "42F9992C5E17334B",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 8.1,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "420DBC4898A4E614",
+    "chapter": 15,
+    "key": "10.universal",
+    "deps": [
+      "42F1E03273FA80A0"
+    ],
+    "task": "42E214E88481D32C",
+    "item": "ae2wtlib:wireless_universal_terminal",
+    "reward": "423C9DB93C1422DA",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 10.8,
+    "y": 0.0,
+    "track": "optional"
   },
   {
     "id": "42E5A89CB0D58191",
@@ -3441,8 +3589,9 @@
     "reward": "429F5D5A55DE163B",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": 2.5
+    "x": 0.0,
+    "y": 3.2,
+    "track": "optional"
   },
   {
     "id": "420FDF5457C6A14A",
@@ -3456,8 +3605,9 @@
     "reward": "429A12254633099B",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 5.0,
-    "y": 0
+    "x": 2.7,
+    "y": 3.2,
+    "track": "optional"
   },
   {
     "id": "42235BF3278ECD91",
@@ -3472,7 +3622,8 @@
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 0.0,
-    "y": 2.5
+    "y": 6.4,
+    "track": "optional"
   },
   {
     "id": "425672956E824D78",
@@ -3486,68 +3637,25 @@
     "reward": "42C4333C715C3244",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": -5.0
+    "x": 2.7,
+    "y": 6.4,
+    "track": "optional"
   },
   {
     "id": "4240CC58DE73ECFC",
     "chapter": 15,
     "key": "15.storage",
     "deps": [
-      "42731596EF74217D"
+      "425672956E824D78"
     ],
     "task": "427670508BEE8F3B",
     "item": "sophisticatedstorage:storage_tool",
     "reward": "4206F932DA6C9D8D",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": 5.0
-  },
-  {
-    "id": "4257EFEDF90CBA8D",
-    "chapter": 15,
-    "key": "15.router",
-    "deps": [
-      "4100000000000450"
-    ],
-    "task": "425699DD773880BC",
-    "item": "modularrouters:modular_router",
-    "reward": "4255C2D17E2D6256",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": -5.0
-  },
-  {
-    "id": "4286BB07A4C850EC",
-    "chapter": 15,
-    "key": "15.puller",
-    "deps": [
-      "4257EFEDF90CBA8D"
-    ],
-    "task": "421B1E5A6A67B3D6",
-    "item": "modularrouters:puller_module_1",
-    "reward": "42D1EDA632A0011E",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": -7.5
-  },
-  {
-    "id": "4200189BDEE9ED82",
-    "chapter": 15,
-    "key": "15.sender",
-    "deps": [
-      "4286BB07A4C850EC"
-    ],
-    "task": "421C74A5AAA7F08A",
-    "item": "modularrouters:sender_module_1",
-    "reward": "422B7B4FECE33A18",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": 2.5
+    "x": 5.4,
+    "y": 6.4,
+    "track": "optional"
   },
   {
     "id": "42FD25768CDBDEC6",
@@ -3561,75 +3669,400 @@
     "reward": "427E9D48444E9EBC",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 7.5,
-    "y": 0
+    "x": 0.0,
+    "y": 9.6,
+    "track": "optional"
   },
   {
-    "id": "4257C5847200B871",
-    "chapter": 15,
-    "key": "15.xnet",
+    "id": "42E7A5DD82A6174F",
+    "chapter": 16,
+    "key": "12.apprentice",
     "deps": [
-      "4100000000000838"
+      "4100000000000C30"
     ],
-    "task": "42A975A78A6A0DD7",
-    "item": "xnet:controller",
-    "reward": "42D35494AC61FCF8",
+    "task": "4202C536C02F5B71",
+    "item": "ars_nouveau:apprentice_spell_book",
+    "reward": "420DE357821F98D0",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 0.0,
-    "y": 5.0
+    "y": 0.0,
+    "track": "optional"
   },
   {
-    "id": "42B203E681F2D191",
-    "chapter": 15,
-    "key": "15.xconnector",
+    "id": "42E81FE2E68AE7E5",
+    "chapter": 16,
+    "key": "12.archmage",
     "deps": [
-      "4257C5847200B871"
+      "42E7A5DD82A6174F"
     ],
-    "task": "42FE45E8927459A7",
-    "item": "xnet:connector_blue",
-    "reward": "42F9C3EB98D29EFE",
+    "task": "4201A6A092EBC276",
+    "item": "ars_nouveau:archmage_spell_book",
+    "reward": "4254550AADC12149",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": 7.5
+    "x": 2.7,
+    "y": 0.0,
+    "track": "optional"
   },
   {
-    "id": "42BC35EE37F6C56B",
-    "chapter": 15,
-    "key": "15.xroute",
+    "id": "42BDD53B0BBD8DE0",
+    "chapter": 16,
+    "key": "12.starbuncle",
     "deps": [
-      "42B203E681F2D191"
+      "42493467D56CEAD8"
     ],
-    "task": "42BA4413BC2C565F",
-    "item": "xnet:netcable_blue",
-    "reward": "427A8E0B938CA19A",
+    "task": "42432C75784AFB0E",
+    "item": "ars_nouveau:starbuncle_charm",
+    "reward": "42834B99A087C4A4",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 5.0,
-    "y": -5.0
+    "x": 0.0,
+    "y": 3.2,
+    "track": "optional"
   },
   {
-    "id": "42F38560BCF59B04",
-    "chapter": 15,
-    "key": "15.xadvanced",
+    "id": "427FC10396938B9E",
+    "chapter": 16,
+    "key": "12.drygmy",
     "deps": [
-      "42BC35EE37F6C56B"
+      "42BDD53B0BBD8DE0"
     ],
-    "task": "421D92B5A930977F",
-    "item": "xnet:advanced_connector_blue",
-    "reward": "425C8CBD72F7083E",
+    "task": "4295A3AE03889E2D",
+    "item": "ars_nouveau:drygmy_charm",
+    "reward": "4209372E9DF90594",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 7.5,
-    "y": 2.5
+    "x": 2.7,
+    "y": 3.2,
+    "track": "optional"
+  },
+  {
+    "id": "42C63E664561F392",
+    "chapter": 16,
+    "key": "12.wixie",
+    "deps": [
+      "427FC10396938B9E"
+    ],
+    "task": "42DF54F20CBE1F29",
+    "item": "ars_nouveau:wixie_charm",
+    "reward": "422ABEB4521575D5",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 3.2,
+    "track": "optional"
+  },
+  {
+    "id": "42C926CB76FF0085",
+    "chapter": 16,
+    "key": "13.miner",
+    "deps": [
+      "422BE6BBEBC6D0A7"
+    ],
+    "task": "426F66487078869A",
+    "item": "occultism:miner_foliot_unspecialized",
+    "reward": "423912E355CF6C9E",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 6.4,
+    "track": "optional"
+  },
+  {
+    "id": "42CAA72EA939840A",
+    "chapter": 16,
+    "key": "13.store",
+    "deps": [
+      "42C926CB76FF0085"
+    ],
+    "task": "42EB3FCF0270457F",
+    "item": "occultism:storage_controller",
+    "reward": "42ABFC55E101CC05",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 6.4,
+    "track": "optional"
+  },
+  {
+    "id": "422C4BF83F764DBB",
+    "chapter": 16,
+    "key": "13.remote",
+    "deps": [
+      "42CAA72EA939840A"
+    ],
+    "task": "42ACE42252ECEDD7",
+    "item": "occultism:storage_remote",
+    "reward": "4241C8F6A9BEFEF5",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 6.4,
+    "track": "optional"
+  },
+  {
+    "id": "42E73CB056440EE3",
+    "chapter": 16,
+    "key": "13.transport",
+    "deps": [
+      "422C4BF83F764DBB"
+    ],
+    "task": "42C6A2C3C915DA53",
+    "item": "occultism:book_of_calling_foliot_transport_items",
+    "reward": "42C1925E9B6440CC",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 8.1,
+    "y": 6.4,
+    "track": "optional"
+  },
+  {
+    "id": "426CC461E94BE994",
+    "chapter": 16,
+    "key": "13.analysis",
+    "deps": [
+      "4100000000000C3C"
+    ],
+    "task": "427AFFB738EBE082",
+    "item": "primalmagick:analysis_table",
+    "reward": "421F43F24C87F598",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 9.6,
+    "track": "optional"
+  },
+  {
+    "id": "4218D41FA1E5850E",
+    "chapter": 16,
+    "key": "13.essence",
+    "deps": [
+      "426CC461E94BE994"
+    ],
+    "task": "42B90B60C8E4D9BC",
+    "item": "primalmagick:essence_furnace",
+    "reward": "42354F9713C5963A",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 9.6,
+    "track": "optional"
+  },
+  {
+    "id": "423BBCAEE10B47BE",
+    "chapter": 16,
+    "key": "13.nexus",
+    "deps": [
+      "4218D41FA1E5850E"
+    ],
+    "task": "4260B3279EC2AB2E",
+    "item": "primalmagick:mana_nexus",
+    "reward": "4239DD61835F7ABE",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 9.6,
+    "track": "optional"
+  },
+  {
+    "id": "429C882DCD6E80D3",
+    "chapter": 16,
+    "key": "13.altar",
+    "deps": [
+      "423BBCAEE10B47BE"
+    ],
+    "task": "424CF93DE9E85528",
+    "item": "primalmagick:ritual_altar",
+    "reward": "423390645631F6D9",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 8.1,
+    "y": 9.6,
+    "track": "optional"
+  },
+  {
+    "id": "42F5A0845760D9DE",
+    "chapter": 16,
+    "key": "13.upgrade",
+    "deps": [
+      "42970A66E896F7EC"
+    ],
+    "task": "429B23E4C39328F4",
+    "item": "irons_spellbooks:mana_upgrade_orb",
+    "reward": "420FEFA22A725F8F",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 12.8,
+    "track": "optional"
+  },
+  {
+    "id": "429CAAF60F3E2C18",
+    "chapter": 16,
+    "key": "18.shelf",
+    "deps": [
+      "41000000000013EC"
+    ],
+    "task": "422A0E7E3D32E691",
+    "item": "apothic_enchanting:hellshelf",
+    "reward": "427BA00571D15DE2",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 16.0,
+    "track": "optional"
+  },
+  {
+    "id": "425187EF03F2C631",
+    "chapter": 16,
+    "key": "18.infuse",
+    "deps": [
+      "429CAAF60F3E2C18"
+    ],
+    "task": "42337322428F1FA9",
+    "item": "apothic_enchanting:infused_hellshelf",
+    "reward": "4247435E2DDBD9C5",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 16.0,
+    "track": "optional"
+  },
+  {
+    "id": "42D3F97B1A0700CD",
+    "chapter": 16,
+    "key": "18.salvage",
+    "deps": [
+      "41000000000013FC"
+    ],
+    "task": "42259F904E4040CB",
+    "item": "apotheosis:salvaging_table",
+    "reward": "4282FB342A6A7F9B",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 19.2,
+    "track": "optional"
+  },
+  {
+    "id": "42662769CE49AC16",
+    "chapter": 16,
+    "key": "18.reforge",
+    "deps": [
+      "42D3F97B1A0700CD"
+    ],
+    "task": "429173B70851511D",
+    "item": "apotheosis:reforging_table",
+    "reward": "42120511C393C044",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 19.2,
+    "track": "optional"
+  },
+  {
+    "id": "424334991E5EFC82",
+    "chapter": 16,
+    "key": "18.gem",
+    "deps": [
+      "42662769CE49AC16"
+    ],
+    "task": "420B8C6AC9072C3E",
+    "item": "apotheosis:gem_cutting_table",
+    "reward": "4295C101D4343873",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 19.2,
+    "track": "optional"
+  },
+  {
+    "id": "42C775F2008058FC",
+    "chapter": 16,
+    "key": "18.spawner",
+    "deps": [
+      "424334991E5EFC82"
+    ],
+    "task": "42480F6F1C6A2EE0",
+    "item": "apotheosis:spawner_rune",
+    "reward": "4242638B53163806",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 8.1,
+    "y": 19.2,
+    "track": "optional"
+  },
+  {
+    "id": "421ABD1C8D38CC6E",
+    "chapter": 17,
+    "key": "14.ether",
+    "deps": [
+      "42A0BFB67F150699"
+    ],
+    "task": "421F1EB1E7CDB757",
+    "item": "industrialforegoing:fluid_laser_base",
+    "reward": "4293E803649284E9",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "42E64FFE77E5A9DF",
+    "chapter": 17,
+    "key": "14.supreme",
+    "deps": [
+      "421ABD1C8D38CC6E"
+    ],
+    "task": "4239711D8F8940FA",
+    "item": "industrialforegoing:machine_frame_supreme",
+    "reward": "429C318171959AE5",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "4264D7C94B06F5A7",
+    "chapter": 17,
+    "key": "14.enchant",
+    "deps": [
+      "42E64FFE77E5A9DF"
+    ],
+    "task": "420B6FC21EA4653F",
+    "item": "industrialforegoing:enchantment_extractor",
+    "reward": "429A5BEA25EB4F5A",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "42C4A24E27CE8E6F",
+    "chapter": 17,
+    "key": "14.black",
+    "deps": [
+      "4264D7C94B06F5A7"
+    ],
+    "task": "421E98276B340B9F",
+    "item": "industrialforegoing:machine_settings_copier",
+    "reward": "429F7B26D44418C8",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 8.1,
+    "y": 0.0,
+    "track": "optional"
   },
   {
     "id": "42917AFC1A36C691",
-    "chapter": 15,
+    "chapter": 17,
     "key": "15.entangle",
     "deps": [
-      "4100000000000450"
+      "42F38560BCF59B04"
     ],
     "task": "42E7F2CF52B9368E",
     "item": "entangled:block",
@@ -3637,29 +4070,31 @@
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 0.0,
-    "y": -7.5
+    "y": 3.2,
+    "track": "optional"
   },
   {
     "id": "42D1D89BE1F17DFE",
-    "chapter": 15,
+    "chapter": 17,
     "key": "15.collector",
     "deps": [
-      "4100000000000450"
+      "42917AFC1A36C691"
     ],
     "task": "4211F34C81ADEC47",
     "item": "itemcollectors:basic_collector",
     "reward": "429CE846E1FD24C2",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 0.0,
-    "y": 7.5
+    "x": 2.7,
+    "y": 3.2,
+    "track": "optional"
   },
   {
     "id": "42AA8C49865155F7",
-    "chapter": 15,
+    "chapter": 17,
     "key": "15.quarry",
     "deps": [
-      "4100000000000838"
+      "41000000000017F0"
     ],
     "task": "420161AD9EB79395",
     "item": "quarryplus:quarry",
@@ -3667,11 +4102,12 @@
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 0.0,
-    "y": -10.0
+    "y": 6.4,
+    "track": "optional"
   },
   {
     "id": "4246BB1C03BE0B97",
-    "chapter": 15,
+    "chapter": 17,
     "key": "15.qfilter",
     "deps": [
       "42AA8C49865155F7"
@@ -3681,210 +4117,64 @@
     "reward": "42A3774E03AF5D57",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": -10.0
+    "x": 2.7,
+    "y": 6.4,
+    "track": "optional"
   },
   {
-    "id": "42B65A0768861889",
-    "chapter": 16,
-    "key": "16.cut",
+    "id": "42975E9C3AE12BA5",
+    "chapter": 17,
+    "key": "09.digital",
     "deps": [
-      "4100000000000458"
+      "41000000000017F0"
     ],
-    "task": "42C975CD19AAB1D3",
-    "item": "farmersdelight:cutting_board",
-    "reward": "42C90A7509D36F45",
+    "task": "42DA9CAE9D6D1033",
+    "item": "mekanism:digital_miner",
+    "reward": "42FE1EAB59BB7658",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 0.0,
-    "y": 0
+    "y": 9.6,
+    "track": "optional"
   },
   {
-    "id": "42AD92416B1CE98A",
-    "chapter": 16,
-    "key": "16.knife",
+    "id": "42535A27CF8C0B3D",
+    "chapter": 17,
+    "key": "09.qio",
     "deps": [
-      "42B65A0768861889"
+      "42975E9C3AE12BA5"
     ],
-    "task": "42BCF458B6A78288",
-    "item": "farmersdelight:iron_knife",
-    "reward": "424F47CA9F7043A2",
+    "task": "422CEB9F4B3EAE68",
+    "item": "mekanism:qio_drive_array",
+    "reward": "42DD2FCA6BE51EF6",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": 0
+    "x": 2.7,
+    "y": 9.6,
+    "track": "optional"
   },
   {
-    "id": "422946CB86AECB06",
-    "chapter": 16,
-    "key": "16.stove",
+    "id": "42C5A4B8101B0A69",
+    "chapter": 17,
+    "key": "09.suit",
     "deps": [
-      "4100000000000458"
+      "42535A27CF8C0B3D"
     ],
-    "task": "42FC6F45DA3A22BC",
-    "item": "farmersdelight:stove",
-    "reward": "42DE2C199BD5FA74",
+    "task": "42A507E81971F7AC",
+    "item": "mekanism:meka_tool",
+    "reward": "423C48215464F83F",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 0.0,
-    "y": 2.5
-  },
-  {
-    "id": "4241C7AE954AA539",
-    "chapter": 16,
-    "key": "16.soil",
-    "deps": [
-      "42B65A0768861889"
-    ],
-    "task": "420AF4D59EE57359",
-    "item": "farmersdelight:rich_soil",
-    "reward": "422DBCF6E46D9D25",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 2.5
-  },
-  {
-    "id": "420466202598B1E8",
-    "chapter": 16,
-    "key": "16.skillet",
-    "deps": [
-      "42AD92416B1CE98A"
-    ],
-    "task": "42F5FE716DE2B78E",
-    "item": "farmersdelight:skillet",
-    "reward": "424F82BDAD84FA1F",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": 0
-  },
-  {
-    "id": "4295F23D5BD4B347",
-    "chapter": 16,
-    "key": "16.kitchen",
-    "deps": [
-      "422946CB86AECB06"
-    ],
-    "task": "42B0C50152026D60",
-    "item": "cookingforblockheads:cooking_table",
-    "reward": "42C5DACE5515E56F",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": -5.0
-  },
-  {
-    "id": "42AC266AF25A9E99",
-    "chapter": 16,
-    "key": "16.sink",
-    "deps": [
-      "4295F23D5BD4B347"
-    ],
-    "task": "42D34D2784A559BC",
-    "item": "cookingforblockheads:sink",
-    "reward": "42E67C4E65EB376B",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": 2.5
-  },
-  {
-    "id": "42578412C3CE202D",
-    "chapter": 16,
-    "key": "16.market",
-    "deps": [
-      "410000000000044C"
-    ],
-    "task": "42987366B7E91F95",
-    "item": "farmingforblockheads:market",
-    "reward": "42D1829A54AB8BAE",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": -5.0
-  },
-  {
-    "id": "427F9BA1E5B0368A",
-    "chapter": 16,
-    "key": "16.feed",
-    "deps": [
-      "42578412C3CE202D"
-    ],
-    "task": "42229C68EB1F3F7D",
-    "item": "farmingforblockheads:feeding_trough",
-    "reward": "42934E5ABE688DCA",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 5.0
-  },
-  {
-    "id": "420D9B30B81D4FE0",
-    "chapter": 16,
-    "key": "16.sleep",
-    "deps": [
-      "4100000000000454"
-    ],
-    "task": "42639B53F5C40FFA",
-    "item": "comforts:sleeping_bag_white",
-    "reward": "42D0CBB0B330E4B6",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": 5.0
-  },
-  {
-    "id": "422DCDB26DDE2077",
-    "chapter": 16,
-    "key": "16.hammock",
-    "deps": [
-      "420D9B30B81D4FE0"
-    ],
-    "task": "42A16F250413D806",
-    "item": "comforts:hammock_white",
-    "reward": "42D2E46453CF7A5C",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": -7.5
-  },
-  {
-    "id": "42426FEF50D0B6D5",
-    "chapter": 16,
-    "key": "16.way",
-    "deps": [
-      "4100000000000470"
-    ],
-    "task": "42B5E7D46A460F8F",
-    "item": "waystones:warp_scroll",
-    "reward": "42F4AABD6EEA2595",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": -7.5
-  },
-  {
-    "id": "424080741E4D1931",
-    "chapter": 16,
-    "key": "16.wand",
-    "deps": [
-      "4100000000000450"
-    ],
-    "task": "42EC29D66334CFCE",
-    "item": "architectural_building_wand:redstone_building_wand",
-    "reward": "420AE13B34472992",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": 7.5
+    "x": 5.4,
+    "y": 9.6,
+    "track": "optional"
   },
   {
     "id": "4256B4D8071560A2",
-    "chapter": 17,
+    "chapter": 18,
     "key": "17.nature",
     "deps": [
-      "4100000000000450"
+      "4100000000000454"
     ],
     "task": "42A885E2A729E7AF",
     "item": "naturescompass:naturescompass",
@@ -3892,26 +4182,28 @@
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 0.0,
-    "y": 0
+    "y": 0.0,
+    "track": "optional"
   },
   {
     "id": "42603F78F54F4844",
-    "chapter": 17,
+    "chapter": 18,
     "key": "17.explorer",
     "deps": [
-      "4100000000000454"
+      "4256B4D8071560A2"
     ],
     "task": "42B94B6FB078F963",
     "item": "explorerscompass:explorerscompass",
     "reward": "425854E99643917C",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 0.0,
-    "y": 2.5
+    "x": 2.7,
+    "y": 0.0,
+    "track": "optional"
   },
   {
     "id": "429BB2E815B242E6",
-    "chapter": 17,
+    "chapter": 18,
     "key": "17.map",
     "deps": [
       "42603F78F54F4844"
@@ -3921,45 +4213,32 @@
     "reward": "4282FF0E4B05A464",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": 0
+    "x": 5.4,
+    "y": 0.0,
+    "track": "optional"
   },
   {
     "id": "42EECBF3760A7374",
-    "chapter": 17,
+    "chapter": 18,
     "key": "17.lootr",
     "deps": [
-      "42603F78F54F4844"
+      "429BB2E815B242E6"
     ],
     "task": "429C70969C02AD65",
     "item": "minecraft:golden_apple",
     "reward": "42D15AB2799F4824",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": 2.5
-  },
-  {
-    "id": "42DBD8BC7F9271C6",
-    "chapter": 17,
-    "key": "17.aetheraltar",
-    "deps": [
-      "41000000000013F0"
-    ],
-    "task": "42E23E16A3B353B4",
-    "item": "aether:altar",
-    "reward": "427E73AEF5C51F49",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": -5.0
+    "x": 8.1,
+    "y": 0.0,
+    "track": "optional"
   },
   {
     "id": "425A32894084F62A",
-    "chapter": 17,
+    "chapter": 18,
     "key": "17.bronze",
     "deps": [
-      "41000000000013F4"
+      "41000000000013F0"
     ],
     "task": "4266179E1F3692E6",
     "item": "aether:bronze_dungeon_key",
@@ -3967,11 +4246,12 @@
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 0.0,
-    "y": 5.0
+    "y": 3.2,
+    "track": "optional"
   },
   {
     "id": "42D7685090E8C9F7",
-    "chapter": 17,
+    "chapter": 18,
     "key": "17.silver",
     "deps": [
       "425A32894084F62A"
@@ -3981,12 +4261,13 @@
     "reward": "421E599EEFEA977E",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": -5.0
+    "x": 2.7,
+    "y": 3.2,
+    "track": "optional"
   },
   {
     "id": "428CA881DFEC1162",
-    "chapter": 17,
+    "chapter": 18,
     "key": "17.gold",
     "deps": [
       "42D7685090E8C9F7"
@@ -3996,60 +4277,64 @@
     "reward": "42F57D57AD56EE2B",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 5.0,
-    "y": 0
+    "x": 5.4,
+    "y": 3.2,
+    "track": "optional"
   },
   {
     "id": "4241764D188BD975",
-    "chapter": 17,
+    "chapter": 18,
     "key": "17.soul",
     "deps": [
-      "42603F78F54F4844"
+      "4100000000001400"
     ],
     "task": "424BF5E0A315B378",
     "item": "bosses_of_mass_destruction:soul_star",
     "reward": "42F51C6FA18E24F3",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": 5.0
+    "x": 0.0,
+    "y": 6.4,
+    "track": "optional"
   },
   {
     "id": "42526A2AC1D9365C",
-    "chapter": 17,
+    "chapter": 18,
     "key": "17.gauntlet",
     "deps": [
-      "41000000000013EC"
+      "4241764D188BD975"
     ],
     "task": "42C782451D940ACF",
     "item": "bosses_of_mass_destruction:blazing_eye",
     "reward": "42B2427C0907CD0C",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 0.0,
-    "y": -7.5
+    "x": 2.7,
+    "y": 6.4,
+    "track": "optional"
   },
   {
     "id": "4299B12B56FC7CA7",
-    "chapter": 17,
+    "chapter": 18,
     "key": "17.obsid",
     "deps": [
-      "4100000000001400"
+      "42526A2AC1D9365C"
     ],
     "task": "4201650BD7085916",
     "item": "bosses_of_mass_destruction:obsidian_heart",
     "reward": "4281C7DB9DBE3D09",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 0.0,
-    "y": 7.5
+    "x": 5.4,
+    "y": 6.4,
+    "track": "optional"
   },
   {
     "id": "42BDB22D08EA6F6C",
-    "chapter": 17,
+    "chapter": 18,
     "key": "17.cat",
     "deps": [
-      "41000000000013EC"
+      "410000000000140C"
     ],
     "task": "424690DD640FDE13",
     "item": "cataclysm:monstrous_eye",
@@ -4057,11 +4342,12 @@
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 0.0,
-    "y": -10.0
+    "y": 9.6,
+    "track": "optional"
   },
   {
     "id": "426A26BFA14C048F",
-    "chapter": 17,
+    "chapter": 18,
     "key": "17.forger",
     "deps": [
       "42BDB22D08EA6F6C"
@@ -4071,42 +4357,45 @@
     "reward": "42DC0447C49CE3CE",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": -7.5
+    "x": 2.7,
+    "y": 9.6,
+    "track": "optional"
   },
   {
     "id": "42E95E1F74A0347E",
-    "chapter": 17,
+    "chapter": 18,
     "key": "17.leviathan",
     "deps": [
-      "42BDB22D08EA6F6C"
+      "426A26BFA14C048F"
     ],
     "task": "4253C1F6C5FE6B52",
     "item": "cataclysm:abyss_eye",
     "reward": "42ACA71E0848A193",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": 7.5
+    "x": 5.4,
+    "y": 9.6,
+    "track": "optional"
   },
   {
     "id": "4249E209A153C3C4",
-    "chapter": 17,
+    "chapter": 18,
     "key": "17.gateway",
     "deps": [
-      "42603F78F54F4844"
+      "42E95E1F74A0347E"
     ],
     "task": "42BE6129860B2716",
     "item": "gateway_of_doom:portal_ward_1",
     "reward": "4282DCB8C8C7DCEB",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": -10.0
+    "x": 8.1,
+    "y": 9.6,
+    "track": "optional"
   },
   {
     "id": "426DB2E5F9041295",
-    "chapter": 17,
+    "chapter": 18,
     "key": "17.dragon",
     "deps": [
       "4100000000001400"
@@ -4117,14 +4406,31 @@
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 0.0,
-    "y": 10.0
+    "y": 12.8,
+    "track": "optional"
+  },
+  {
+    "id": "424531F1E523543E",
+    "chapter": 18,
+    "key": "20.draconic",
+    "deps": [
+      "426DB2E5F9041295"
+    ],
+    "task": "428C61396B13CF0D",
+    "item": "dmr:dragon_whistle.red",
+    "reward": "424EC31AE36B5823",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 12.8,
+    "track": "optional"
   },
   {
     "id": "427638C5F41C5561",
     "chapter": 18,
     "key": "18.curios",
     "deps": [
-      "42603F78F54F4844"
+      "4100000000000450"
     ],
     "task": "42BE8C041F94FEEE",
     "item": "artifacts:running_shoes",
@@ -4132,157 +4438,280 @@
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 0.0,
-    "y": 0
-  },
-  {
-    "id": "429CAAF60F3E2C18",
-    "chapter": 18,
-    "key": "18.shelf",
-    "deps": [
-      "4100000000000450"
-    ],
-    "task": "422A0E7E3D32E691",
-    "item": "apothic_enchanting:hellshelf",
-    "reward": "427BA00571D15DE2",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": 2.5
-  },
-  {
-    "id": "425187EF03F2C631",
-    "chapter": 18,
-    "key": "18.infuse",
-    "deps": [
-      "429CAAF60F3E2C18"
-    ],
-    "task": "42337322428F1FA9",
-    "item": "apothic_enchanting:infused_hellshelf",
-    "reward": "4247435E2DDBD9C5",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 0
-  },
-  {
-    "id": "42D3F97B1A0700CD",
-    "chapter": 18,
-    "key": "18.salvage",
-    "deps": [
-      "42603F78F54F4844"
-    ],
-    "task": "42259F904E4040CB",
-    "item": "apotheosis:salvaging_table",
-    "reward": "4282FB342A6A7F9B",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": -5.0
-  },
-  {
-    "id": "42662769CE49AC16",
-    "chapter": 18,
-    "key": "18.reforge",
-    "deps": [
-      "42D3F97B1A0700CD"
-    ],
-    "task": "429173B70851511D",
-    "item": "apotheosis:reforging_table",
-    "reward": "42120511C393C044",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 2.5
-  },
-  {
-    "id": "424334991E5EFC82",
-    "chapter": 18,
-    "key": "18.gem",
-    "deps": [
-      "42662769CE49AC16"
-    ],
-    "task": "420B8C6AC9072C3E",
-    "item": "apotheosis:gem_cutting_table",
-    "reward": "4295C101D4343873",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": 0
-  },
-  {
-    "id": "42C775F2008058FC",
-    "chapter": 18,
-    "key": "18.spawner",
-    "deps": [
-      "42662769CE49AC16"
-    ],
-    "task": "42480F6F1C6A2EE0",
-    "item": "apotheosis:spawner_rune",
-    "reward": "4242638B53163806",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": 2.5
-  },
-  {
-    "id": "42CB415ED67A0E4C",
-    "chapter": 18,
-    "key": "18.crystal",
-    "deps": [
-      "4100000000000450"
-    ],
-    "task": "42D0A2C3A5FDF216",
-    "item": "forbidden_arcanus:arcane_crystal",
-    "reward": "4250D254C741BA12",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": 5.0
-  },
-  {
-    "id": "42F72E679EFA15A7",
-    "chapter": 18,
-    "key": "18.hephaestus",
-    "deps": [
-      "42CB415ED67A0E4C"
-    ],
-    "task": "4216E9CE4F851D1F",
-    "item": "forbidden_arcanus:arcane_polished_darkstone",
-    "reward": "42C53059EAC2DD21",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": -5.0
-  },
-  {
-    "id": "425A74F211FAB309",
-    "chapter": 18,
-    "key": "18.pedestal",
-    "deps": [
-      "42F72E679EFA15A7"
-    ],
-    "task": "429C3053BC29B133",
-    "item": "forbidden_arcanus:darkstone_pedestal",
-    "reward": "42675815CFCB8D69",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 5.0,
-    "y": -5.0
+    "y": 16.0,
+    "track": "optional"
   },
   {
     "id": "42FBFE54351547EB",
     "chapter": 18,
     "key": "18.grave",
     "deps": [
-      "4100000000000450"
+      "427638C5F41C5561"
     ],
     "task": "42CACC6B94BFF59D",
     "item": "tombstone:grave_dust",
     "reward": "42B39AC8ED926843",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
+    "x": 2.7,
+    "y": 16.0,
+    "track": "optional"
+  },
+  {
+    "id": "4275F7574AA3B08E",
+    "chapter": 18,
+    "key": "20.monster",
+    "deps": [
+      "4100000000000454"
+    ],
+    "task": "42658BB13222C503",
+    "item": "monsterplus:crystal_shard",
+    "reward": "4295810C87E2D5C5",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
     "x": 0.0,
-    "y": -7.5
+    "y": 19.2,
+    "track": "optional"
+  },
+  {
+    "id": "424170F2B1B3868B",
+    "chapter": 18,
+    "key": "20.biome",
+    "deps": [
+      "4275F7574AA3B08E"
+    ],
+    "task": "42AF6C80E608B63B",
+    "item": "biomesoplenty:barley",
+    "reward": "42D20163B17C43D7",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 19.2,
+    "track": "optional"
+  },
+  {
+    "id": "42B65A0768861889",
+    "chapter": 19,
+    "key": "16.cut",
+    "deps": [
+      "4100000000000458"
+    ],
+    "task": "42C975CD19AAB1D3",
+    "item": "farmersdelight:cutting_board",
+    "reward": "42C90A7509D36F45",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "42AD92416B1CE98A",
+    "chapter": 19,
+    "key": "16.knife",
+    "deps": [
+      "42B65A0768861889"
+    ],
+    "task": "42BCF458B6A78288",
+    "item": "farmersdelight:iron_knife",
+    "reward": "424F47CA9F7043A2",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "422946CB86AECB06",
+    "chapter": 19,
+    "key": "16.stove",
+    "deps": [
+      "42AD92416B1CE98A"
+    ],
+    "task": "42FC6F45DA3A22BC",
+    "item": "farmersdelight:stove",
+    "reward": "42DE2C199BD5FA74",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 5.4,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "420466202598B1E8",
+    "chapter": 19,
+    "key": "16.skillet",
+    "deps": [
+      "422946CB86AECB06"
+    ],
+    "task": "42F5FE716DE2B78E",
+    "item": "farmersdelight:skillet",
+    "reward": "424F82BDAD84FA1F",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 8.1,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "4241C7AE954AA539",
+    "chapter": 19,
+    "key": "16.soil",
+    "deps": [
+      "420466202598B1E8"
+    ],
+    "task": "420AF4D59EE57359",
+    "item": "farmersdelight:rich_soil",
+    "reward": "422DBCF6E46D9D25",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 10.8,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "4295F23D5BD4B347",
+    "chapter": 19,
+    "key": "16.kitchen",
+    "deps": [
+      "4100000000000458"
+    ],
+    "task": "42B0C50152026D60",
+    "item": "cookingforblockheads:cooking_table",
+    "reward": "42C5DACE5515E56F",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 3.2,
+    "track": "optional"
+  },
+  {
+    "id": "42AC266AF25A9E99",
+    "chapter": 19,
+    "key": "16.sink",
+    "deps": [
+      "4295F23D5BD4B347"
+    ],
+    "task": "42D34D2784A559BC",
+    "item": "cookingforblockheads:sink",
+    "reward": "42E67C4E65EB376B",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 3.2,
+    "track": "optional"
+  },
+  {
+    "id": "42578412C3CE202D",
+    "chapter": 19,
+    "key": "16.market",
+    "deps": [
+      "4100000000000450"
+    ],
+    "task": "42987366B7E91F95",
+    "item": "farmingforblockheads:market",
+    "reward": "42D1829A54AB8BAE",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 6.4,
+    "track": "optional"
+  },
+  {
+    "id": "427F9BA1E5B0368A",
+    "chapter": 19,
+    "key": "16.feed",
+    "deps": [
+      "42578412C3CE202D"
+    ],
+    "task": "42229C68EB1F3F7D",
+    "item": "farmingforblockheads:feeding_trough",
+    "reward": "42934E5ABE688DCA",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 6.4,
+    "track": "optional"
+  },
+  {
+    "id": "420D9B30B81D4FE0",
+    "chapter": 19,
+    "key": "16.sleep",
+    "deps": [
+      "4100000000000454"
+    ],
+    "task": "42639B53F5C40FFA",
+    "item": "comforts:sleeping_bag_white",
+    "reward": "42D0CBB0B330E4B6",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 9.6,
+    "track": "optional"
+  },
+  {
+    "id": "422DCDB26DDE2077",
+    "chapter": 19,
+    "key": "16.hammock",
+    "deps": [
+      "420D9B30B81D4FE0"
+    ],
+    "task": "42A16F250413D806",
+    "item": "comforts:hammock_white",
+    "reward": "42D2E46453CF7A5C",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 9.6,
+    "track": "optional"
+  },
+  {
+    "id": "4100000000000470",
+    "chapter": 19,
+    "key": "way",
+    "deps": [
+      "4100000000000450"
+    ],
+    "task": "4100000000000471",
+    "item": "waystones:waystone",
+    "reward": "4100000000000472",
+    "reward_item": "minecraft:emerald",
+    "reward_count": 3,
+    "x": 0.0,
+    "y": 12.8,
+    "track": "optional"
+  },
+  {
+    "id": "42426FEF50D0B6D5",
+    "chapter": 19,
+    "key": "16.way",
+    "deps": [
+      "4100000000000470"
+    ],
+    "task": "42B5E7D46A460F8F",
+    "item": "waystones:warp_scroll",
+    "reward": "42F4AABD6EEA2595",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 12.8,
+    "track": "optional"
+  },
+  {
+    "id": "424080741E4D1931",
+    "chapter": 19,
+    "key": "16.wand",
+    "deps": [
+      "4100000000000450"
+    ],
+    "task": "42EC29D66334CFCE",
+    "item": "architectural_building_wand:redstone_building_wand",
+    "reward": "420AE13B34472992",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 0.0,
+    "y": 16.0,
+    "track": "optional"
   },
   {
     "id": "42CA6D404575C6E2",
@@ -4297,7 +4726,8 @@
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 0.0,
-    "y": 0
+    "y": 19.2,
+    "track": "optional"
   },
   {
     "id": "42FC5FD62986C16C",
@@ -4311,53 +4741,57 @@
     "reward": "429987EFEF36C024",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": 0
+    "x": 2.7,
+    "y": 19.2,
+    "track": "optional"
   },
   {
     "id": "42C3735C04C1B180",
     "chapter": 19,
     "key": "19.jade",
     "deps": [
-      "42CA6D404575C6E2"
+      "42FC5FD62986C16C"
     ],
     "task": "42C9F17B7EAB9FE6",
     "item": "minecraft:glass",
     "reward": "420CAAB01DBF80D2",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": 2.5
+    "x": 5.4,
+    "y": 19.2,
+    "track": "optional"
   },
   {
     "id": "4271C26621C45341",
     "chapter": 19,
     "key": "19.controls",
     "deps": [
-      "410000000000044C"
+      "42C3735C04C1B180"
     ],
     "task": "4225A04D016C4FB5",
     "item": "minecraft:stick",
     "reward": "4223633BFC87884D",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 0.0,
-    "y": 2.5
+    "x": 8.1,
+    "y": 19.2,
+    "track": "optional"
   },
   {
     "id": "42D0BCDD3D3D651D",
     "chapter": 19,
     "key": "19.ipn",
     "deps": [
-      "42CA6D404575C6E2"
+      "410000000000044C"
     ],
     "task": "427E77DEA4B03DF5",
     "item": "minecraft:chest",
     "reward": "42EF9BBD5027A5DD",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": -5.0
+    "x": 0.0,
+    "y": 22.4,
+    "track": "optional"
   },
   {
     "id": "420E130F408641E9",
@@ -4371,23 +4805,25 @@
     "reward": "42B2CC70EA7AF83C",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 5.0,
-    "y": 0
+    "x": 2.7,
+    "y": 22.4,
+    "track": "optional"
   },
   {
     "id": "429F2C6E9822EB02",
     "chapter": 19,
     "key": "19.carry",
     "deps": [
-      "42D0BCDD3D3D651D"
+      "420E130F408641E9"
     ],
     "task": "42B79AB837E0B602",
     "item": "minecraft:barrel",
     "reward": "42FEBE3ECF2022FA",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 5.0,
-    "y": 2.5
+    "x": 5.4,
+    "y": 22.4,
+    "track": "optional"
   },
   {
     "id": "4298786F14262025",
@@ -4402,7 +4838,8 @@
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 0.0,
-    "y": -5.0
+    "y": 25.6,
+    "track": "optional"
   },
   {
     "id": "427546527282D721",
@@ -4416,8 +4853,9 @@
     "reward": "424134B8383C5045",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": 5.0
+    "x": 2.7,
+    "y": 25.6,
+    "track": "optional"
   },
   {
     "id": "4275C665B59A9F0B",
@@ -4431,15 +4869,16 @@
     "reward": "420FBEF760B10CE6",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 5.0,
-    "y": -5.0
+    "x": 5.4,
+    "y": 25.6,
+    "track": "optional"
   },
   {
     "id": "42C47190B6878F93",
     "chapter": 19,
     "key": "19.merchant",
     "deps": [
-      "4100000000000450"
+      "410000000000044C"
     ],
     "task": "42A24CCBC5B90D5D",
     "item": "minecraft:emerald",
@@ -4447,52 +4886,56 @@
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 0.0,
-    "y": 5.0
+    "y": 28.8,
+    "track": "optional"
   },
   {
     "id": "42A49E5F23034FEB",
     "chapter": 19,
     "key": "19.origin",
     "deps": [
-      "410000000000044C"
+      "42C47190B6878F93"
     ],
     "task": "42001342A21BD7BD",
     "item": "minecraft:apple",
     "reward": "4273BA9556DC2951",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 0.0,
-    "y": -7.5
+    "x": 2.7,
+    "y": 28.8,
+    "track": "optional"
   },
   {
     "id": "42F4DD829E715240",
     "chapter": 19,
     "key": "19.nutrition",
     "deps": [
-      "410000000000044C"
+      "42A49E5F23034FEB"
     ],
     "task": "422C5CE33A4C593F",
     "item": "minecraft:bread",
     "reward": "42646A1361B2456D",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 0.0,
-    "y": 7.5
+    "x": 5.4,
+    "y": 28.8,
+    "track": "optional"
   },
   {
     "id": "42E4BF8225674ED9",
     "chapter": 19,
     "key": "19.enchdesc",
     "deps": [
-      "4100000000000450"
+      "42F4DD829E715240"
     ],
     "task": "42CE9A038C3E9B28",
     "item": "minecraft:enchanted_book",
     "reward": "42126B09EF38D1C5",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 0.0,
-    "y": -10.0
+    "x": 8.1,
+    "y": 28.8,
+    "track": "optional"
   },
   {
     "id": "429F331FC5172ED2",
@@ -4507,7 +4950,24 @@
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 0.0,
-    "y": 0
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "42D554EFE6225B4A",
+    "chapter": 20,
+    "key": "20.pulley",
+    "deps": [
+      "429F331FC5172ED2"
+    ],
+    "task": "426269E598B888C1",
+    "item": "supplementaries:pulley_block",
+    "reward": "424124955007EEB6",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 0.0,
+    "track": "optional"
   },
   {
     "id": "422610C0751F4A29",
@@ -4522,7 +4982,24 @@
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 0.0,
-    "y": 2.5
+    "y": 3.2,
+    "track": "optional"
+  },
+  {
+    "id": "4240E25A062CAEE2",
+    "chapter": 20,
+    "key": "20.faucet",
+    "deps": [
+      "422610C0751F4A29"
+    ],
+    "task": "421D7064EB3BB29D",
+    "item": "supplementaries:faucet",
+    "reward": "4201FD5C79330CF7",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "x": 2.7,
+    "y": 3.2,
+    "track": "optional"
   },
   {
     "id": "4217C1022B874DA8",
@@ -4537,52 +5014,24 @@
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 0.0,
-    "y": -5.0
-  },
-  {
-    "id": "4240E25A062CAEE2",
-    "chapter": 20,
-    "key": "20.faucet",
-    "deps": [
-      "422610C0751F4A29"
-    ],
-    "task": "421D7064EB3BB29D",
-    "item": "supplementaries:faucet",
-    "reward": "4201FD5C79330CF7",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 0
-  },
-  {
-    "id": "42D554EFE6225B4A",
-    "chapter": 20,
-    "key": "20.pulley",
-    "deps": [
-      "429F331FC5172ED2"
-    ],
-    "task": "426269E598B888C1",
-    "item": "supplementaries:pulley_block",
-    "reward": "424124955007EEB6",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 2.5,
-    "y": 2.5
+    "y": 6.4,
+    "track": "optional"
   },
   {
     "id": "42E259559804A15C",
     "chapter": 20,
     "key": "20.wind",
     "deps": [
-      "4100000000000450"
+      "4217C1022B874DA8"
     ],
     "task": "421D161825BA1CB1",
     "item": "supplementaries:wind_vane",
     "reward": "428763CE502B274A",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 0.0,
-    "y": 5.0
+    "x": 2.7,
+    "y": 6.4,
+    "track": "optional"
   },
   {
     "id": "428B3A4411D7A2C6",
@@ -4597,7 +5046,8 @@
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 0.0,
-    "y": -7.5
+    "y": 9.6,
+    "track": "optional"
   },
   {
     "id": "42B7F973C1D62AE5",
@@ -4611,45 +5061,48 @@
     "reward": "42263841249CDFD2",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 2.5,
-    "y": -5.0
+    "x": 2.7,
+    "y": 9.6,
+    "track": "optional"
   },
   {
     "id": "4217D4BD4D18D083",
     "chapter": 20,
     "key": "20.magnet",
     "deps": [
-      "4100000000000450"
+      "42B7F973C1D62AE5"
     ],
     "task": "42B6A8E43D6691C7",
     "item": "quark:ender_watcher",
     "reward": "42BFF14FB1F0CBCF",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 0.0,
-    "y": 7.5
+    "x": 5.4,
+    "y": 9.6,
+    "track": "optional"
   },
   {
     "id": "42BF32A068EAA4A6",
     "chapter": 20,
     "key": "20.seed",
     "deps": [
-      "42B65A0768861889"
+      "4217D4BD4D18D083"
     ],
     "task": "42C636ED7CB4E181",
     "item": "quark:seed_pouch",
     "reward": "42CABBDDCD1444B1",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 0.0,
-    "y": -10.0
+    "x": 8.1,
+    "y": 9.6,
+    "track": "optional"
   },
   {
     "id": "428C63D607C2ADCB",
     "chapter": 20,
     "key": "20.pick",
     "deps": [
-      "4100000000000450"
+      "4100000000000834"
     ],
     "task": "42D28D2703851742",
     "item": "mekanismtools:osmium_paxel",
@@ -4657,66 +5110,23 @@
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 0.0,
-    "y": 10.0
+    "y": 12.8,
+    "track": "optional"
   },
   {
     "id": "42E7612AD3775C61",
     "chapter": 20,
     "key": "20.balloon",
     "deps": [
-      "4100000000000450"
+      "428C63D607C2ADCB"
     ],
     "task": "42B74A17EEBDA4B1",
     "item": "mekanismadditions:red_balloon",
     "reward": "423B25F111F43B88",
     "reward_item": "minecraft:bread",
     "reward_count": 2,
-    "x": 0.0,
-    "y": -12.5
-  },
-  {
-    "id": "424531F1E523543E",
-    "chapter": 20,
-    "key": "20.draconic",
-    "deps": [
-      "426DB2E5F9041295"
-    ],
-    "task": "428C61396B13CF0D",
-    "item": "dmr:dragon_whistle.red",
-    "reward": "424EC31AE36B5823",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": 12.5
-  },
-  {
-    "id": "4275F7574AA3B08E",
-    "chapter": 20,
-    "key": "20.monster",
-    "deps": [
-      "42603F78F54F4844"
-    ],
-    "task": "42658BB13222C503",
-    "item": "monsterplus:crystal_shard",
-    "reward": "4295810C87E2D5C5",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": -15.0
-  },
-  {
-    "id": "424170F2B1B3868B",
-    "chapter": 20,
-    "key": "20.biome",
-    "deps": [
-      "4256B4D8071560A2"
-    ],
-    "task": "42AF6C80E608B63B",
-    "item": "biomesoplenty:barley",
-    "reward": "42D20163B17C43D7",
-    "reward_item": "minecraft:bread",
-    "reward_count": 2,
-    "x": 0.0,
-    "y": 15.0
+    "x": 2.7,
+    "y": 12.8,
+    "track": "optional"
   }
 ]

@@ -1,6 +1,4 @@
-"""Generate additional chapters without renumbering or rewriting the original seven.
-Keys in pack/guides/*.txt are permanent; append rows without changing named keys.
-"""
+"""Generate the expert book from authored rows. All original quest/task/reward IDs are permanent."""
 import ast, hashlib, json, re
 from collections import Counter
 from pathlib import Path
@@ -81,29 +79,24 @@ def render(ch,records):
             '\t\t\trewards: [{',f'\t\t\t\tcount: {q["reward_count"]}',f'\t\t\t\tid: "{r}"',
             f'\t\t\t\titem: {{ count: 1, id: "{q["reward_item"]}" }}','\t\t\t\ttype: "item"','\t\t\t}]',
             '\t\t\ttasks: [{',f'\t\t\t\tid: "{t}"',f'\t\t\t\titem: {{ count: 1, id: "{q["item"]}" }}',
-            '\t\t\t\ttype: "item"','\t\t\t}]',f'\t\t\tx: {q["x"]:.1f}d',f'\t\t\ty: {q["y"]:.1f}d','\t\t}']
+            '\t\t\t\ttype: "item"','\t\t\t}]',f'\t\t\tx: {q["x"]:.1f}d',f'\t\t\ty: {q["y"]:.1f}d']
+        if q.get('checkpoint'):s.append('\t\t\tsize: 1.4d')
+        s.append('\t\t}')
     return '\n'.join(s+['\t]','}',''])
 
-def generate():
+def build():
+    from expert import arrange
     names,lang,records=original()
-    chapters=supplemental(names,lang,records)
-    # Keep the original progression but point new players toward the practical guide chapters.
-    links={'base':'Откройте дополнительные главы — это практические руководства по отдельным модам. Основной маршрут I–VII остаётся прежним.',
-        'wheel':'Продолжение: глава «Create · кинетика и транспорт», начните с валов, шестерён и нагрузки.',
-        'inf':'Продолжение: «Mekanism · завод, химия и энергия», там подробно описаны стороны и три типа труб.',
-        'rod':'Продолжение: «Powah и Immersive Engineering · инфраструктура».',
-        'book':'Продолжение: «Ars Nouveau · заклинания и источник».',
-        'spirit':'Продолжение: «Occultism, Primal Magick и Iron’s Spells».',
-        'drive':'Продолжение: «Applied Energistics 2 · МЭ-сети», начните с питания и кабелей.',
-        'extract':'Продолжение: «Industrial Foregoing · автоматическая фабрика».',
-        'bag':'Дополнительные главы «Маршрутизация, хранение и автоматика», «Быт, фермы и удобства» и «Исследование мира, боссы и сокровища».',
-        'ign':'Продолжение: «Исследование мира, боссы и сокровища» — другие боссы и измерения.'}
-    for key,hint in links.items():lang[f'quest.{names[key]}.quest_desc'].append(hint)
+    supplemental(names,lang,records)
+    chapters,records,main=arrange(ROOT,code,lang,records)
+    return names,lang,chapters,records,main
+
+def generate():
+    names,lang,chapters,records,main=build()
     for ch,rs in chapters.items():
         (QUESTS/'chapters'/f'meridian_{ch}.snbt').write_text(render(ch,rs),encoding='utf-8')
     for locale in ('ru_ru','en_us'):
         (QUESTS/'lang'/f'{locale}.snbt').write_text(json.dumps(lang,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    # Canonical machine-readable contract consumed by offline and runtime QA.
     (ROOT/'pack/qa-quests.json').write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(f'{len(records)} quests, {len(chapters)+7} chapters, {len(records)-66} new quests')
+    print(f'{len(records)} quests, {len(chapters)} chapters, {len(main)} main steps')
 if __name__=='__main__':generate()

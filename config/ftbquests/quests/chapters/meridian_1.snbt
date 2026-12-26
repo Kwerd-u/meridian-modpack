@@ -9,14 +9,12 @@
 	quest_links: [ ]
 	quests: [
 		{
+			dependencies: []
 			id: "410000000000044C"
 			rewards: [{
 				count: 8
 				id: "410000000000044E"
-				item: {
-					count: 1
-					id: "minecraft:bread"
-				}
+				item: { count: 1, id: "minecraft:bread" }
 				type: "item"
 			}]
 			tasks: [{
@@ -33,10 +31,7 @@
 			rewards: [{
 				count: 8
 				id: "4100000000000452"
-				item: {
-					count: 1
-					id: "minecraft:coal"
-				}
+				item: { count: 1, id: "minecraft:coal" }
 				type: "item"
 			}]
 			tasks: [{
@@ -44,7 +39,7 @@
 				item: { count: 1, id: "minecraft:iron_ingot" }
 				type: "item"
 			}]
-			x: 2.0d
+			x: 2.7d
 			y: 0.0d
 		}
 		{
@@ -53,10 +48,7 @@
 			rewards: [{
 				count: 4
 				id: "4100000000000456"
-				item: {
-					count: 1
-					id: "minecraft:leather"
-				}
+				item: { count: 1, id: "minecraft:leather" }
 				type: "item"
 			}]
 			tasks: [{
@@ -64,19 +56,16 @@
 				item: { count: 1, id: "sophisticatedbackpacks:backpack" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: -2.0d
+			x: 5.4d
+			y: 0.0d
 		}
 		{
-			dependencies: ["4100000000000450"]
+			dependencies: ["4100000000000454"]
 			id: "4100000000000458"
 			rewards: [{
 				count: 12
 				id: "410000000000045A"
-				item: {
-					count: 1
-					id: "minecraft:carrot"
-				}
+				item: { count: 1, id: "minecraft:carrot" }
 				type: "item"
 			}]
 			tasks: [{
@@ -84,19 +73,33 @@
 				item: { count: 1, id: "farmersdelight:cooking_pot" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: 2.0d
+			x: 8.1d
+			y: 0.0d
 		}
 		{
-			dependencies: ["4100000000000450"]
+			dependencies: ["4100000000000458"]
+			id: "42731596EF74217D"
+			rewards: [{
+				count: 2
+				id: "42B7302C8E0A78EA"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42350B75E23EC32B"
+				item: { count: 1, id: "functionalstorage:oak_1" }
+				type: "item"
+			}]
+			x: 10.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42731596EF74217D"]
 			id: "410000000000045C"
 			rewards: [{
 				count: 8
 				id: "410000000000045E"
-				item: {
-					count: 1
-					id: "minecraft:andesite"
-				}
+				item: { count: 1, id: "minecraft:andesite" }
 				type: "item"
 			}]
 			tasks: [{
@@ -104,19 +107,33 @@
 				item: { count: 1, id: "create:andesite_alloy" }
 				type: "item"
 			}]
-			x: 4.0d
+			x: 13.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["410000000000045C"]
+			id: "42797F8C0B261933"
+			rewards: [{
+				count: 2
+				id: "4226C844549E2A80"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4221844913FBF144"
+				item: { count: 1, id: "create:cogwheel" }
+				type: "item"
+			}]
+			x: 16.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42797F8C0B261933"]
 			id: "4100000000000460"
 			rewards: [{
 				count: 4
 				id: "4100000000000462"
-				item: {
-					count: 1
-					id: "create:shaft"
-				}
+				item: { count: 1, id: "create:shaft" }
 				type: "item"
 			}]
 			tasks: [{
@@ -124,19 +141,101 @@
 				item: { count: 1, id: "create:water_wheel" }
 				type: "item"
 			}]
-			x: 6.0d
+			x: 18.9d
 			y: 0.0d
 		}
 		{
 			dependencies: ["4100000000000460"]
+			id: "42A9667B451C8C97"
+			rewards: [{
+				count: 2
+				id: "428601C62A7CAAA5"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42BECDF4C1D5AF97"
+				item: { count: 1, id: "create:large_cogwheel" }
+				type: "item"
+			}]
+			x: 18.9d
+			y: 3.2d
+		}
+		{
+			dependencies: ["42A9667B451C8C97"]
+			id: "428D340F132A0100"
+			rewards: [{
+				count: 2
+				id: "42C2E16CAB46D18A"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4288B154BA5AA5FE"
+				item: { count: 1, id: "create:stressometer" }
+				type: "item"
+			}]
+			x: 16.2d
+			y: 3.2d
+		}
+		{
+			dependencies: ["428D340F132A0100"]
+			id: "429C2F0CBEF689B2"
+			rewards: [{
+				count: 2
+				id: "42115BA1B5A17AD2"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42C5C883C7BE9D28"
+				item: { count: 1, id: "create:gearbox" }
+				type: "item"
+			}]
+			x: 13.5d
+			y: 3.2d
+		}
+		{
+			dependencies: ["429C2F0CBEF689B2"]
+			id: "42150F84A904E04C"
+			rewards: [{
+				count: 2
+				id: "427472ADC192817A"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42795BFBB861A85A"
+				item: { count: 1, id: "create:belt_connector" }
+				type: "item"
+			}]
+			x: 10.8d
+			y: 3.2d
+		}
+		{
+			dependencies: ["42150F84A904E04C"]
+			id: "42948804366E78A4"
+			rewards: [{
+				count: 2
+				id: "427511AA28A1B139"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42C7356A1CD99DA2"
+				item: { count: 1, id: "create:depot" }
+				type: "item"
+			}]
+			x: 8.1d
+			y: 3.2d
+		}
+		{
+			dependencies: ["42948804366E78A4"]
 			id: "4100000000000464"
 			rewards: [{
 				count: 4
 				id: "4100000000000466"
-				item: {
-					count: 1
-					id: "minecraft:copper_ingot"
-				}
+				item: { count: 1, id: "minecraft:copper_ingot" }
 				type: "item"
 			}]
 			tasks: [{
@@ -144,19 +243,50 @@
 				item: { count: 1, id: "create:mechanical_press" }
 				type: "item"
 			}]
-			x: 8.0d
-			y: 0.0d
+			x: 5.4d
+			y: 3.2d
 		}
 		{
-			dependencies: ["4100000000000450"]
+			dependencies: ["4100000000000464"]
+			id: "42DD7A0B1FCD1D40"
+			rewards: [{
+				count: 2
+				id: "4252B5535F139AD1"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42A344206BD9E5AE"
+				item: { count: 1, id: "create:copper_sheet" }
+				type: "item"
+			}]
+			x: 2.7d
+			y: 3.2d
+		}
+		{
+			dependencies: ["42DD7A0B1FCD1D40"]
+			id: "42A50995CAA8404E"
+			rewards: [{
+				count: 2
+				id: "42C29228D3180B6C"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "423FB0BF22B58F19"
+				item: { count: 1, id: "create:andesite_funnel" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 3.2d
+		}
+		{
+			dependencies: ["42A50995CAA8404E"]
 			id: "4100000000000468"
 			rewards: [{
 				count: 4
 				id: "410000000000046A"
-				item: {
-					count: 1
-					id: "minecraft:iron_ingot"
-				}
+				item: { count: 1, id: "minecraft:iron_ingot" }
 				type: "item"
 			}]
 			tasks: [{
@@ -164,8 +294,8 @@
 				item: { count: 1, id: "immersiveengineering:hammer" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: 4.0d
+			x: 0.0d
+			y: 6.4d
 		}
 		{
 			dependencies: ["4100000000000468"]
@@ -173,10 +303,7 @@
 			rewards: [{
 				count: 4
 				id: "410000000000046E"
-				item: {
-					count: 1
-					id: "minecraft:redstone"
-				}
+				item: { count: 1, id: "minecraft:redstone" }
 				type: "item"
 			}]
 			tasks: [{
@@ -184,28 +311,9 @@
 				item: { count: 1, id: "immersiveengineering:wirecoil_copper" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: 4.0d
-		}
-		{
-			dependencies: ["4100000000000454"]
-			id: "4100000000000470"
-			rewards: [{
-				count: 3
-				id: "4100000000000472"
-				item: {
-					count: 1
-					id: "minecraft:emerald"
-				}
-				type: "item"
-			}]
-			tasks: [{
-				id: "4100000000000471"
-				item: { count: 1, id: "waystones:waystone" }
-				type: "item"
-			}]
-			x: 6.0d
-			y: -2.0d
+			x: 2.7d
+			y: 6.4d
+			size: 1.4d
 		}
 	]
 }

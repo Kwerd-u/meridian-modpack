@@ -58,3 +58,28 @@ crush='occultism:crushing/amethyst_dust_from_gem'
 edge(tags[R[crush]['result']['tag']][0],crush,[R[crush]['ingredient'],'env:foliot'])
 
 
+
+# Model the actual expert precision assembly route (qualitative reachability, not the 5-loop duration).
+for k,d in R.items():
+ if k=='meridian:precision' and d['type']=='create:sequenced_assembly':
+  ins=[d['ingredient'],'create:deployer','create:mechanical_press','env:rotation']
+  for step in d['sequence']:ins.extend(step['ingredients'][1:])
+  edge(d['results'][0]['id'],k,ins)
+
+# Explicit snapshot-backed observations and machine recipes needed by expert gates.
+# These model the existence of an obtainable route, not actual in-game machine operation.
+world('meteor_stone','ae2:sky_stone_block','iron_pickaxe ae2:meteorite_compass')
+world('latex_bucket','industrialforegoing:latex_bucket','industrialforegoing:fluid_extractor oak_log bucket env:fe')
+world('pink_slime','env:pink_slime','industrialforegoing:mob_slaughter_factory iron_sword env:fe')
+for k,d in R.items():
+ if d.get('type')=='industrialforegoing:dissolution_chamber' and k in (
+  'industrialforegoing:dissolution_chamber/simple_machine_frame',
+  'industrialforegoing:dissolution_chamber/advanced_machine_frame',
+  'industrialforegoing:dissolution_chamber/range_addon_tier_1',
+  'industrialforegoing:dissolution_chamber/pink_slime_ingot'):
+  fluid={'industrialforegoing:latex':'industrialforegoing:latex_bucket','industrialforegoing:pink_slime':'env:pink_slime'}[d['inputFluid']['fluid']]
+  edge(d['output']['id'],k,d['input']+[fluid,'industrialforegoing:dissolution_chamber','env:fe'])
+ if k=='ars_nouveau:dominion_wand':
+  edge(d['result']['id'],k,d['pedestalItems']+[d['reagent'],'ars_nouveau:enchanting_apparatus','ars_nouveau:arcane_core','ars_nouveau:arcane_pedestal'])
+ if k=='ars_nouveau:glyph_light':
+  edge(d['output']['id'],k,d['inputs']+['ars_nouveau:scribes_table'])

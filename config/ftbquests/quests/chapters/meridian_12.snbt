@@ -9,225 +9,192 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["4100000000000C1C"]
-			id: "42F804811E709B75"
+			dependencies: ["41000000000017F4"]
+			id: "4100000000001BC0"
 			rewards: [{
-				count: 2
-				id: "42B3517E856C3208"
-				item: { count: 1, id: "minecraft:bread" }
+				count: 8
+				id: "4100000000001BC2"
+				item: { count: 1, id: "mekanism:ingot_lead" }
 				type: "item"
 			}]
 			tasks: [{
-				id: "420CADF3E8D92B7B"
-				item: { count: 1, id: "ars_nouveau:scribes_table" }
+				id: "4100000000001BC1"
+				item: { count: 1, id: "mekanismgenerators:fission_reactor_casing" }
 				type: "item"
 			}]
 			x: 0.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["42F804811E709B75"]
-			id: "42BD19A3CA30CEF1"
+			dependencies: ["4100000000001BC0"]
+			id: "420B2DB1AF44A5B0"
 			rewards: [{
 				count: 2
-				id: "4245CCDB7DD6C894"
+				id: "4208AC55A574193F"
 				item: { count: 1, id: "minecraft:bread" }
 				type: "item"
 			}]
 			tasks: [{
-				id: "4222D076CB2D2B53"
-				item: { count: 1, id: "ars_nouveau:glyph_light" }
+				id: "4211243457A3E8F5"
+				item: { count: 1, id: "mekanismgenerators:fission_reactor_port" }
 				type: "item"
 			}]
-			x: 2.5d
+			x: 2.7d
 			y: 0.0d
 		}
 		{
-			dependencies: ["4100000000000C24"]
-			id: "42643A74BD972FD6"
+			dependencies: ["420B2DB1AF44A5B0"]
+			id: "42708D9CDB37D5C5"
 			rewards: [{
 				count: 2
-				id: "42A780A868BD9560"
+				id: "423AC9FFD500BA72"
 				item: { count: 1, id: "minecraft:bread" }
 				type: "item"
 			}]
 			tasks: [{
-				id: "42046AF37773A427"
-				item: { count: 1, id: "ars_nouveau:manipulation_essence" }
+				id: "42F47834F1ACB14A"
+				item: { count: 1, id: "mekanism:radioactive_waste_barrel" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 2.5d
-		}
-		{
-			dependencies: ["4100000000000C28"]
-			id: "42895D0D32E2E00D"
-			rewards: [{
-				count: 2
-				id: "423C027F1BFA7012"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "425ABD0C89F15BB2"
-				item: { count: 1, id: "ars_nouveau:agronomic_sourcelink" }
-				type: "item"
-			}]
-			x: 0.0d
-			y: -5.0d
-		}
-		{
-			dependencies: ["42895D0D32E2E00D"]
-			id: "42AAA85805FD3DB8"
-			rewards: [{
-				count: 2
-				id: "429F1D77630FF929"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "423B37FF1702FBC4"
-				item: { count: 1, id: "ars_nouveau:relay" }
-				type: "item"
-			}]
-			x: 2.5d
-			y: 2.5d
-		}
-		{
-			dependencies: ["42895D0D32E2E00D"]
-			id: "42A6FE0B33DFCC62"
-			rewards: [{
-				count: 2
-				id: "4221783E45CAC9D3"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "425F0B102708F849"
-				item: { count: 1, id: "ars_nouveau:dominion_wand" }
-				type: "item"
-			}]
-			x: 2.5d
-			y: -5.0d
-		}
-		{
-			dependencies: ["4100000000000C30"]
-			id: "42591854EC2DF0E8"
-			rewards: [{
-				count: 2
-				id: "42636823F73DB035"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "4246692CA9A6220E"
-				item: { count: 1, id: "ars_nouveau:arcane_pedestal" }
-				type: "item"
-			}]
-			x: 0.0d
-			y: 5.0d
-		}
-		{
-			dependencies: ["42591854EC2DF0E8", "42BD19A3CA30CEF1"]
-			id: "42E7A5DD82A6174F"
-			rewards: [{
-				count: 2
-				id: "420DE357821F98D0"
-				item: { count: 1, id: "minecraft:bread" }
-				type: "item"
-			}]
-			tasks: [{
-				id: "4202C536C02F5B71"
-				item: { count: 1, id: "ars_nouveau:apprentice_spell_book" }
-				type: "item"
-			}]
-			x: 5.0d
+			x: 5.4d
 			y: 0.0d
 		}
 		{
-			dependencies: ["42E7A5DD82A6174F"]
-			id: "42E81FE2E68AE7E5"
+			dependencies: ["42708D9CDB37D5C5"]
+			id: "42D132F41413238A"
 			rewards: [{
 				count: 2
-				id: "4254550AADC12149"
+				id: "4263A9D73A7ACCE0"
 				item: { count: 1, id: "minecraft:bread" }
 				type: "item"
 			}]
 			tasks: [{
-				id: "4201A6A092EBC276"
-				item: { count: 1, id: "ars_nouveau:archmage_spell_book" }
+				id: "4279C45E614C85FB"
+				item: { count: 1, id: "mekanismgenerators:turbine_casing" }
 				type: "item"
 			}]
-			x: 7.5d
+			x: 8.1d
 			y: 0.0d
 		}
 		{
-			dependencies: ["42591854EC2DF0E8"]
-			id: "42493467D56CEAD8"
+			dependencies: ["42D132F41413238A"]
+			id: "4100000000001BC4"
 			rewards: [{
-				count: 2
-				id: "421375ED79A9BC6E"
-				item: { count: 1, id: "minecraft:bread" }
+				count: 4
+				id: "4100000000001BC6"
+				item: { count: 1, id: "minecraft:gold_ingot" }
 				type: "item"
 			}]
 			tasks: [{
-				id: "42B4EAEB6EC4A57B"
-				item: { count: 1, id: "ars_nouveau:ritual_brazier" }
+				id: "4100000000001BC5"
+				item: { count: 1, id: "mekanismgenerators:fission_fuel_assembly" }
 				type: "item"
 			}]
-			x: 2.5d
-			y: 5.0d
+			x: 10.8d
+			y: 0.0d
 		}
 		{
-			dependencies: ["42493467D56CEAD8"]
-			id: "42BDD53B0BBD8DE0"
+			dependencies: ["4100000000001BC4"]
+			id: "4100000000001BCC"
 			rewards: [{
-				count: 2
-				id: "42834B99A087C4A4"
-				item: { count: 1, id: "minecraft:bread" }
+				count: 8
+				id: "4100000000001BCE"
+				item: { count: 1, id: "minecraft:redstone" }
 				type: "item"
 			}]
 			tasks: [{
-				id: "42432C75784AFB0E"
-				item: { count: 1, id: "ars_nouveau:starbuncle_charm" }
+				id: "4100000000001BCD"
+				item: { count: 1, id: "mekanism:pressurized_reaction_chamber" }
 				type: "item"
 			}]
-			x: 5.0d
-			y: 2.5d
+			x: 13.5d
+			y: 0.0d
 		}
 		{
-			dependencies: ["42493467D56CEAD8"]
-			id: "427FC10396938B9E"
+			dependencies: ["4100000000001BCC"]
+			id: "42860F4EB63F4ADE"
 			rewards: [{
 				count: 2
-				id: "4209372E9DF90594"
+				id: "42171EE050FB106D"
 				item: { count: 1, id: "minecraft:bread" }
 				type: "item"
 			}]
 			tasks: [{
-				id: "4295A3AE03889E2D"
-				item: { count: 1, id: "ars_nouveau:drygmy_charm" }
+				id: "421E9E59428DC1A0"
+				item: { count: 1, id: "mekanism:hdpe_sheet" }
 				type: "item"
 			}]
-			x: 5.0d
-			y: -5.0d
+			x: 16.2d
+			y: 0.0d
 		}
 		{
-			dependencies: ["42493467D56CEAD8"]
-			id: "42C63E664561F392"
+			dependencies: ["42860F4EB63F4ADE"]
+			id: "4100000000001BC8"
 			rewards: [{
-				count: 2
-				id: "422ABEB4521575D5"
-				item: { count: 1, id: "minecraft:bread" }
+				count: 4
+				id: "4100000000001BCA"
+				item: { count: 1, id: "minecraft:glass" }
 				type: "item"
 			}]
 			tasks: [{
-				id: "42DF54F20CBE1F29"
-				item: { count: 1, id: "ars_nouveau:wixie_charm" }
+				id: "4100000000001BC9"
+				item: { count: 1, id: "mekanism:solar_neutron_activator" }
 				type: "item"
 			}]
-			x: 5.0d
-			y: 5.0d
+			x: 18.9d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4100000000001BC8"]
+			id: "4100000000001BD0"
+			rewards: [{
+				count: 2
+				id: "4100000000001BD2"
+				item: { count: 1, id: "minecraft:diamond" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000001BD1"
+				item: { count: 1, id: "mekanism:pellet_polonium" }
+				type: "item"
+			}]
+			x: 18.9d
+			y: 3.2d
+		}
+		{
+			dependencies: ["4100000000001BD0"]
+			id: "4100000000001BD4"
+			rewards: [{
+				count: 1
+				id: "4100000000001BD6"
+				item: { count: 1, id: "minecraft:dragon_egg" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000001BD5"
+				item: { count: 1, id: "meridian:crown" }
+				type: "item"
+			}]
+			x: 16.2d
+			y: 3.2d
+		}
+		{
+			dependencies: ["4100000000001BD4"]
+			id: "4100000000001BD8"
+			rewards: [{
+				count: 1
+				id: "4100000000001BDA"
+				item: { count: 1, id: "meridian:crown" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000001BD9"
+				item: { count: 1, id: "mekanism:pellet_antimatter" }
+				type: "item"
+			}]
+			x: 13.5d
+			y: 3.2d
+			size: 1.4d
 		}
 	]
 }

@@ -1,0 +1,689 @@
+{
+  "overrides": {
+    "mekanismgenerators:generator/heat": {
+      "key": {
+        "F": {
+          "item": "minecraft:furnace"
+        },
+        "I": {
+          "tag": "c:ingots/iron"
+        },
+        "O": {
+          "tag": "c:ingots/osmium"
+        },
+        "W": {
+          "tag": "minecraft:planks"
+        },
+        "P": {
+          "item": "create:copper_sheet"
+        },
+        "Q": {
+          "item": "immersiveengineering:wirecoil_copper"
+        }
+      },
+      "pattern": [
+        "III",
+        "WOW",
+        "PFQ"
+      ],
+      "result": {
+        "id": "mekanismgenerators:heat_generator",
+        "count": 1
+      },
+      "category": "misc",
+      "type": "minecraft:crafting_shaped"
+    },
+    "powah:crafting/energizing_orb": {
+      "key": {
+        "c": {
+          "item": "powah:dielectric_casing"
+        },
+        "g": {
+          "tag": "c:glass_blocks"
+        },
+        "r": {
+          "item": "powah:dielectric_rod_horizontal"
+        },
+        "A": {
+          "item": "mekanism:alloy_infused"
+        }
+      },
+      "pattern": [
+        "ggg",
+        "gcg",
+        "rAr"
+      ],
+      "result": {
+        "id": "powah:energizing_orb",
+        "count": 1
+      },
+      "category": "misc",
+      "type": "minecraft:crafting_shaped"
+    },
+    "ars_nouveau:imbuement_chamber": {
+      "key": {
+        "x": {
+          "item": "ars_nouveau:archwood_planks"
+        },
+        "y": {
+          "tag": "c:ingots/gold"
+        },
+        "E": {
+          "item": "powah:steel_energized"
+        }
+      },
+      "pattern": [
+        "xyx",
+        "xEx",
+        "xyx"
+      ],
+      "result": {
+        "id": "ars_nouveau:imbuement_chamber",
+        "count": 1
+      },
+      "category": "misc",
+      "type": "minecraft:crafting_shaped"
+    },
+    "meridian:blank": {
+      "category": "misc",
+      "result": {
+        "id": "meridian:blank",
+        "count": 4
+      },
+      "ingredients": [
+        {
+          "item": "mekanism:ingot_osmium"
+        },
+        {
+          "item": "create:andesite_alloy"
+        },
+        {
+          "item": "immersiveengineering:wirecoil_copper"
+        },
+        {
+          "item": "ars_nouveau:source_gem"
+        },
+        {
+          "item": "powah:steel_energized"
+        },
+        {
+          "item": "ars_nouveau:manipulation_essence"
+        }
+      ],
+      "type": "minecraft:crafting_shapeless"
+    },
+    "meridian:coil": {
+      "result": {
+        "id": "meridian:coil",
+        "count": 2
+      },
+      "energy": 80000,
+      "ingredients": [
+        {
+          "item": "meridian:matrix"
+        },
+        {
+          "item": "mekanism:alloy_infused"
+        },
+        {
+          "item": "ars_nouveau:source_gem"
+        },
+        {
+          "item": "irons_spellbooks:arcane_essence"
+        },
+        {
+          "item": "occultism:spirit_attuned_gem"
+        },
+        {
+          "item": "primalmagick:primalite_ingot"
+        }
+      ],
+      "type": "powah:energizing"
+    },
+    "ae2:network/blocks/crystal_processing_charger": {
+      "key": {
+        "a": {
+          "tag": "c:ingots/iron"
+        },
+        "b": {
+          "tag": "c:ingots/copper"
+        },
+        "m": {
+          "item": "meridian:matrix"
+        }
+      },
+      "pattern": [
+        "aba",
+        "am ",
+        "aba"
+      ],
+      "result": {
+        "id": "ae2:charger",
+        "count": 1
+      },
+      "category": "misc",
+      "type": "minecraft:crafting_shaped"
+    },
+    "ae2:network/blocks/inscribers": {
+      "key": {
+        "a": {
+          "tag": "c:ingots/iron"
+        },
+        "b": {
+          "item": "minecraft:piston"
+        },
+        "c": {
+          "tag": "c:ingots/copper"
+        },
+        "m": {
+          "item": "meridian:coil"
+        }
+      },
+      "pattern": [
+        "aba",
+        "cma",
+        "aba"
+      ],
+      "result": {
+        "id": "ae2:inscriber",
+        "count": 1
+      },
+      "category": "misc",
+      "type": "minecraft:crafting_shaped"
+    },
+    "ae2:network/blocks/storage_drive": {
+      "key": {
+        "a": {
+          "tag": "c:ingots/iron"
+        },
+        "b": {
+          "item": "ae2:engineering_processor"
+        },
+        "c": {
+          "item": "ae2:fluix_glass_cable"
+        },
+        "m": {
+          "item": "meridian:chip"
+        }
+      },
+      "pattern": [
+        "aba",
+        "cmc",
+        "aba"
+      ],
+      "result": {
+        "id": "ae2:drive",
+        "count": 1
+      },
+      "category": "misc",
+      "type": "minecraft:crafting_shaped"
+    },
+    "ae2:network/blocks/controller": {
+      "key": {
+        "a": {
+          "item": "ae2:smooth_sky_stone_block"
+        },
+        "b": {
+          "item": "ae2:fluix_crystal"
+        },
+        "c": {
+          "item": "ae2:engineering_processor"
+        },
+        "m": {
+          "item": "meridian:chip"
+        }
+      },
+      "pattern": [
+        "mba",
+        "bcb",
+        "aba"
+      ],
+      "result": {
+        "id": "ae2:controller",
+        "count": 1
+      },
+      "category": "misc",
+      "type": "minecraft:crafting_shaped"
+    },
+    "ae2:network/blocks/pattern_providers_interface": {
+      "key": {
+        "a": {
+          "tag": "c:ingots/iron"
+        },
+        "b": {
+          "item": "minecraft:crafting_table"
+        },
+        "c": {
+          "item": "ae2:annihilation_core"
+        },
+        "d": {
+          "item": "ae2:formation_core"
+        },
+        "m": {
+          "item": "meridian:chip"
+        }
+      },
+      "pattern": [
+        "aba",
+        "cmd",
+        "aba"
+      ],
+      "result": {
+        "id": "ae2:pattern_provider",
+        "count": 1
+      },
+      "category": "misc",
+      "type": "minecraft:crafting_shaped"
+    },
+    "functionalstorage:storage_controller": {
+      "key": {
+        "B": {
+          "item": "minecraft:quartz_block"
+        },
+        "C": {
+          "tag": "functionalstorage:drawer",
+          "type": "functionalstorage:tag_without_component"
+        },
+        "D": {
+          "item": "minecraft:comparator"
+        },
+        "I": {
+          "tag": "c:stones"
+        },
+        "Q": {
+          "item": "ae2:logic_processor"
+        }
+      },
+      "pattern": [
+        "IQI",
+        "CDC",
+        "IBI"
+      ],
+      "result": {
+        "id": "functionalstorage:storage_controller",
+        "count": 1
+      },
+      "category": "misc",
+      "type": "minecraft:crafting_shaped"
+    },
+    "modularrouters:modular_router": {
+      "key": {
+        "B": {
+          "item": "minecraft:iron_bars"
+        },
+        "I": {
+          "tag": "c:ingots/iron"
+        },
+        "M": {
+          "item": "modularrouters:blank_module"
+        },
+        "Q": {
+          "item": "ae2:logic_processor"
+        }
+      },
+      "pattern": [
+        "QBI",
+        "BMB",
+        "IBI"
+      ],
+      "result": {
+        "id": "modularrouters:modular_router",
+        "count": 4
+      },
+      "category": "misc",
+      "type": "minecraft:crafting_shaped"
+    },
+    "xnet:controller": {
+      "key": {
+        "C": {
+          "item": "minecraft:comparator"
+        },
+        "F": {
+          "item": "rftoolsbase:machine_frame"
+        },
+        "I": {
+          "item": "minecraft:repeater"
+        },
+        "i": {
+          "tag": "c:ingots/iron"
+        },
+        "r": {
+          "item": "minecraft:redstone"
+        },
+        "Q": {
+          "item": "ae2:logic_processor"
+        }
+      },
+      "pattern": [
+        "ICI",
+        "rFr",
+        "iQi"
+      ],
+      "result": {
+        "id": "xnet:controller",
+        "count": 1
+      },
+      "category": "misc",
+      "type": "minecraft:crafting_shaped"
+    },
+    "industrialforegoing:machine_frame_pity": {
+      "key": {
+        "I": {
+          "tag": "c:ingots/iron"
+        },
+        "R": {
+          "tag": "c:storage_blocks/redstone"
+        },
+        "W": {
+          "tag": "minecraft:logs"
+        },
+        "Q": {
+          "item": "meridian:chip"
+        },
+        "S": {
+          "item": "immersiveengineering:component_steel"
+        }
+      },
+      "pattern": [
+        "QIW",
+        "IRI",
+        "SIW"
+      ],
+      "result": {
+        "id": "industrialforegoing:machine_frame_pity",
+        "count": 1
+      },
+      "category": "misc",
+      "type": "minecraft:crafting_shaped"
+    },
+    "create:crafting/kinetics/mechanical_crafter": {
+      "key": {
+        "B": {
+          "item": "create:electron_tube"
+        },
+        "C": {
+          "item": "create:brass_casing"
+        },
+        "R": {
+          "item": "minecraft:crafting_table"
+        },
+        "D": {
+          "item": "meridian:chip"
+        }
+      },
+      "pattern": [
+        "BD",
+        "C ",
+        "R "
+      ],
+      "result": {
+        "id": "create:mechanical_crafter",
+        "count": 3
+      },
+      "category": "misc",
+      "type": "minecraft:crafting_shaped"
+    },
+    "meridian:lens": {
+      "category": "misc",
+      "result": {
+        "id": "meridian:lens",
+        "count": 2
+      },
+      "ingredients": [
+        {
+          "item": "aether:zanite_gemstone"
+        },
+        {
+          "item": "occultism:spirit_attuned_gem"
+        },
+        {
+          "item": "primalmagick:primalite_ingot"
+        },
+        {
+          "item": "meridian:coil"
+        },
+        {
+          "item": "minecraft:glass"
+        },
+        {
+          "item": "industrialforegoing:plastic"
+        },
+        {
+          "item": "ae2:logic_processor"
+        }
+      ],
+      "type": "minecraft:crafting_shapeless"
+    },
+    "mekanism:pressurized_reaction_chamber": {
+      "key": {
+        "#": {
+          "item": "mekanism:dynamic_tank"
+        },
+        "A": {
+          "tag": "mekanism:alloys/infused"
+        },
+        "C": {
+          "tag": "c:circuits/basic"
+        },
+        "P": {
+          "item": "mekanism:enrichment_chamber"
+        },
+        "S": {
+          "tag": "c:ingots/steel"
+        },
+        "T": {
+          "item": "mekanism:basic_chemical_tank"
+        },
+        "D": {
+          "item": "industrialforegoing:plastic"
+        }
+      },
+      "pattern": [
+        "DAS",
+        "CPC",
+        "T#T"
+      ],
+      "result": {
+        "id": "mekanism:pressurized_reaction_chamber",
+        "count": 1
+      },
+      "category": "misc",
+      "type": "mekanism:mek_data"
+    },
+    "mekanismgenerators:fission_reactor/casing": {
+      "key": {
+        "I": {
+          "tag": "c:ingots/lead"
+        },
+        "X": {
+          "item": "mekanism:steel_casing"
+        },
+        "K": {
+          "item": "meridian:chip"
+        }
+      },
+      "pattern": [
+        "KI ",
+        "IXI",
+        " I "
+      ],
+      "result": {
+        "id": "mekanismgenerators:fission_reactor_casing",
+        "count": 4
+      },
+      "category": "misc",
+      "type": "minecraft:crafting_shaped"
+    },
+    "mekanism:solar_neutron_activator": {
+      "key": {
+        "#": {
+          "item": "mekanism:hdpe_sheet"
+        },
+        "A": {
+          "tag": "mekanism:alloys/reinforced"
+        },
+        "C": {
+          "tag": "c:circuits/elite"
+        },
+        "I": {
+          "tag": "c:ingots/bronze"
+        },
+        "X": {
+          "item": "mekanism:steel_casing"
+        },
+        "L": {
+          "item": "meridian:lens"
+        }
+      },
+      "pattern": [
+        "A#A",
+        "CXC",
+        "ILI"
+      ],
+      "result": {
+        "id": "mekanism:solar_neutron_activator",
+        "count": 1
+      },
+      "category": "misc",
+      "type": "minecraft:crafting_shaped"
+    },
+    "powah:crafting/reactor_starter": {
+      "key": {
+        "c": {
+          "item": "powah:dielectric_casing"
+        },
+        "l": {
+          "item": "powah:capacitor_basic_tiny"
+        },
+        "u": {
+          "item": "powah:uraninite"
+        },
+        "M": {
+          "item": "meridian:chip"
+        }
+      },
+      "pattern": [
+        "Mlu",
+        "lcl",
+        "ulu"
+      ],
+      "result": {
+        "id": "powah:reactor_starter",
+        "count": 4
+      },
+      "category": "misc",
+      "type": "minecraft:crafting_shaped"
+    },
+    "meridian:precision": {
+      "sequence": [
+        {
+          "ingredients": [
+            [
+              {
+                "item": "create:incomplete_precision_mechanism"
+              },
+              {
+                "item": "meridian:coil"
+              }
+            ],
+            {
+              "item": "create:cogwheel"
+            }
+          ],
+          "results": [
+            {
+              "id": "create:incomplete_precision_mechanism"
+            }
+          ],
+          "type": "create:deploying"
+        },
+        {
+          "ingredients": [
+            {
+              "item": "create:incomplete_precision_mechanism"
+            },
+            {
+              "item": "create:large_cogwheel"
+            }
+          ],
+          "results": [
+            {
+              "id": "create:incomplete_precision_mechanism"
+            }
+          ],
+          "type": "create:deploying"
+        },
+        {
+          "ingredients": [
+            {
+              "item": "create:incomplete_precision_mechanism"
+            },
+            {
+              "tag": "c:nuggets/iron"
+            }
+          ],
+          "results": [
+            {
+              "id": "create:incomplete_precision_mechanism"
+            }
+          ],
+          "type": "create:deploying"
+        }
+      ],
+      "results": [
+        {
+          "id": "create:precision_mechanism",
+          "count": 2
+        }
+      ],
+      "loops": 5,
+      "ingredient": {
+        "item": "meridian:coil"
+      },
+      "transitional_item": {
+        "id": "create:incomplete_precision_mechanism"
+      },
+      "type": "create:sequenced_assembly"
+    },
+    "meridian:heart": {
+      "category": "misc",
+      "result": {
+        "id": "meridian:heart",
+        "count": 1
+      },
+      "ingredients": [
+        {
+          "item": "meridian:lens"
+        },
+        {
+          "item": "meridian:chip"
+        },
+        {
+          "item": "create:precision_mechanism"
+        },
+        {
+          "item": "industrialforegoing:machine_frame_advanced"
+        },
+        {
+          "item": "mekanism:alloy_atomic"
+        },
+        {
+          "item": "powah:crystal_niotic"
+        },
+        {
+          "item": "arseng:source_storage_cell_1k"
+        },
+        {
+          "item": "appmek:chemical_storage_cell_1k"
+        },
+        {
+          "item": "minecraft:nether_star"
+        }
+      ],
+      "type": "minecraft:crafting_shapeless"
+    }
+  },
+  "remove": [
+    "create:sequenced_assembly/precision_mechanism"
+  ]
+}

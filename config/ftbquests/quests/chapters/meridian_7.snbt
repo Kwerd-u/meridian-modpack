@@ -9,172 +9,311 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["41000000000017E8"]
-			id: "4100000000001BBC"
+			dependencies: ["424C931E06D1A271"]
+			id: "4257D42C34266A46"
 			rewards: [{
-				count: 4
-				id: "4100000000001BBE"
-				item: {
-					count: 1
-					id: "minecraft:iron_ingot"
-				}
+				count: 2
+				id: "42CEE49C90E527A8"
+				item: { count: 1, id: "minecraft:bread" }
 				type: "item"
 			}]
 			tasks: [{
-				id: "4100000000001BBD"
-				item: { count: 1, id: "mekanism:electrolytic_separator" }
+				id: "421932262B43B05D"
+				item: { count: 1, id: "immersiveengineering:manual" }
 				type: "item"
 			}]
 			x: 0.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["4100000000001BBC"]
-			id: "4100000000001BC0"
-			rewards: [{
-				count: 8
-				id: "4100000000001BC2"
-				item: {
-					count: 1
-					id: "mekanism:ingot_lead"
-				}
-				type: "item"
-			}]
-			tasks: [{
-				id: "4100000000001BC1"
-				item: { count: 1, id: "mekanismgenerators:fission_reactor_casing" }
-				type: "item"
-			}]
-			x: 2.0d
-			y: 0.0d
-		}
-		{
-			dependencies: ["4100000000001BC0"]
-			id: "4100000000001BC4"
-			rewards: [{
-				count: 4
-				id: "4100000000001BC6"
-				item: {
-					count: 1
-					id: "minecraft:gold_ingot"
-				}
-				type: "item"
-			}]
-			tasks: [{
-				id: "4100000000001BC5"
-				item: { count: 1, id: "mekanismgenerators:fission_fuel_assembly" }
-				type: "item"
-			}]
-			x: 4.0d
-			y: 0.0d
-		}
-		{
-			dependencies: ["4100000000001BC4"]
-			id: "4100000000001BC8"
-			rewards: [{
-				count: 4
-				id: "4100000000001BCA"
-				item: {
-					count: 1
-					id: "minecraft:glass"
-				}
-				type: "item"
-			}]
-			tasks: [{
-				id: "4100000000001BC9"
-				item: { count: 1, id: "mekanism:solar_neutron_activator" }
-				type: "item"
-			}]
-			x: 6.0d
-			y: 0.0d
-		}
-		{
-			dependencies: ["4100000000001BBC"]
-			id: "4100000000001BCC"
-			rewards: [{
-				count: 8
-				id: "4100000000001BCE"
-				item: {
-					count: 1
-					id: "minecraft:redstone"
-				}
-				type: "item"
-			}]
-			tasks: [{
-				id: "4100000000001BCD"
-				item: { count: 1, id: "mekanism:pressurized_reaction_chamber" }
-				type: "item"
-			}]
-			x: 2.0d
-			y: 2.0d
-		}
-		{
-			dependencies: [
-				"4100000000001BC8"
-				"4100000000001BCC"
-			]
-			id: "4100000000001BD0"
+			dependencies: ["4257D42C34266A46"]
+			id: "42A9B221D9FE8CD5"
 			rewards: [{
 				count: 2
-				id: "4100000000001BD2"
-				item: {
-					count: 1
-					id: "minecraft:diamond"
-				}
+				id: "42A30D3A059A851D"
+				item: { count: 1, id: "minecraft:bread" }
 				type: "item"
 			}]
 			tasks: [{
-				id: "4100000000001BD1"
-				item: { count: 1, id: "mekanism:pellet_polonium" }
+				id: "42126FAA39B78107"
+				item: { count: 1, id: "immersiveengineering:creosote_bucket" }
 				type: "item"
 			}]
-			x: 8.0d
+			x: 2.7d
 			y: 0.0d
 		}
 		{
-			dependencies: [
-				"4100000000001BD0"
-				"41000000000017F0"
-				"4100000000001408"
-				"410000000000140C"
-				"4100000000001400"
-				"41000000000017F4"
-			]
-			id: "4100000000001BD4"
+			dependencies: ["42A9B221D9FE8CD5"]
+			id: "42DBD4D33E01A261"
 			rewards: [{
-				id: "4100000000001BD6"
-				item: {
-					count: 1
-					id: "minecraft:dragon_egg"
-				}
+				count: 2
+				id: "42AEE9B43E975A56"
+				item: { count: 1, id: "minecraft:bread" }
 				type: "item"
 			}]
 			tasks: [{
-				id: "4100000000001BD5"
-				item: { count: 1, id: "meridian:crown" }
+				id: "42C146704655F252"
+				item: { count: 1, id: "immersiveengineering:ingot_steel" }
 				type: "item"
 			}]
-			x: 10.0d
+			x: 5.4d
 			y: 0.0d
 		}
 		{
-			dependencies: ["4100000000001BD4"]
-			id: "4100000000001BD8"
+			dependencies: ["42DBD4D33E01A261"]
+			id: "42C4C6F88CF61E33"
 			rewards: [{
-				id: "4100000000001BDA"
-				item: {
-					count: 1
-					id: "meridian:crown"
-				}
+				count: 2
+				id: "427B4180B0F583B0"
+				item: { count: 1, id: "minecraft:bread" }
 				type: "item"
 			}]
 			tasks: [{
-				id: "4100000000001BD9"
-				item: { count: 1, id: "mekanism:pellet_antimatter" }
+				id: "42901D3C871E989E"
+				item: { count: 1, id: "immersiveengineering:connector_lv" }
 				type: "item"
 			}]
-			x: 12.0d
+			x: 8.1d
 			y: 0.0d
+		}
+		{
+			dependencies: ["42C4C6F88CF61E33"]
+			id: "42A5553C57D1D5F4"
+			rewards: [{
+				count: 2
+				id: "42BF08EDC5606139"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "423D170739F77D2E"
+				item: { count: 1, id: "immersiveengineering:connector_lv_relay" }
+				type: "item"
+			}]
+			x: 10.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42A5553C57D1D5F4"]
+			id: "42DBA282E3D83950"
+			rewards: [{
+				count: 2
+				id: "423981D565D09016"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "421883FC408352D4"
+				item: { count: 1, id: "immersiveengineering:capacitor_lv" }
+				type: "item"
+			}]
+			x: 13.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42DBA282E3D83950"]
+			id: "42B70A700B9B180D"
+			rewards: [{
+				count: 2
+				id: "424154BCE9703BA1"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42135ADE05500C56"
+				item: { count: 1, id: "immersiveengineering:conveyor_basic" }
+				type: "item"
+			}]
+			x: 16.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42B70A700B9B180D"]
+			id: "423D60273EC99F58"
+			rewards: [{
+				count: 2
+				id: "427F0E741F8AC4F3"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42C528A2294FC0C5"
+				item: { count: 1, id: "immersiveengineering:fluid_pipe" }
+				type: "item"
+			}]
+			x: 18.9d
+			y: 0.0d
+		}
+		{
+			dependencies: ["423D60273EC99F58"]
+			id: "4257EFEDF90CBA8D"
+			rewards: [{
+				count: 2
+				id: "4255C2D17E2D6256"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "425699DD773880BC"
+				item: { count: 1, id: "modularrouters:modular_router" }
+				type: "item"
+			}]
+			x: 18.9d
+			y: 3.2d
+		}
+		{
+			dependencies: ["4257EFEDF90CBA8D"]
+			id: "4286BB07A4C850EC"
+			rewards: [{
+				count: 2
+				id: "42D1EDA632A0011E"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "421B1E5A6A67B3D6"
+				item: { count: 1, id: "modularrouters:puller_module_1" }
+				type: "item"
+			}]
+			x: 16.2d
+			y: 3.2d
+		}
+		{
+			dependencies: ["4286BB07A4C850EC"]
+			id: "4200189BDEE9ED82"
+			rewards: [{
+				count: 2
+				id: "422B7B4FECE33A18"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "421C74A5AAA7F08A"
+				item: { count: 1, id: "modularrouters:sender_module_1" }
+				type: "item"
+			}]
+			x: 13.5d
+			y: 3.2d
+		}
+		{
+			dependencies: ["4200189BDEE9ED82"]
+			id: "4257C5847200B871"
+			rewards: [{
+				count: 2
+				id: "42D35494AC61FCF8"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42A975A78A6A0DD7"
+				item: { count: 1, id: "xnet:controller" }
+				type: "item"
+			}]
+			x: 10.8d
+			y: 3.2d
+		}
+		{
+			dependencies: ["4257C5847200B871"]
+			id: "42B203E681F2D191"
+			rewards: [{
+				count: 2
+				id: "42F9C3EB98D29EFE"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42FE45E8927459A7"
+				item: { count: 1, id: "xnet:connector_blue" }
+				type: "item"
+			}]
+			x: 8.1d
+			y: 3.2d
+		}
+		{
+			dependencies: ["42B203E681F2D191"]
+			id: "42BC35EE37F6C56B"
+			rewards: [{
+				count: 2
+				id: "427A8E0B938CA19A"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42BA4413BC2C565F"
+				item: { count: 1, id: "xnet:netcable_blue" }
+				type: "item"
+			}]
+			x: 5.4d
+			y: 3.2d
+		}
+		{
+			dependencies: ["42BC35EE37F6C56B"]
+			id: "42F38560BCF59B04"
+			rewards: [{
+				count: 2
+				id: "425C8CBD72F7083E"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "421D92B5A930977F"
+				item: { count: 1, id: "xnet:advanced_connector_blue" }
+				type: "item"
+			}]
+			x: 2.7d
+			y: 3.2d
+		}
+		{
+			dependencies: ["42F38560BCF59B04"]
+			id: "42ACA5CD351658FE"
+			rewards: [{
+				count: 2
+				id: "425CA0D922C9F379"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "428914D7994BB1A5"
+				item: { count: 1, id: "create:fluid_pipe" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 3.2d
+		}
+		{
+			dependencies: ["42ACA5CD351658FE"]
+			id: "42827A7305B2F070"
+			rewards: [{
+				count: 2
+				id: "420511A3F92E9DAF"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "424A93F76FDE321A"
+				item: { count: 1, id: "create:mechanical_pump" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 6.4d
+		}
+		{
+			dependencies: ["42827A7305B2F070"]
+			id: "42AF6D0B0780D891"
+			rewards: [{
+				count: 2
+				id: "423A7D2C9CB85AE5"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "424F671BABA79AD6"
+				item: { count: 1, id: "mekanism:logistical_sorter" }
+				type: "item"
+			}]
+			x: 2.7d
+			y: 6.4d
+			size: 1.4d
 		}
 	]
 }

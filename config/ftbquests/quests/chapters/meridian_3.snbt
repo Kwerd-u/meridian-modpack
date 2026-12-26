@@ -9,15 +9,29 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["4100000000000450"]
+			dependencies: ["4100000000000850"]
+			id: "424BF9E5BB9CB074"
+			rewards: [{
+				count: 2
+				id: "42E8B635D8FA1289"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "422A07B5148514C1"
+				item: { count: 1, id: "powah:steel_energized" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["424BF9E5BB9CB074"]
 			id: "4100000000000C1C"
 			rewards: [{
 				count: 6
 				id: "4100000000000C1E"
-				item: {
-					count: 1
-					id: "minecraft:lapis_lazuli"
-				}
+				item: { count: 1, id: "minecraft:lapis_lazuli" }
 				type: "item"
 			}]
 			tasks: [{
@@ -25,19 +39,50 @@
 				item: { count: 1, id: "ars_nouveau:novice_spell_book" }
 				type: "item"
 			}]
-			x: 0.0d
+			x: 2.7d
 			y: 0.0d
 		}
 		{
 			dependencies: ["4100000000000C1C"]
+			id: "42F804811E709B75"
+			rewards: [{
+				count: 2
+				id: "42B3517E856C3208"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "420CADF3E8D92B7B"
+				item: { count: 1, id: "ars_nouveau:scribes_table" }
+				type: "item"
+			}]
+			x: 5.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42F804811E709B75"]
+			id: "42BD19A3CA30CEF1"
+			rewards: [{
+				count: 2
+				id: "4245CCDB7DD6C894"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4222D076CB2D2B53"
+				item: { count: 1, id: "ars_nouveau:glyph_light" }
+				type: "item"
+			}]
+			x: 8.1d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42BD19A3CA30CEF1"]
 			id: "4100000000000C20"
 			rewards: [{
 				count: 4
 				id: "4100000000000C22"
-				item: {
-					count: 1
-					id: "minecraft:amethyst_shard"
-				}
+				item: { count: 1, id: "minecraft:amethyst_shard" }
 				type: "item"
 			}]
 			tasks: [{
@@ -45,7 +90,7 @@
 				item: { count: 1, id: "ars_nouveau:imbuement_chamber" }
 				type: "item"
 			}]
-			x: 2.0d
+			x: 10.8d
 			y: 0.0d
 		}
 		{
@@ -54,10 +99,7 @@
 			rewards: [{
 				count: 4
 				id: "4100000000000C26"
-				item: {
-					count: 1
-					id: "minecraft:gold_ingot"
-				}
+				item: { count: 1, id: "minecraft:gold_ingot" }
 				type: "item"
 			}]
 			tasks: [{
@@ -65,7 +107,7 @@
 				item: { count: 1, id: "ars_nouveau:source_gem" }
 				type: "item"
 			}]
-			x: 4.0d
+			x: 13.5d
 			y: 0.0d
 		}
 		{
@@ -74,10 +116,7 @@
 			rewards: [{
 				count: 8
 				id: "4100000000000C2A"
-				item: {
-					count: 1
-					id: "minecraft:wheat_seeds"
-				}
+				item: { count: 1, id: "minecraft:wheat_seeds" }
 				type: "item"
 			}]
 			tasks: [{
@@ -85,19 +124,33 @@
 				item: { count: 1, id: "ars_nouveau:source_jar" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: -2.0d
+			x: 16.2d
+			y: 0.0d
 		}
 		{
 			dependencies: ["4100000000000C28"]
+			id: "42895D0D32E2E00D"
+			rewards: [{
+				count: 2
+				id: "423C027F1BFA7012"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "425ABD0C89F15BB2"
+				item: { count: 1, id: "ars_nouveau:agronomic_sourcelink" }
+				type: "item"
+			}]
+			x: 18.9d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42895D0D32E2E00D"]
 			id: "4100000000000C2C"
 			rewards: [{
 				count: 4
 				id: "4100000000000C2E"
-				item: {
-					count: 1
-					id: "minecraft:obsidian"
-				}
+				item: { count: 1, id: "minecraft:obsidian" }
 				type: "item"
 			}]
 			tasks: [{
@@ -105,8 +158,8 @@
 				item: { count: 1, id: "ars_nouveau:arcane_core" }
 				type: "item"
 			}]
-			x: 8.0d
-			y: -2.0d
+			x: 18.9d
+			y: 3.2d
 		}
 		{
 			dependencies: ["4100000000000C2C"]
@@ -114,10 +167,7 @@
 			rewards: [{
 				count: 4
 				id: "4100000000000C32"
-				item: {
-					count: 1
-					id: "minecraft:blaze_powder"
-				}
+				item: { count: 1, id: "minecraft:blaze_powder" }
 				type: "item"
 			}]
 			tasks: [{
@@ -125,68 +175,77 @@
 				item: { count: 1, id: "ars_nouveau:enchanting_apparatus" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: -2.0d
+			x: 16.2d
+			y: 3.2d
 		}
 		{
-			dependencies: ["4100000000000C24"]
-			id: "4100000000000C34"
-			rewards: [{
-				count: 3
-				id: "4100000000000C36"
-				item: {
-					count: 1
-					id: "minecraft:glowstone_dust"
-				}
-				type: "item"
-			}]
-			tasks: [{
-				id: "4100000000000C35"
-				item: { count: 1, id: "irons_spellbooks:arcane_essence" }
-				type: "item"
-			}]
-			x: 6.0d
-			y: 0.0d
-		}
-		{
-			dependencies: ["4100000000000C24"]
-			id: "4100000000000C38"
+			dependencies: ["4100000000000C30"]
+			id: "42591854EC2DF0E8"
 			rewards: [{
 				count: 2
-				id: "4100000000000C3A"
-				item: {
-					count: 1
-					id: "minecraft:diamond"
-				}
+				id: "42636823F73DB035"
+				item: { count: 1, id: "minecraft:bread" }
 				type: "item"
 			}]
 			tasks: [{
-				id: "4100000000000C39"
-				item: { count: 1, id: "occultism:spirit_attuned_gem" }
+				id: "4246692CA9A6220E"
+				item: { count: 1, id: "ars_nouveau:arcane_pedestal" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: 2.0d
+			x: 13.5d
+			y: 3.2d
 		}
 		{
-			dependencies: ["4100000000000C24"]
-			id: "4100000000000C3C"
+			dependencies: ["42591854EC2DF0E8"]
+			id: "42A6FE0B33DFCC62"
 			rewards: [{
-				count: 4
-				id: "4100000000000C3E"
-				item: {
-					count: 1
-					id: "minecraft:gold_ingot"
-				}
+				count: 2
+				id: "4221783E45CAC9D3"
+				item: { count: 1, id: "minecraft:bread" }
 				type: "item"
 			}]
 			tasks: [{
-				id: "4100000000000C3D"
-				item: { count: 1, id: "primalmagick:primalite_ingot" }
+				id: "425F0B102708F849"
+				item: { count: 1, id: "ars_nouveau:dominion_wand" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: 4.0d
+			x: 10.8d
+			y: 3.2d
+		}
+		{
+			dependencies: ["42A6FE0B33DFCC62"]
+			id: "42AAA85805FD3DB8"
+			rewards: [{
+				count: 2
+				id: "429F1D77630FF929"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "423B37FF1702FBC4"
+				item: { count: 1, id: "ars_nouveau:relay" }
+				type: "item"
+			}]
+			x: 8.1d
+			y: 3.2d
+		}
+		{
+			dependencies: ["42AAA85805FD3DB8"]
+			id: "42643A74BD972FD6"
+			rewards: [{
+				count: 2
+				id: "42A780A868BD9560"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42046AF37773A427"
+				item: { count: 1, id: "ars_nouveau:manipulation_essence" }
+				type: "item"
+			}]
+			x: 5.4d
+			y: 3.2d
+			size: 1.4d
 		}
 	]
 }

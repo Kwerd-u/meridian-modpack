@@ -9,15 +9,12 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["4100000000000450"]
+			dependencies: ["410000000000046C"]
 			id: "4100000000000834"
 			rewards: [{
 				count: 6
 				id: "4100000000000836"
-				item: {
-					count: 1
-					id: "minecraft:redstone"
-				}
+				item: { count: 1, id: "minecraft:redstone" }
 				type: "item"
 			}]
 			tasks: [{
@@ -34,10 +31,7 @@
 			rewards: [{
 				count: 8
 				id: "410000000000083A"
-				item: {
-					count: 1
-					id: "minecraft:coal"
-				}
+				item: { count: 1, id: "minecraft:coal" }
 				type: "item"
 			}]
 			tasks: [{
@@ -45,19 +39,33 @@
 				item: { count: 1, id: "mekanismgenerators:heat_generator" }
 				type: "item"
 			}]
-			x: 2.0d
+			x: 2.7d
 			y: 0.0d
 		}
 		{
 			dependencies: ["4100000000000838"]
+			id: "4271D50CD2A49756"
+			rewards: [{
+				count: 2
+				id: "422953891AE40A4F"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42427C8CDE197FA4"
+				item: { count: 1, id: "mekanism:basic_universal_cable" }
+				type: "item"
+			}]
+			x: 5.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4271D50CD2A49756"]
 			id: "410000000000083C"
 			rewards: [{
 				count: 6
 				id: "410000000000083E"
-				item: {
-					count: 1
-					id: "minecraft:iron_ingot"
-				}
+				item: { count: 1, id: "minecraft:iron_ingot" }
 				type: "item"
 			}]
 			tasks: [{
@@ -65,7 +73,7 @@
 				item: { count: 1, id: "mekanism:metallurgic_infuser" }
 				type: "item"
 			}]
-			x: 4.0d
+			x: 8.1d
 			y: 0.0d
 		}
 		{
@@ -74,10 +82,7 @@
 			rewards: [{
 				count: 8
 				id: "4100000000000842"
-				item: {
-					count: 1
-					id: "minecraft:redstone"
-				}
+				item: { count: 1, id: "minecraft:redstone" }
 				type: "item"
 			}]
 			tasks: [{
@@ -85,19 +90,16 @@
 				item: { count: 1, id: "mekanism:alloy_infused" }
 				type: "item"
 			}]
-			x: 6.0d
+			x: 10.8d
 			y: 0.0d
 		}
 		{
-			dependencies: ["410000000000083C"]
+			dependencies: ["4100000000000840"]
 			id: "4100000000000844"
 			rewards: [{
 				count: 4
 				id: "4100000000000846"
-				item: {
-					count: 1
-					id: "minecraft:glass"
-				}
+				item: { count: 1, id: "minecraft:glass" }
 				type: "item"
 			}]
 			tasks: [{
@@ -105,8 +107,8 @@
 				item: { count: 1, id: "mekanism:steel_casing" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: 2.0d
+			x: 13.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["4100000000000844"]
@@ -114,10 +116,7 @@
 			rewards: [{
 				count: 4
 				id: "410000000000084A"
-				item: {
-					count: 1
-					id: "minecraft:amethyst_shard"
-				}
+				item: { count: 1, id: "minecraft:amethyst_shard" }
 				type: "item"
 			}]
 			tasks: [{
@@ -125,19 +124,237 @@
 				item: { count: 1, id: "mekanism:enrichment_chamber" }
 				type: "item"
 			}]
-			x: 8.0d
-			y: 2.0d
+			x: 16.2d
+			y: 0.0d
 		}
 		{
-			dependencies: ["4100000000000840"]
+			dependencies: ["4100000000000848"]
+			id: "42F423C8438DA24D"
+			rewards: [{
+				count: 2
+				id: "4289116ED4D87148"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "422DDC4102BC2709"
+				item: { count: 1, id: "mekanism:configurator" }
+				type: "item"
+			}]
+			x: 18.9d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42F423C8438DA24D"]
+			id: "420BC4BE1E9A2A48"
+			rewards: [{
+				count: 2
+				id: "42FFC502A88A72E2"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42D06C70C5CF6DA4"
+				item: { count: 1, id: "mekanism:basic_logistical_transporter" }
+				type: "item"
+			}]
+			x: 18.9d
+			y: 3.2d
+		}
+		{
+			dependencies: ["420BC4BE1E9A2A48"]
+			id: "42C2A2271ACD8EEF"
+			rewards: [{
+				count: 2
+				id: "42C05960AB517D0E"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42A71C004CBA84B9"
+				item: { count: 1, id: "mekanism:basic_mechanical_pipe" }
+				type: "item"
+			}]
+			x: 16.2d
+			y: 3.2d
+		}
+		{
+			dependencies: ["42C2A2271ACD8EEF"]
+			id: "421902A3CEC2B41C"
+			rewards: [{
+				count: 2
+				id: "42C5D59E32CD747C"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4287E59C0394AF37"
+				item: { count: 1, id: "mekanism:basic_fluid_tank" }
+				type: "item"
+			}]
+			x: 13.5d
+			y: 3.2d
+		}
+		{
+			dependencies: ["421902A3CEC2B41C"]
+			id: "42B2B52A1C962D67"
+			rewards: [{
+				count: 2
+				id: "42A6A54825A79EFE"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42057993037D8911"
+				item: { count: 1, id: "mekanism:basic_pressurized_tube" }
+				type: "item"
+			}]
+			x: 10.8d
+			y: 3.2d
+		}
+		{
+			dependencies: ["42B2B52A1C962D67"]
+			id: "4235CFB3EE41A949"
+			rewards: [{
+				count: 2
+				id: "42C3C2790A39B9A8"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42F63C3DED6DDEEE"
+				item: { count: 1, id: "mekanism:basic_chemical_tank" }
+				type: "item"
+			}]
+			x: 8.1d
+			y: 3.2d
+		}
+		{
+			dependencies: ["4235CFB3EE41A949"]
+			id: "427C7B0AFA9727A7"
+			rewards: [{
+				count: 2
+				id: "4245319144FC3C7F"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "420C91C9CE7D41B2"
+				item: { count: 1, id: "mekanism:energized_smelter" }
+				type: "item"
+			}]
+			x: 5.4d
+			y: 3.2d
+		}
+		{
+			dependencies: ["427C7B0AFA9727A7"]
+			id: "424F36A1B211AEDF"
+			rewards: [{
+				count: 2
+				id: "4270CF4422BE8DE7"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4287DAF4D4DFCDDE"
+				item: { count: 1, id: "mekanism:crusher" }
+				type: "item"
+			}]
+			x: 2.7d
+			y: 3.2d
+		}
+		{
+			dependencies: ["424F36A1B211AEDF"]
+			id: "42CFB3213638F9CD"
+			rewards: [{
+				count: 2
+				id: "42CF572239604C1E"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4228B24ED81F3169"
+				item: { count: 1, id: "mekanism:dust_osmium" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 3.2d
+		}
+		{
+			dependencies: ["42CFB3213638F9CD"]
+			id: "41000000000013EC"
+			rewards: [{
+				count: 8
+				id: "41000000000013EE"
+				item: { count: 1, id: "minecraft:glowstone" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "41000000000013ED"
+				item: { count: 1, id: "minecraft:blaze_rod" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 6.4d
+		}
+		{
+			dependencies: ["41000000000013EC"]
+			id: "426D1610D7C56469"
+			rewards: [{
+				count: 2
+				id: "42E943E70216DBCC"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4214DE4BBCCE8C52"
+				item: { count: 1, id: "powah:energy_cable_starter" }
+				type: "item"
+			}]
+			x: 2.7d
+			y: 6.4d
+		}
+		{
+			dependencies: ["426D1610D7C56469"]
+			id: "42F189BC78F43FE4"
+			rewards: [{
+				count: 2
+				id: "426643EC00F55072"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42131C4EC05E5FDF"
+				item: { count: 1, id: "powah:energy_cell_starter" }
+				type: "item"
+			}]
+			x: 5.4d
+			y: 6.4d
+		}
+		{
+			dependencies: ["42F189BC78F43FE4"]
+			id: "4251175109AAF490"
+			rewards: [{
+				count: 2
+				id: "4242A6ABD88EF8AE"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "420507380187CEEC"
+				item: { count: 1, id: "powah:furnator_starter" }
+				type: "item"
+			}]
+			x: 8.1d
+			y: 6.4d
+		}
+		{
+			dependencies: ["4251175109AAF490"]
 			id: "410000000000084C"
 			rewards: [{
 				count: 8
 				id: "410000000000084E"
-				item: {
-					count: 1
-					id: "minecraft:quartz"
-				}
+				item: { count: 1, id: "minecraft:quartz" }
 				type: "item"
 			}]
 			tasks: [{
@@ -145,8 +362,8 @@
 				item: { count: 1, id: "powah:energizing_orb" }
 				type: "item"
 			}]
-			x: 8.0d
-			y: 0.0d
+			x: 10.8d
+			y: 6.4d
 		}
 		{
 			dependencies: ["410000000000084C"]
@@ -154,10 +371,7 @@
 			rewards: [{
 				count: 4
 				id: "4100000000000852"
-				item: {
-					count: 1
-					id: "minecraft:gold_ingot"
-				}
+				item: { count: 1, id: "minecraft:gold_ingot" }
 				type: "item"
 			}]
 			tasks: [{
@@ -165,8 +379,9 @@
 				item: { count: 1, id: "powah:energizing_rod_basic" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: 0.0d
+			x: 13.5d
+			y: 6.4d
+			size: 1.4d
 		}
 	]
 }
