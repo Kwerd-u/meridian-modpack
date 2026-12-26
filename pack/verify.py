@@ -112,6 +112,8 @@ def parse_runtime(report_dir):
     check(re.fullmatch(r'MeridianQA-[a-f0-9]{32}',run),'bad run id')
     lines=(report_dir/'events.tsv').read_text(encoding='utf-8').splitlines()
     check(lines and lines[0]==f'{run}\tSTART','missing current run start')
+    scope=expected.get('scope','FULL')
+    check(scope in ('FULL','RECIPES'),'invalid QA scope')
     seen=set();recipes=set();grids=set();processes=set();failed=[];finish=None;auto_finish=None;manual={};manual_total=expected.get("manual_total",3);localization_event=None;blocked={};gates=set();removed=set()
     for line in lines[1:]:
         fields=line.split('\t')
@@ -152,7 +154,7 @@ def parse_runtime(report_dir):
         elif kind=='ABORT':check(line==lines[-1],'data after abort');failed.append('aborted')
         elif kind=='FINISH':
             check(finish is None,'duplicate FINISH');finish=int(fields[2]);check(line==lines[-1],'data after FINISH')
-        else:check(kind in {'STRUCTURE','NEGATIVE','RESTART'},f'unknown event {kind}')
+        else:check(kind in {'STRUCTURE','NEGATIVE','RESTART','RECIPE_RECHECK'},f'unknown event {kind}')
     localization={'status':'NOT_RUN' if localization_event is None else 'LEGACY_CHECK'}
     if 'language_assets' in expected:
         # Keep independent quest/recipe evidence even if the localization diagnostic itself failed.
@@ -181,10 +183,15 @@ def parse_runtime(report_dir):
             localization={'status':'FAIL','reason':str(exc)}
             failed.append('localization report: '+str(exc))
     kinds=Counter(line.split('\t')[1] for line in lines)
-    ok=not failed and not blocked and seen==set(expected['quests']) and recipes==set(expected['recipes']) and grids==set(expected["grid"]) and processes==set(expected.get("processes",{})) and gates==set(expected.get("expert_gates",{})) and removed==set(expected.get("removed_recipes",[])) and finish==auto_finish==len(seen) and all(kinds[k]==1 for k in ('STRUCTURE','NEGATIVE','LOCALIZATION'))
-    manual_ok=len(manual)==manual_total and all(v=='PASS' for v in manual.values())
-    status='PASS' if ok and manual_ok else 'NEEDS_MANUAL' if ok and not any(v=='FAIL' for v in manual.values()) else 'FAIL'
-    return {'status':status,'automatic':'PASS' if ok else 'FAIL','localization':localization,'manual':manual,'expert_gates_passed':len(gates),'expert_gates_expected':len(expected.get('expert_gates',{})),'removed_recipes_passed':len(removed),'removed_recipes_expected':len(expected.get('removed_recipes',[])),'process_passed':len(processes),'process_expected':len(expected.get('processes',{})),'grid_passed':len(grids),'grid_expected':len(expected['grid']),
+    common=not failed and not blocked and recipes==set(expected['recipes']) and grids==set(expected["grid"]) and processes==set(expected.get("processes",{})) and gates==set(expected.get("expert_gates",{})) and removed==set(expected.get("removed_recipes",[])) and kinds['LOCALIZATION']==1
+    if scope=='RECIPES':
+        ok=common and not seen and not manual and finish==auto_finish==0 and kinds['RECIPE_RECHECK']==1 and kinds['STRUCTURE']==kinds['NEGATIVE']==0
+        status='PASS' if ok else 'FAIL'
+    else:
+        ok=common and seen==set(expected['quests']) and finish==auto_finish==len(seen) and all(kinds[k]==1 for k in ('STRUCTURE','NEGATIVE')) and kinds['RECIPE_RECHECK']==0
+        manual_ok=len(manual)==manual_total and all(v=='PASS' for v in manual.values())
+        status='PASS' if ok and manual_ok else 'NEEDS_MANUAL' if ok and not any(v=='FAIL' for v in manual.values()) else 'FAIL'
+    return {'scope':scope,'status':status,'automatic':'PASS' if ok else 'FAIL','localization':localization,'manual':manual,'expert_gates_passed':len(gates),'expert_gates_expected':len(expected.get('expert_gates',{})),'removed_recipes_passed':len(removed),'removed_recipes_expected':len(expected.get('removed_recipes',[])),'process_passed':len(processes),'process_expected':len(expected.get('processes',{})),'grid_passed':len(grids),'grid_expected':len(expected['grid']),
         'unmodelled_routes':expected.get('unmodelled_routes',[]),'blocked_quests':[{ 'id':i,'key':expected['quests'][i].get('key',i),'dependencies':d} for i,d in blocked.items()],'quests_passed':len(seen),'quests_expected':len(expected['quests']),
         'recipes_passed':len(recipes),'recipes_expected':len(expected['recipes']),'failures':failed,
         'manual_required':['визуальные стрелки и книга','практическая работа машин, не только совпадение рецепта','проверка качества перевода в интерфейсах']+(['физическая платформа Aeronautics'] if manual_total>=4 else [])}

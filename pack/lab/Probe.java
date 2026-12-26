@@ -159,21 +159,24 @@ public final class Probe {
             m.stop();
         }
     }
-    private static boolean matchesSnapshot(com.google.gson.JsonElement want,com.google.gson.JsonElement got){
-        if(got==null)return false;
-        if(want.isJsonObject()){
-            if(!got.isJsonObject())return false;
-            for(var entry:want.getAsJsonObject().entrySet())
-                if(!matchesSnapshot(entry.getValue(),got.getAsJsonObject().get(entry.getKey())))return false;
-            return true;
+    private static String recipeDifference(com.google.gson.JsonElement want,com.google.gson.JsonElement got,String path){
+        if(Objects.equals(want,got))return null;
+        if(want!=null&&got!=null&&want.isJsonObject()&&got.isJsonObject()){
+            var keys=new TreeSet<String>();
+            keys.addAll(want.getAsJsonObject().keySet());keys.addAll(got.getAsJsonObject().keySet());
+            for(String key:keys){
+                String diff=recipeDifference(want.getAsJsonObject().get(key),got.getAsJsonObject().get(key),path+"."+key);
+                if(diff!=null)return diff;
+            }
         }
-        if(want.isJsonArray()){
-            if(!got.isJsonArray()||want.getAsJsonArray().size()!=got.getAsJsonArray().size())return false;
-            for(int i=0;i<want.getAsJsonArray().size();i++)
-                if(!matchesSnapshot(want.getAsJsonArray().get(i),got.getAsJsonArray().get(i)))return false;
-            return true;
+        if(want!=null&&got!=null&&want.isJsonArray()&&got.isJsonArray()
+                &&want.getAsJsonArray().size()==got.getAsJsonArray().size()){
+            for(int i=0;i<want.getAsJsonArray().size();i++){
+                String diff=recipeDifference(want.getAsJsonArray().get(i),got.getAsJsonArray().get(i),path+"["+i+"]");
+                if(diff!=null)return diff;
+            }
         }
-        return want.equals(got);
+        return path+" expected="+want+" actual="+got;
     }
     void server(ServerStartedEvent event){
         var s=event.getServer();
@@ -191,11 +194,16 @@ public final class Probe {
                     ItemStack result;
                     String type=spec.get("type").getAsString();
                     if(spec.has("verification")&&spec.get("verification").getAsString().equals("upstream_codec")){
-                        var encoded=Recipe.CODEC.encodeStart(access.createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE),r)
-                                .getOrThrow().getAsJsonObject();
-                        // Serializers may supply default fields omitted by the original data.
+                        var ops=access.createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE);
+                        var encoded=Recipe.CODEC.encodeStart(ops,r).getOrThrow().getAsJsonObject();
+                        // Normalize the pinned upstream recipe using exactly the live registry codec.
+                        // Create may normalize weights and transitional inputs when decoding; raw JSON
+                        // and re-encoded JSON are not required to have identical shapes.
                         var comparable=spec.deepCopy();comparable.remove("verification");
-                        require(matchesSnapshot(comparable,encoded),"upstream machine recipe differs");
+                        var decoded=Recipe.CODEC.parse(ops,comparable).getOrThrow();
+                        var canonical=Recipe.CODEC.encodeStart(ops,decoded).getOrThrow();
+                        String diff=recipeDifference(canonical,encoded,"recipe");
+                        require(diff==null,"upstream machine recipe differs: "+diff);
                         var out=encoded.has("result")?encoded.getAsJsonObject("result"):encoded.getAsJsonArray("results").get(0).getAsJsonObject();
                         result=stack(out.get("id").getAsString());result.setCount(out.has("count")?out.get("count").getAsInt():1);
                     }else if(r instanceof CraftingRecipe cr){
@@ -315,7 +323,11 @@ public final class Probe {
                 if(rm.byKey(ResourceLocation.parse(name)).isPresent())record("FAIL","removed recipe remains "+name);
                 else record("REMOVED",name);
             }
-            serverReady=true;
+            if(expected.has("scope")&&expected.get("scope").getAsString().equals("RECIPES")){
+                // A separately labelled, recipe-only follow-up: never produce fake quest/manual evidence.
+                record("RECIPE_RECHECK");record("AUTO_FINISH","0");record("FINISH","0");
+                autoDone=true;done=true;
+            }else serverReady=true;
         }catch(Throwable t){fail("server initialization: "+t);}
     }
     private boolean dependenciesPassed(JsonObject spec){

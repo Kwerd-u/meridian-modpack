@@ -223,6 +223,22 @@ class QA(unittest.TestCase):
             self.write_fixture(d,lines);r=parse_runtime(d)
             self.assertEqual(r['status'],'FAIL');self.assertEqual(r['quests_passed'],0)
             self.assertEqual(r['blocked_quests'][0]['id'],'q')
+    def test_recipe_recheck_separate_scope(self):
+        base=['START','LOCALIZATION\t1','RECIPE\tr\tp\t1','GRID\tg\tz\t3','RECIPE_RECHECK','AUTO_FINISH\t0','FINISH\t0']
+        with tempfile.TemporaryDirectory() as t:
+            d=Path(t)
+            self.write_fixture(d,base)
+            self.assertEqual(parse_runtime(d)['status'],'FAIL')
+            p=d/'expected.json'
+            def scoped(lines):
+                self.write_fixture(d,lines);x=json.loads(p.read_text());x['scope']='RECIPES';p.write_text(json.dumps(x))
+                return parse_runtime(d)
+            r=scoped(base)
+            self.assertEqual((r['scope'],r['status'],r['quests_passed'],r['manual']),('RECIPES','PASS',0,{}))
+            self.assertEqual(scoped([l for l in base if not l.startswith('RECIPE\t')])['status'],'FAIL')
+            self.assertEqual(scoped([l for l in base if l!='RECIPE_RECHECK'])['status'],'FAIL')
+            self.assertEqual(scoped(base[:-1]+['FAIL\tchanged recipe','FINISH\t0'])['status'],'FAIL')
+            self.assertEqual(scoped(base[:-1]+['QUEST\tq\tx\ty\t2','FINISH\t0'])['status'],'FAIL')
     def test_parser(self):
         base=['START','LOCALIZATION\t1','STRUCTURE\t1','NEGATIVE\tq','RECIPE\tr\tp\t1','GRID\tg\tz\t3','QUEST\tq\tx\ty\t2','AUTO_FINISH\t1']
         with tempfile.TemporaryDirectory() as t:

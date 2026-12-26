@@ -35,11 +35,13 @@ def safe(s,limit=500):
 def body(report,run,revision):
     out=[f'# {run}',f'Status: **{safe(report.get("status","UNKNOWN"),50)}**',f'Automatic: **{safe(report.get("automatic","NOT_RUN"),50)}**',
         f'Source commit: {revision}' if revision else 'Source commit: unknown or edited working tree.',
+        'Scope: RECIPE RECHECK (quest and manual acceptance NOT_RUN)' if report.get('scope')=='RECIPES' else 'Scope: FULL',
         '', '| Проверка | PASS | Всего |','|---|---:|---:|']
     for label,a,b in [
         ('Квесты','quests_passed','quests_expected'),('Рецепты Meridian','recipes_passed','recipes_expected'),
         ('Сетки крафта','grid_passed','grid_expected'),('Одновходовые процессы','process_passed','process_expected'),
         ('Отказ старого рецепта (expert)','expert_gates_passed','expert_gates_expected'),('Удалённые обходные рецепты','removed_recipes_passed','removed_recipes_expected')]:
+        if a=='quests_passed' and report.get('scope')=='RECIPES':continue
         if isinstance(report.get(a),int) and isinstance(report.get(b),int):out.append(f'| {label} | {report[a]} | {report[b]} |')
     loc=report.get('localization',{})
     out+=['',f'Локализация: **{safe(loc.get("status","NOT_RUN"),30)}**. Строк проверено: {loc.get("strings_checked","?")}, расхождений: {loc.get("string_difference_count","?")}; ресурсов: {loc.get("assets_checked","?")}, расхождений: {loc.get("asset_difference_count","?")}.']

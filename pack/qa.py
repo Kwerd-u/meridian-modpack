@@ -306,7 +306,8 @@ def prepare(args,game):
     if marker.exists() or testjar.exists():raise ValueError('Prior QA is armed. Run report or disarm with game closed.')
     run='MeridianQA-'+uuid.uuid4().hex;directory=game/'.meridian-qa'/run;directory.mkdir(parents=True)
     atomic(directory/'run-id.txt',(run+'\n').encode())
-    revision=source_commit();dump(directory/'expected.json',{'source_commit':revision})
+    revision=source_commit();scope='RECIPES' if getattr(args,'recipe_recheck',False) else 'FULL'
+    dump(directory/'expected.json',{'source_commit':revision,'scope':scope})
     try:
         if args.audit:
             from localization.audit import report
@@ -315,6 +316,7 @@ def prepare(args,game):
                 raise ValueError('Localization/JAR audit failed: '+str({k:len(v) if isinstance(v,list) else v for k,v in r.items()}))
         if not (game/'mods/meridian-1.0.0.jar').is_file():raise ValueError('Meridian bridge JAR is absent')
         contract=expected_contract(args.auto_only);contract['source_commit']=revision
+        if getattr(args,'recipe_recheck',False):contract['scope']='RECIPES';contract['manual_required']=False
         if args.fault_test:contract['recipes']['meridian:blank'][1]+=1
         dump(directory/'expected.json',contract)
         jar=build_probe(game,directory,args.java_home,args.libraries)
@@ -325,7 +327,7 @@ def prepare(args,game):
         return directory
     except Exception as exc:
         # Even a failed compilation or preflight gets a durable report; never fabricate a game PASS.
-        result={'status':'FAIL','automatic':'NOT_RUN','reason':type(exc).__name__+': '+str(exc),'phase':'prepare'}
+        result={'scope':scope,'status':'FAIL','automatic':'NOT_RUN','reason':type(exc).__name__+': '+str(exc),'phase':'prepare'}
         dump(directory/'report.json',result)
         print('Report:',directory/'report.json')
         publish_if_requested(directory,args)
@@ -359,9 +361,11 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('mode',choices=('apply','prepare','run','report','disarm','publish'),nargs='?',default='run')
     p.add_argument('--instance');p.add_argument('--java-home');p.add_argument('--libraries');p.add_argument('--launcher')
     p.add_argument('--fault-test',action='store_true',help='Deliberately wrong expected recipe count (must FAIL)');p.add_argument('--auto-only',action='store_true');p.add_argument('--audit',action=argparse.BooleanOptionalAction,default=True)
+    p.add_argument('--recipe-recheck',action='store_true',help='Only live recipes and localization; no quest or manual acceptance')
     p.add_argument('--no-publish',action='store_true');p.add_argument('--retry-uncertain',action='store_true');p.add_argument('--run-id')
     a=p.parse_args()
     try:
+        if a.recipe_recheck and a.mode not in ('prepare','run'):raise ValueError('--recipe-recheck requires run or prepare')
         g=locate(a.instance or default_instance())
         if a.instance:remember_instance(g)
         if a.mode=='publish':
@@ -373,7 +377,7 @@ def main():
         if a.mode=='run':
             cmd,cwd=launcher(g,a.launcher);d=prepare(a,g)
             subprocess.Popen(cmd,cwd=cwd)
-            print('Waiting for QA. Answer manual checks in game. Ctrl+C leaves QA armed; run report after exit.')
+            print('Waiting for QA. '+('Recipe-only recheck; no manual questions. ' if a.recipe_recheck else 'Answer manual checks in game. ')+'Ctrl+C leaves QA armed; run report after exit.')
             # Launchers may detach. Wait only for this run's explicit final record; don't manufacture PASS.
             limit=time.monotonic()+3600
             while time.monotonic()<limit:
@@ -384,7 +388,10 @@ def main():
             # Do not remove loaded jars automatically: owner runs report after the client exits.
         else:_,_,d=active(g)
         try:result=parse_runtime(d)
-        except Exception as e:result={'status':'FAIL','automatic':'NOT_RUN_OR_INCOMPLETE','reason':str(e)}
+        except Exception as e:
+            try:scope=json.loads((d/'expected.json').read_text(encoding='utf-8')).get('scope','FULL')
+            except Exception:scope='FULL'
+            result={'scope':scope,'status':'FAIL','automatic':'NOT_RUN_OR_INCOMPLETE','reason':str(e)}
         dump(d/'report.json',result)
         print(json.dumps(result,ensure_ascii=False,indent=2))
         print('Report:',d/'report.json')

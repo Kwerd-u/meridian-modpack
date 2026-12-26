@@ -11,6 +11,10 @@ class Publish(unittest.TestCase):
         (d/'expected.json').write_text(json.dumps({'source_commit':'a'*40}))
         (d/'report.json').write_text(json.dumps({'status':'FAIL','automatic':'FAIL','quests_passed':319,'quests_expected':320,
             'failures':['grid expected wrong output','file C:\\Users\\example\\private.txt','ghp_SECRET']}))
+    def test_recipe_recheck_label(self):
+        b=pub.body({'status':'PASS','automatic':'PASS','scope':'RECIPES','quests_passed':0,'quests_expected':353,'recipes_passed':25,'recipes_expected':25},RUN,'a'*40)
+        self.assertIn('Scope: RECIPE RECHECK',b);self.assertNotIn('| Квесты |',b)
+        self.assertIn('Ручные ответы: NOT_RUN',b)
     def test_publishes_once(self):
         with tempfile.TemporaryDirectory() as t:
             d=Path(t);self.fixture(d)
