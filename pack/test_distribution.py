@@ -252,3 +252,51 @@ class DistributionTests(unittest.TestCase):
         def fetch(repo,asset,path,tag=None):path.write_text(json.dumps(m));return m['tag']
         with patch.object(d,'public_asset',side_effect=fetch),patch.object(d,'update') as update:
             d.network_check(d.DEFAULT_REPO);update.assert_not_called()
+
+    def test_exact_alternative_requires_filename_hash_and_source(self):
+        name=next(iter(d.ALTERNATIVES));digest,url=d.ALTERNATIVES[name]
+        row={'sha512':digest,'source':'https://www.curseforge.com/minecraft/mc-mods/framework/files/7530361'}
+        self.assertEqual(d.alternative(name,row),url)
+        self.assertIsNone(d.alternative(name,{**row,'sha512':'0'*128}))
+        self.assertIsNone(d.alternative('renamed.jar',row))
+    def test_alternative_is_staged_not_manual(self):
+        name='framework-neoforge-1.21.1-0.13.11.jar';digest,_=d.ALTERNATIVES[name];m=self.manifest()
+        m['mods'][name]={'sha512':digest,'source':'https://www.curseforge.com/minecraft/mc-mods/framework/files/7530361'}
+        with patch.object(d,'fetch_mod',side_effect=ValueError('network fail')) as fetch:
+            with self.assertRaisesRegex(ValueError,'network fail'):d.update_files(self.game,m,self.stage,self.z)
+            fetch.assert_called_once();self.assertFalse((self.game/'mods'/d.OWN).exists())
+    def test_ftb_import_has_only_four_references(self):
+        path=self.root/'ftb.zip';d.ftb_import_zip(path)
+        with zipfile.ZipFile(path) as z:
+            self.assertEqual(set(z.namelist()),{'manifest.json','overrides/'})
+            m=json.loads(z.read('manifest.json'))
+            self.assertEqual({(x['projectID'],x['fileID']) for x in m['files']},set(d.FTB_FILES.values()))
+            self.assertEqual(m['minecraft']['modLoaders'][0]['id'],'neoforge-21.1.268')
+    def extra_fixture(self):
+        m=self.manifest();name='extra.jar';b=b'extra';notice=b'license'
+        m['mods'][name]={'sha512':H(b),'source':'https://www.curseforge.com/minecraft/mc-mods/foo/files/1'}
+        files={'mods/'+name:b,'.meridian-updater/extra-licenses/'+name+'/LICENSE.txt':notice}
+        extra=self.root/'extra.zip'
+        with zipfile.ZipFile(extra,'w') as z:
+            for n,data in files.items():z.writestr(n,data)
+        m['extra']={'sha512':d.sha(extra),'files':{n:H(b) for n,b in files.items()}}
+        return m,extra
+    def test_optional_extra_archive_stages_hashes_and_license(self):
+        m,extra=self.extra_fixture()
+        with patch.object(d,'fetch_mod',side_effect=AssertionError('not network mod')):
+            self.assertEqual(d.update_files(self.game,m,self.stage,self.z,extra_payload=extra),6)
+        self.assertEqual((self.game/'mods/extra.jar').read_bytes(),b'extra')
+        self.assertEqual((self.game/'.meridian-updater/extra-licenses/extra.jar/LICENSE.txt').read_bytes(),b'license')
+    def test_extra_bad_checksum_and_unpinned_path_refused(self):
+        m,extra=self.extra_fixture();extra.write_bytes(b'bad')
+        with self.assertRaisesRegex(ValueError,'checksum'):d.update_files(self.game,m,self.stage,self.z,extra_payload=extra)
+        self.assertFalse((self.game/'mods'/d.OWN).exists())
+        m['extra']['files']['saves/world']=H(b'secret')
+        with self.assertRaises(ValueError):d.validate(m)
+    def test_extra_policy_requires_review_and_excludes_ftb(self):
+        root=self.root/'source';(root/'pack').mkdir(parents=True)
+        n='ftb-chunks-neoforge-2101.1.25.jar';b=b'ftb'
+        data={'schema':1,'mods':{n:{'sha512':H(b),'license':'All Rights Reserved','permission':'https://example.com','notices':['LICENSE.txt']}}}
+        (root/'pack/extra-mods.json').write_text(json.dumps(data))
+        with patch.object(d,'run',return_value=''):
+            with self.assertRaisesRegex(ValueError,'FTB binaries excluded'):d.create_extra(self.game,self.root,{n:{'sha512':H(b)}},root)

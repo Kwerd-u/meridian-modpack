@@ -9,8 +9,8 @@ ROOT=d.ROOT
 UTILITY='Kwerd-u/meridian-start'
 OWNER='Kwerd-u'
 PYINSTALLER='6.22.3'
-PACK_ASSETS=(d.META,d.PAYLOAD,'meridian-bootstrap.zip')
-UTILITY_ASSETS=('MeridianStart.exe','MeridianStart.exe.sha256','meridian-start-source.zip','install-command.txt')
+PACK_ASSETS=(d.META,d.PAYLOAD,'meridian-bootstrap.zip',d.EXTRA)
+UTILITY_ASSETS=('MeridianStart.exe','MeridianStart.exe.sha256','meridian-start-source.zip','install-command.txt','meridian-ftb-import.zip')
 
 def command(*args,timeout=300):
     p=subprocess.run([str(x) for x in args],cwd=ROOT,capture_output=True,encoding='utf-8',errors='replace',timeout=timeout)
@@ -78,7 +78,7 @@ def prepared(out,tag,commit):
     files=assets(out)
     if data.get('sha256')!={key:sha256(p) for key,p in files.items()}:raise ValueError('Prepared release assets changed')
     m=d.validate(json.loads((out/'pack'/d.META).read_bytes()))
-    if m['tag']!=tag or m['commit']!=commit or d.sha(out/'pack'/d.PAYLOAD)!=m['payload_sha512']:raise ValueError('Pack manifest/ZIP mismatch')
+    if m['tag']!=tag or m['commit']!=commit or d.sha(out/'pack'/d.PAYLOAD)!=m['payload_sha512'] or d.sha(out/'pack'/d.EXTRA)!=m['extra']['sha512']:raise ValueError('Pack manifest/ZIP mismatch')
     return files
 
 def build_exe(out):
@@ -96,6 +96,7 @@ def package_utility(out,exe,tag,commit):
     digest=sha256(binary);(utility/'MeridianStart.exe.sha256').write_text(digest+'  MeridianStart.exe\n',encoding='ascii')
     install=installer_command(tag,digest)
     (utility/'install-command.txt').write_text(install+'\n',encoding='utf-8')
+    d.ftb_import_zip(utility/'meridian-ftb-import.zip')
     with zipfile.ZipFile(utility/'meridian-start-source.zip','w',zipfile.ZIP_DEFLATED) as z:
         z.write(ROOT/'pack/distribution.py','distribution.py')
         z.writestr('README.md','# Meridian Start\nPlayer GUI: python distribution.py gui. Windows EXE built using Python and PyInstaller '+PYINSTALLER+' and truststore '+d.TRUSTSTORE_VERSION+'.\nSource: '+commit+'\nMinecraft installation and account remain with the existing launcher.\n')
