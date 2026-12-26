@@ -1,3 +1,3 @@
 {
-  "text.autoconfig.betterdungeons-fabric-1_21.option.betterDungeons.general.removeVanillaDungeons.@Tooltip[0]": "Следует ли предотвращать нерест ванильных подземелий в мире."
+  "text.autoconfig.betterdungeons-fabric-1_21.option.betterDungeons.general.removeVanillaDungeons.@Tooltip[0]": "Отключить генерацию обычных подземелий в мире."
 }

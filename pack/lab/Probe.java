@@ -41,7 +41,7 @@ public final class Probe {
     private ItemTask lockedProbe;
     private boolean structureChecked, negativeChecked;
     private String current="";
-    private final Set<String> passed=new HashSet<>();
+    private final Set<String> passed=new HashSet<>(), invalid=new HashSet<>();
     private static final String[] MANUAL={
         "Откройте инвентарь и панель быстрого доступа. Фиолетовых стрелок на слотах нет; обычная сортировка/автопополнение не отключены.",
         "Откройте книгу квестов (O/Щ), перейдите в главы Create, Mekanism и AE2. Проверьте читаемость, расположение и переходы; откройте JEI и несколько подсказок Ponder.",
@@ -226,7 +226,7 @@ public final class Probe {
                     var input=CraftingInput.of(3,3,cells);
                     var hit=rm.getRecipeFor(RecipeType.CRAFTING,input,level).orElseThrow();
                     var result=hit.value().assemble(input,access);
-                    require(id(result).equals(spec.get("item").getAsString())&&result.getCount()==spec.get("count").getAsInt(),"grid result "+id(result));
+                    require(id(result).equals(spec.get("item").getAsString())&&result.getCount()==spec.get("count").getAsInt(),"grid result: selected "+hit.id()+" -> "+id(result)+" x"+result.getCount()+", expected "+spec.get("item").getAsString()+" x"+spec.get("count").getAsInt());
                     record("GRID",name,id(result),Integer.toString(result.getCount()));
                 }catch(Throwable t){record("FAIL","grid "+name+": "+t);}
             }
@@ -241,12 +241,38 @@ public final class Probe {
                     require(((Recipe)r).matches(input,level),"process does not match");
                     var hit=(RecipeHolder)rm.getRecipeFor((RecipeType)r.getType(),input,level).orElseThrow();
                     var result=((Recipe)hit.value()).getResultItem(access);
-                    require(id(result).equals(spec.get("item").getAsString())&&result.getCount()==spec.get("count").getAsInt(),"process output mismatch");
+                    require(id(result).equals(spec.get("item").getAsString())&&result.getCount()==spec.get("count").getAsInt(),"process output mismatch: selected "+hit.id()+" -> "+id(result)+" x"+result.getCount()+", expected "+spec.get("item").getAsString()+" x"+spec.get("count").getAsInt());
                     record("PROCESS",name,id(result),Integer.toString(result.getCount()));
                 }catch(Throwable t){record("FAIL","process "+name+": "+t);}
             }
             serverReady=true;
         }catch(Throwable t){fail("server initialization: "+t);}
+    }
+    private boolean dependenciesPassed(JsonObject spec){
+        for(var d:spec.getAsJsonArray("deps"))if(!passed.contains(d.getAsString()))return false;
+        return true;
+    }
+    private void invalidQuest(String qi,String detail){
+        if(invalid.add(qi))record("FAIL","quest "+qi+": "+detail);
+    }
+    private void resetQuestInventory(ServerPlayer p){
+        p.getInventory().clearContent();p.inventoryMenu.broadcastChanges();current="";wait=0;
+    }
+    private void finishAutomatic(ServerPlayer p,JsonObject expectedQuests){
+        for(var entry:expectedQuests.entrySet()){
+            String qi=entry.getKey();
+            if(!passed.contains(qi)&&!invalid.contains(qi)){
+                var blockers=new ArrayList<String>();
+                for(var d:entry.getValue().getAsJsonObject().getAsJsonArray("deps"))
+                    if(!passed.contains(d.getAsString()))blockers.add(d.getAsString());
+                record("BLOCKED",qi,String.join(",",blockers));
+            }
+        }
+        if(passed.size()!=expectedQuests.size())record("FAIL","quest QA incomplete: "+passed.size()+"/"+expectedQuests.size());
+        resetQuestInventory(p);
+        record("AUTO_FINISH",Integer.toString(passed.size()));autoDone=true;
+        if(autoOnly){record("FINISH",Integer.toString(passed.size()));done=true;}
+        else showManual(p);
     }
     void player(PlayerTickEvent.Post e){
         if(!(e.getEntity() instanceof ServerPlayer p)||!safe(p)||done||autoDone||!serverReady||!languageChecked)return;
@@ -256,83 +282,91 @@ public final class Probe {
             var file=ServerQuestFile.INSTANCE;require(file!=null,"quest file missing");
             var team=file.getOrCreateTeamData(p);
             var expectedQuests=expected.getAsJsonObject("quests");
-            var list=file.getAllTasks().stream().map(t->(ItemTask)t).sorted(Comparator.comparingLong(t->t.getId())).toList();
+            var list=file.getAllTasks().stream().filter(t->t instanceof ItemTask).map(t->(ItemTask)t)
+                    .sorted(Comparator.comparingLong(t->t.getId())).toList();
             if(!structureChecked){
-                require(list.size()==expectedQuests.size(),"quest count "+list.size());
+                if(list.size()!=expectedQuests.size())record("FAIL","quest count "+list.size()+" expected "+expectedQuests.size());
                 var discovered=new HashSet<String>();
                 for(var task:list){
                     var q=task.getQuest();String qi=q.getCodeString();
-                    require(discovered.add(qi)&&expectedQuests.has(qi),"unexpected quest "+qi);
-                    var spec=expectedQuests.getAsJsonObject(qi);
-                    require(q.getTasks().size()==1&&q.getRewards().size()==1,"quest structure "+qi);
-                    var reward=(ItemReward)q.getRewards().iterator().next();
-                    require(task.getCodeString().equals(spec.get("task").getAsString()),"task id "+qi);
-                    require(id(task.getItemStack()).equals(spec.get("item").getAsString())&&task.getMaxProgress()==1,"task item "+qi);
-                    require(!task.getItemStack().isEmpty()&&task.test(task.getItemStack()),"task rejects target "+qi);
-                    require(!task.test(ItemStack.EMPTY),"task matches empty "+qi);
-                    require(!task.consumesResources(),"task consumes resources "+qi);
-                    require(reward.getCodeString().equals(spec.get("reward").getAsString())
-                            &&id(reward.getItem()).equals(spec.get("reward_item").getAsString())
-                            &&reward.getCount()==spec.get("reward_count").getAsInt(),"reward "+qi);
-                    var deps=q.streamDependencies().map(x->x.getCodeString()).collect(Collectors.toSet());
-                    var want=new HashSet<String>();spec.getAsJsonArray("deps").forEach(x->want.add(x.getAsString()));
-                    require(deps.equals(want),"dependencies "+qi);
-                    require(!team.isCompleted(q)&&!team.isRewardClaimed(p.getUUID(),reward),"unexpected pre-completion "+qi);
-                    if(!deps.isEmpty()&&lockedProbe==null&&!id(task.getItemStack()).equals("minecraft:crafting_table"))lockedProbe=task;
+                    try{
+                        require(discovered.add(qi)&&expectedQuests.has(qi),"unexpected or duplicated quest "+qi);
+                        var spec=expectedQuests.getAsJsonObject(qi);
+                        require(q.getTasks().size()==1&&q.getRewards().size()==1,"quest structure "+qi);
+                        var reward=(ItemReward)q.getRewards().iterator().next();
+                        require(task.getCodeString().equals(spec.get("task").getAsString()),"task id "+qi);
+                        require(id(task.getItemStack()).equals(spec.get("item").getAsString())&&task.getMaxProgress()==1,
+                            "task expected "+spec.get("item").getAsString()+" but loaded "+id(task.getItemStack())+" count="+task.getMaxProgress());
+                        require(!task.getItemStack().isEmpty()&&task.test(task.getItemStack()),"task rejects target "+qi);
+                        require(!task.test(ItemStack.EMPTY),"task matches empty "+qi);
+                        require(!task.consumesResources(),"task consumes resources "+qi);
+                        require(reward.getCodeString().equals(spec.get("reward").getAsString())
+                                &&id(reward.getItem()).equals(spec.get("reward_item").getAsString())
+                                &&reward.getCount()==spec.get("reward_count").getAsInt(),"reward "+qi);
+                        var deps=q.streamDependencies().map(x->x.getCodeString()).collect(Collectors.toSet());
+                        var want=new HashSet<String>();spec.getAsJsonArray("deps").forEach(x->want.add(x.getAsString()));
+                        require(deps.equals(want),"dependencies "+qi);
+                        require(!team.isCompleted(q)&&!team.isRewardClaimed(p.getUUID(),reward),"unexpected pre-completion "+qi);
+                        if(!deps.isEmpty()&&lockedProbe==null&&!id(task.getItemStack()).equals("minecraft:crafting_table")
+                                &&!q.areDependenciesComplete(team))lockedProbe=task;
+                    }catch(Throwable bad){invalidQuest(qi,bad.toString());}
                 }
-                require(lockedProbe!=null,"no locked task");
-                record("STRUCTURE",Integer.toString(discovered.size()));
-                p.getInventory().clearContent();
-                p.addItem(lockedProbe.getItemStack().copy());p.inventoryMenu.broadcastChanges();
-                structureChecked=true;return;
+                for(var entry:expectedQuests.entrySet())if(!discovered.contains(entry.getKey()))
+                    invalidQuest(entry.getKey(),"missing or non-item task; expected "+entry.getValue().getAsJsonObject().get("item").getAsString());
+                record("STRUCTURE",Integer.toString(discovered.size()),Integer.toString(invalid.size()));
+                resetQuestInventory(p);structureChecked=true;
+                if(lockedProbe==null||invalid.contains(lockedProbe.getQuest().getCodeString())){
+                    record("FAIL","no valid locked task for negative control");record("NEGATIVE","NOT_RUN");negativeChecked=true;
+                }else{p.addItem(lockedProbe.getItemStack().copy());p.inventoryMenu.broadcastChanges();}
+                return;
             }
             if(!negativeChecked){
-                require(!team.isCompleted(lockedProbe.getQuest()),"locked quest completed ahead of dependency");
+                if(team.isCompleted(lockedProbe.getQuest())){
+                    invalidQuest(lockedProbe.getQuest().getCodeString(),"locked quest completed ahead of dependency");
+                    record("NEGATIVE","FAIL");resetQuestInventory(p);negativeChecked=true;return;
+                }
                 if(++negativeTicks<80)return;
-                p.getInventory().clearContent();p.inventoryMenu.broadcastChanges();
-                record("NEGATIVE",lockedProbe.getQuest().getCodeString());
+                resetQuestInventory(p);record("NEGATIVE",lockedProbe.getQuest().getCodeString());
                 negativeChecked=true;return;
             }
-            // FTB may legitimately complete multiple currently unlocked item quests for the same item.
-            // Claim those based on actual completion, not by manufacturing their progress.
+            // Only count a quest once its own structure and every dependency were actually verified.
             for(var task:list){
                 var q=task.getQuest();String qi=q.getCodeString();
-                if(passed.contains(qi))continue;
-                if(!team.isCompleted(q))continue;
-                var reward=(ItemReward)q.getRewards().iterator().next();
-                require(q.areDependenciesComplete(team),"quest completed without dependencies "+qi);
-                require(!team.isRewardClaimed(p.getUUID(),reward),"already claimed "+qi);
-                int before=p.getInventory().countItem(reward.getItem().getItem());
-                team.claimReward(p,reward,false);
-                int delta=p.getInventory().countItem(reward.getItem().getItem())-before;
-                require(team.isRewardClaimed(p.getUUID(),reward)&&delta==reward.getCount(),"reward count "+qi+" actual="+delta);
-                int after=p.getInventory().countItem(reward.getItem().getItem());
-                team.claimReward(p,reward,false);
-                require(p.getInventory().countItem(reward.getItem().getItem())==after,"duplicate reward "+qi);
-                passed.add(qi);record("QUEST",qi,id(task.getItemStack()),id(reward.getItem()),Integer.toString(delta));
-                current="";wait=0;return;
-            }
-            if(passed.size()==list.size()){
-                p.getInventory().clearContent();
-                record("AUTO_FINISH",Integer.toString(passed.size()));
-                autoDone=true;
-                if(autoOnly){record("FINISH",Integer.toString(passed.size()));done=true;}
-                else showManual(p);
+                if(passed.contains(qi)||invalid.contains(qi)||!expectedQuests.has(qi))continue;
+                if(!team.isCompleted(q)||!dependenciesPassed(expectedQuests.getAsJsonObject(qi)))continue;
+                try{
+                    var reward=(ItemReward)q.getRewards().iterator().next();
+                    require(q.areDependenciesComplete(team),"quest completed without dependencies "+qi);
+                    require(!team.isRewardClaimed(p.getUUID(),reward),"already claimed "+qi);
+                    int before=p.getInventory().countItem(reward.getItem().getItem());
+                    team.claimReward(p,reward,false);
+                    int delta=p.getInventory().countItem(reward.getItem().getItem())-before;
+                    require(team.isRewardClaimed(p.getUUID(),reward)&&delta==reward.getCount(),"reward count "+qi+" actual="+delta);
+                    int after=p.getInventory().countItem(reward.getItem().getItem());
+                    team.claimReward(p,reward,false);
+                    require(p.getInventory().countItem(reward.getItem().getItem())==after,"duplicate reward "+qi);
+                    passed.add(qi);record("QUEST",qi,id(task.getItemStack()),id(reward.getItem()),Integer.toString(delta));
+                    current="";wait=0;
+                }catch(Throwable bad){invalidQuest(qi,bad.toString());resetQuestInventory(p);}
                 return;
             }
+            if(passed.size()==expectedQuests.size()){finishAutomatic(p,expectedQuests);return;}
             for(var task:list){
                 var q=task.getQuest();String qi=q.getCodeString();
-                if(passed.contains(qi)||!q.areDependenciesComplete(team))continue;
-                if(!current.equals(qi)){
-                    current=qi;wait=0;
-                    p.getInventory().clearContent();
-                    require(p.addItem(task.getItemStack().copy()),"could not give task item "+qi);
-                    p.inventoryMenu.broadcastChanges();
-                }
-                if(++wait>200)fail("quest timeout "+qi+" "+id(task.getItemStack()));
+                if(passed.contains(qi)||invalid.contains(qi)||!expectedQuests.has(qi)
+                    ||!dependenciesPassed(expectedQuests.getAsJsonObject(qi)))continue;
+                try{
+                    require(q.areDependenciesComplete(team),"verified predecessors not recognized by FTB");
+                    if(!current.equals(qi)){
+                        resetQuestInventory(p);current=qi;
+                        require(p.addItem(task.getItemStack().copy()),"could not give task item "+qi);
+                        p.inventoryMenu.broadcastChanges();
+                    }
+                    require(++wait<=200,"quest timeout "+id(task.getItemStack()));
+                }catch(Throwable bad){invalidQuest(qi,bad.toString());resetQuestInventory(p);}
                 return;
             }
-            fail("no reachable incomplete quest");
+            finishAutomatic(p,expectedQuests);
         }catch(Throwable t){fail("quest execution: "+t);}
     }
     void commands(RegisterCommandsEvent event){

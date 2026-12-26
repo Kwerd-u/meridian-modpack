@@ -1,6 +1,7 @@
 import json,tempfile,unittest,copy,hashlib
+from unittest.mock import patch
 from pathlib import Path
-from qa import patch_options,patch_ipn,expected_contract,apply,localization_contract
+from qa import patch_options,patch_ipn,expected_contract,apply,localization_contract,default_instance,remember_instance,recipe_fixes,render_recipe_fixes
 from verify import parse_snbt,parse_runtime,verify_offline
 
 class QA(unittest.TestCase):
@@ -12,8 +13,58 @@ class QA(unittest.TestCase):
     def test_options(self):
         t='soundCategory_master:0.2\nresourcePacks:["vanilla","file/other"]\nlang:en_us\n'
         r=patch_options(t);self.assertIn('soundCategory_master:0.2',r)
-        self.assertIn('["vanilla","file/other","file/Meridian-RU"]',r);self.assertIn('lang:ru_ru',r)
+        self.assertIn('["vanilla","mod_resources","moonlight:merged_pack","file/other","file/Meridian-RU"]',r);self.assertIn('lang:ru_ru',r)
         self.assertEqual(patch_options(r),r)
+    def test_resource_priority_from_observed_pack_stack(self):
+        old='resourcePacks:["vanilla","file/Meridian-RU","mod_resources","moonlight:merged_pack","file/user"]\n'
+        r=patch_options(old)
+        self.assertIn('["vanilla","mod_resources","moonlight:merged_pack","file/user","file/Meridian-RU"]',r)
+        self.assertEqual(patch_options(r),r)
+    def test_instance_default_and_remembered_override(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);(root/'pack').mkdir();a=root/'a';a.mkdir();b=root/'b';b.mkdir()
+            (root/'pack/qa-defaults.json').write_text(json.dumps({'instance':str(a)}))
+            with patch('qa.ROOT',root):
+                self.assertEqual(default_instance(),str(a))
+                remember_instance(b)
+                self.assertEqual(default_instance(),str(b))
+    def test_recipe_conflicts(self):
+        import routes
+        fixes=recipe_fixes()
+        script=render_recipe_fixes(fixes)
+        self.assertEqual(len(fixes),4);self.assertEqual(script.count('event.remove'),4)
+        for metal,ring in [('iron','iron_ring'),('gold','golden_ring')]:
+            key='industrialforegoing:'+metal+'_gear';d=routes.R[key];orig=routes.R['aether:'+ring]
+            self.assertEqual(d['pattern'],['P P','   ','P P'])
+            self.assertEqual(orig['pattern'],[' # ','# #',' # '])
+            self.assertEqual(sum(row.count('P') for row in d['pattern']),4)
+            self.assertEqual(d['result']['count'],1)
+            # Check every ordinary shaped/shapeless and mekanism-shaped recipe in the pinned snapshot.
+            grid=['minecraft:'+metal+'_ingot' if j in [0,2,6,8] else 'minecraft:air' for j in range(9)]
+            def matches(r):
+                kind=r.get('type')
+                if kind in ('minecraft:crafting_shaped','mekanism:mek_data') and 'pattern' in r and 'key' in r:
+                    pat=r['pattern'];h=len(pat);w=max(map(len,pat))
+                    for mirror in (False,True):
+                        for y in range(4-h):
+                            for x in range(4-w):
+                                ok=True
+                                for i,item in enumerate(grid):
+                                    yy,xx=divmod(i,3);sym=' '
+                                    if x<=xx<x+w and y<=yy<y+h:
+                                        row=pat[yy-y].ljust(w);sym=row[w-1-(xx-x) if mirror else xx-x]
+                                    if item not in (['minecraft:air'] if sym==' ' else routes.opt(r['key'][sym])):
+                                        ok=False;break
+                                if ok:return True
+                elif kind=='minecraft:crafting_shapeless':
+                    ins=r.get('ingredients',[])
+                    if len(ins)==4:return all('minecraft:'+metal+'_ingot' in routes.opt(i) for i in ins)
+                return False
+            self.assertEqual([k for k,r in routes.R.items() if matches(r)],[key])
+        for item,output in [('immersiveengineering:raw_silver','immersiveengineering:ingot_silver'),('occultism:raw_silver','occultism:silver_ingot')]:
+            for typ in ('minecraft:smelting','minecraft:blasting'):
+                matches=[d for d in routes.R.values() if d['type']==typ and item in routes.opt(d['ingredient'])]
+                self.assertEqual(len(matches),1);self.assertEqual(matches[0]['result']['id'],output)
     def test_ipn(self):
         t={'Features':{'enable_auto_refill':True},'AutoRefillSettings':{'auto_refill_enable_indicator_icons':{'value':True,'keybind':'a'},'refill_armor':True}}
         r=patch_ipn(copy.deepcopy(t));self.assertTrue(r['Features']['enable_auto_refill'])
@@ -35,6 +86,7 @@ class QA(unittest.TestCase):
             self.assertTrue((backup/'options.txt').exists())
             self.assertTrue((game/'resourcepacks/Meridian-RU/pack.mcmeta').exists())
             self.assertTrue((game/'config/ftbquests/quests/chapters/meridian_20.snbt').exists())
+            self.assertTrue((game/'kubejs/server_scripts/meridian_recipe_conflicts.js').exists())
     def test_contract(self):
         r=expected_contract()
         self.assertEqual(len(r['recipes']),21);self.assertGreater(len(r['grid']),148);self.assertGreater(len(r['language']),10000)
@@ -73,6 +125,14 @@ class QA(unittest.TestCase):
             (d/'localization-differences.json').write_text('{}')
             r=parse_runtime(d);self.assertEqual(r['status'],'FAIL');self.assertEqual(r['quests_passed'],1)
             self.assertIn('hash mismatch',r['localization']['reason'])
+    def test_blocked_quest_is_not_pass(self):
+        with tempfile.TemporaryDirectory() as t:
+            d=Path(t)
+            lines=['START','LOCALIZATION\t1','STRUCTURE\t1','NEGATIVE\tq','RECIPE\tr\tp\t1',
+                'GRID\tg\tz\t3','BLOCKED\tq\tparent','AUTO_FINISH\t0','FINISH\t0']
+            self.write_fixture(d,lines);r=parse_runtime(d)
+            self.assertEqual(r['status'],'FAIL');self.assertEqual(r['quests_passed'],0)
+            self.assertEqual(r['blocked_quests'][0]['id'],'q')
     def test_parser(self):
         base=['START','LOCALIZATION\t1','STRUCTURE\t1','NEGATIVE\tq','RECIPE\tr\tp\t1','GRID\tg\tz\t3','QUEST\tq\tx\ty\t2','AUTO_FINISH\t1']
         with tempfile.TemporaryDirectory() as t:

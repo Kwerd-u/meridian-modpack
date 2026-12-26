@@ -24,6 +24,35 @@ def backup_file(path,game,backup):
         target=backup/path.relative_to(game);target.parent.mkdir(parents=True,exist_ok=True)
         if not target.exists():shutil.copy2(path,target)
 
+def default_instance():
+    """Repository default for the owner's profile; a successfully used explicit path wins locally."""
+    local=ROOT/'pack/qa-local.json'
+    if local.is_file():
+        value=json.loads(local.read_text(encoding='utf-8')).get('instance')
+        if isinstance(value,str) and Path(value).is_dir():return value
+    if (ROOT/'mods').is_dir():return str(ROOT)
+    defaults=ROOT/'pack/qa-defaults.json'
+    if defaults.is_file():
+        value=json.loads(defaults.read_text(encoding='utf-8')).get('instance')
+        if isinstance(value,str) and Path(value).is_dir():return value
+    return str(ROOT)
+
+def remember_instance(game):
+    dump(ROOT/'pack/qa-local.json',{'instance':str(game)})
+
+def recipe_fixes():
+    return json.loads((ROOT/'pack/recipe-fixes.json').read_text(encoding='utf-8'))
+
+def render_recipe_fixes(fixes):
+    # This file is managed by Meridian only; no third-party JAR is edited.
+    lines=['// Generated from pack/recipe-fixes.json. Do not edit by hand.',
+           'ServerEvents.recipes(event => {']
+    for key,value in fixes.items():
+        lines.append('  event.remove({id: '+json.dumps(key)+'})')
+        lines.append('  event.custom('+json.dumps(value,ensure_ascii=False,separators=(',',':'))+').id('+json.dumps(key)+')')
+    lines.append('})')
+    return '\n'.join(lines)+'\n'
+
 def patch_options(text):
     lines=text.splitlines()
     def change(key,value):
@@ -33,8 +62,11 @@ def patch_options(text):
     old=next((x.split(':',1)[1] for x in lines if x.startswith('resourcePacks:')),'[]')
     packs=json.loads(old)
     if not isinstance(packs,list) or not all(isinstance(x,str) for x in packs):raise ValueError('Malformed resourcePacks')
-    # Preserve all other user packs, add ours last (highest priority).
-    packs=[x for x in packs if x!=PACK]+[PACK]
+    # NeoForge inserts required packs that are missing from options at their default positions.
+    # The owner's actual resource stack showed mod_resources above our pack.
+    # Explicitly place both required built-ins above vanilla and below user packs.
+    builtins=('vanilla','mod_resources','moonlight:merged_pack')
+    packs=list(builtins)+[x for x in packs if x not in (*builtins,PACK)]+[PACK]
     change('resourcePacks',json.dumps(packs,separators=(',',':'),ensure_ascii=False))
     change('lang','ru_ru')
     return '\n'.join(lines)+'\n'
@@ -71,6 +103,8 @@ def apply(game):
     for source in (ROOT/'config/ftbquests/quests/data.snbt',ROOT/'config/ftbquests/quests/chapter_groups.snbt'):
         dest=game/source.relative_to(ROOT)
         if not dest.exists():atomic(dest,source.read_bytes())
+    fixes=game/'kubejs/server_scripts/meridian_recipe_conflicts.js'
+    backup_file(fixes,game,backup);atomic(fixes,render_recipe_fixes(recipe_fixes()).encode())
     backup_file(options,game,backup);backup_file(ipn,game,backup)
     atomic(options,data.encode());dump(ipn,new)
     print('Applied quests/RU/IPN. Backup:',backup)
@@ -187,6 +221,18 @@ def expected_contract(auto_only=False):
         if len(slots)>9:raise ValueError(f'invalid grid {k}')
         res=d['result']
         grid[k]={'item':o,'count':res.get('count',1) if isinstance(res,dict) else 1,'slots':slots+['minecraft:air']*(9-len(slots))}
+    # Test compatibility fixes independently of whether a particular proof branch picked them.
+    fixes=recipe_fixes()
+    for k,d in fixes.items():
+        result=d['result']
+        if d['type']=='minecraft:crafting_shaped':
+            lookup={symbol:v['item'] for symbol,v in d['key'].items()};lookup[' ']='minecraft:air'
+            slots=[lookup[a] for row in d['pattern'] for a in row.ljust(3)]
+            grid[k]={'item':result['id'],'count':result.get('count',1),'slots':slots+['minecraft:air']*(9-len(slots))}
+        else:processes[k]={'item':result['id'],'count':result.get('count',1),'input':d['ingredient']['item'],'input_count':1}
+    for k in ('immersiveengineering:smelting/ingot_silver3','immersiveengineering:smelting/ingot_silver_from_blasting3'):
+        d=routes.R[k];result=d['result']
+        processes[k]={'item':result['id'],'count':result.get('count',1),'input':d['ingredient']['item'],'input_count':1}
     return {'quests':{q['id']:q for q in quests},'recipes':recipes,'recipe_inputs':recipe_inputs,
         **language,'grid':grid,'processes':processes,
         'unmodelled_routes':[q['key'] for q in quests if q['item'] not in solved],
@@ -239,11 +285,12 @@ def launcher(game,explicit):
 def main():
     os.chdir(ROOT)
     p=argparse.ArgumentParser();p.add_argument('mode',choices=('apply','prepare','run','report','disarm'),nargs='?',default='run')
-    p.add_argument('--instance',default=str(ROOT));p.add_argument('--java-home');p.add_argument('--libraries');p.add_argument('--launcher')
+    p.add_argument('--instance');p.add_argument('--java-home');p.add_argument('--libraries');p.add_argument('--launcher')
     p.add_argument('--fault-test',action='store_true',help='Deliberately wrong expected recipe count (must FAIL)');p.add_argument('--auto-only',action='store_true');p.add_argument('--audit',action=argparse.BooleanOptionalAction,default=True)
     a=p.parse_args()
     try:
-        g=locate(a.instance)
+        g=locate(a.instance or default_instance())
+        if a.instance:remember_instance(g)
         if a.mode=='apply':apply(g);return 0
         if a.mode=='disarm':disarm(g);print('QA disarmed, saves retained.');return 0
         if a.mode=='prepare':prepare(a,g);print('Start this profile normally. Use report only after the game closes.');return 0
@@ -266,7 +313,7 @@ def main():
         print(json.dumps(result,ensure_ascii=False,indent=2))
         print('Report:',d/'report.json')
         if a.mode=='report':disarm(g)
-        else:print(f'When client exits: python pack/qa.py report --instance "{g}"')
+        else:print('When client exits: .\\qa.cmd report' if os.name=='nt' else 'When client exits: python pack/qa.py report')
         return int(result['status']!='PASS' and not (a.auto_only and result.get('automatic')=='PASS'))
     except (Exception,KeyboardInterrupt) as e:
         print('QA NOT PASSED:',str(e),file=sys.stderr);return 2

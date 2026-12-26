@@ -13,3 +13,5 @@ options.txt
 .work/
 installer.jar.log
 pack/localization/local-report.json
+
+pack/qa-local.json

@@ -19,7 +19,7 @@
 			}]
 			tasks: [{
 				id: "42CF0FCBAB65CFEA"
-				item: { count: 1, id: "industrialforegoing:book_manual" }
+				item: { count: 1, id: "industrialforegoing:pitiful_generator" }
 				type: "item"
 			}]
 			x: 0.0d

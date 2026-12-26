@@ -2,7 +2,7 @@
   "achievement.ae2.Root": "Прикладная энергетика",
   "dimension.ae2.spatial_storage": "Пространственное хранилище",
   "gui.ae2.ETAFormat": "HH:mm:ss",
-  "gui.ae2.OCTunnel": "OpenComputer",
-  "gui.ae2.Resume": "Резюме",
+  "gui.ae2.OCTunnel": "OpenComputers",
+  "gui.ae2.Resume": "Возобновить",
   "gui.ae2.Suspend": "Приостановить"
 }

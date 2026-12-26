@@ -1,7 +1,7 @@
 {
-  "create.command.killTPSCommand": "дроссель",
-  "create.generic.daytime.am": "я",
-  "create.generic.daytime.pm": "вечер",
+  "create.command.killTPSCommand": "killtps",
+  "create.generic.daytime.am": "до полудня",
+  "create.generic.daytime.pm": "после полудня",
   "create.gui.stock_keeper.click_to_cycle": "Кликните на цикл",
   "create.gui.stock_keeper.jei_sync.none": "Никакой синхронизации",
   "create.gui.stock_keeper.jei_sync.none.description": "Поиски Stock Keeper и Recipe Viewer независимы.",
@@ -22,6 +22,6 @@
   "create.schematic.tool.rotate.description.2": "",
   "create.schematic.tool.rotate.description.3": "",
   "create.tooltip.keyCtrl": "Ctrl",
-  "create.tooltip.keyShift": "Сдвиг",
+  "create.tooltip.keyShift": "Shift",
   "tag.item.c.foods.dough.wheat": "Пшеничные отстойники"
 }

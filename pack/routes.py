@@ -3,6 +3,9 @@ import json,collections,re,sys
 p=Path('pack/lab')
 tags={k:v.split(',') if v else [] for k,v in (s.split('\t') for s in (p/'tags.tsv').read_text(encoding='utf8').splitlines())}
 R={k:json.loads(v) for k,v in (s.split('\t',1) for s in (p/'recipes.tsv').read_text(encoding='utf8').splitlines())}
+# Effective installed recipes: retain the historical snapshot and overlay only approved compatibility fixes.
+fix_file=Path('pack/recipe-fixes.json')
+if fix_file.exists():R.update(json.loads(fix_file.read_text(encoding='utf8')))
 goals=[l.split('|')[3] for l in Path('pack/quests.py').read_text(encoding='utf8').splitlines() if re.match('^[a-z]+[|]',l)]
 def norm(x):return x if ':' in x else 'minecraft:'+x
 def opt(i):

@@ -102,7 +102,7 @@ def parse_runtime(report_dir):
     check(re.fullmatch(r'MeridianQA-[a-f0-9]{32}',run),'bad run id')
     lines=(report_dir/'events.tsv').read_text(encoding='utf-8').splitlines()
     check(lines and lines[0]==f'{run}\tSTART','missing current run start')
-    seen=set();recipes=set();grids=set();processes=set();failed=[];finish=None;auto_finish=None;manual={};localization_event=None
+    seen=set();recipes=set();grids=set();processes=set();failed=[];finish=None;auto_finish=None;manual={};localization_event=None;blocked={}
     for line in lines[1:]:
         fields=line.split('\t')
         check(fields[0]==run,'other run in report');kind=fields[1]
@@ -125,6 +125,9 @@ def parse_runtime(report_dir):
             processes.add(fields[2])
         elif kind=='LOCALIZATION':
             check(localization_event is None,'duplicate localization check');localization_event=fields
+        elif kind=='BLOCKED':
+            check(len(fields)==4 and fields[2] in expected['quests'] and fields[2] not in blocked and fields[2] not in seen,'invalid blocked quest')
+            blocked[fields[2]]=fields[3].split(',') if fields[3] else []
         elif kind=='AUTO_FINISH':
             check(auto_finish is None,'duplicate automatic finish');auto_finish=int(fields[2])
         elif kind=='MANUAL':
@@ -162,11 +165,11 @@ def parse_runtime(report_dir):
             localization={'status':'FAIL','reason':str(exc)}
             failed.append('localization report: '+str(exc))
     kinds=Counter(line.split('\t')[1] for line in lines)
-    ok=not failed and seen==set(expected['quests']) and recipes==set(expected['recipes']) and grids==set(expected["grid"]) and processes==set(expected.get("processes",{})) and finish==auto_finish==len(seen) and all(kinds[k]==1 for k in ('STRUCTURE','NEGATIVE','LOCALIZATION'))
+    ok=not failed and not blocked and seen==set(expected['quests']) and recipes==set(expected['recipes']) and grids==set(expected["grid"]) and processes==set(expected.get("processes",{})) and finish==auto_finish==len(seen) and all(kinds[k]==1 for k in ('STRUCTURE','NEGATIVE','LOCALIZATION'))
     manual_ok=len(manual)==3 and all(v=='PASS' for v in manual.values())
     status='PASS' if ok and manual_ok else 'NEEDS_MANUAL' if ok and not any(v=='FAIL' for v in manual.values()) else 'FAIL'
     return {'status':status,'automatic':'PASS' if ok else 'FAIL','localization':localization,'manual':manual,'process_passed':len(processes),'process_expected':len(expected.get('processes',{})),'grid_passed':len(grids),'grid_expected':len(expected['grid']),
-        'unmodelled_routes':expected.get('unmodelled_routes',[]),'quests_passed':len(seen),'quests_expected':len(expected['quests']),
+        'unmodelled_routes':expected.get('unmodelled_routes',[]),'blocked_quests':[{ 'id':i,'key':expected['quests'][i].get('key',i),'dependencies':d} for i,d in blocked.items()],'quests_passed':len(seen),'quests_expected':len(expected['quests']),
         'recipes_passed':len(recipes),'recipes_expected':len(expected['recipes']),'failures':failed,
         'manual_required':['визуальные стрелки и книга','практическая работа машин, не только совпадение рецепта','проверка качества перевода в интерфейсах']}
 

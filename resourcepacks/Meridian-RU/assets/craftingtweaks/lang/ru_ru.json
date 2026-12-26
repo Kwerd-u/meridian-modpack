@@ -17,6 +17,6 @@
   "craftingtweaks.configuration.common.compressDenylist.tooltip": "Список modid:name Записи, которые не будут обработаны компресс-ключом.",
   "craftingtweaks.configuration.common.compressRequiresCraftingGrid": "Компресс требует крафтовой сетки",
   "craftingtweaks.configuration.common.compressRequiresCraftingGrid.tooltip": "Установите это как ложное, если вы хотите, чтобы функция (de)compress работала за пределами создания графических интерфейсов (работает только в том случае, если она установлена на сервере во время инвентаризации игрока).",
-  "key.categories.craftingtweaks": "Ремесло Tweaks",
+  "key.categories.craftingtweaks": "Удобный крафт (Crafting Tweaks)",
   "key.craftingtweaks.transfer_stack": "Трансфер в Crafting Grid"
 }
