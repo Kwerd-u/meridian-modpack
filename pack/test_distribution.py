@@ -76,7 +76,7 @@ class DistributionTests(unittest.TestCase):
                 else:path.write_bytes(self.z.read_bytes())
                 return ''
             raise AssertionError(args)
-        with patch.object(d,'run',side_effect=fake):d.update(self.game,d.DEFAULT_REPO);d.update(self.game,d.DEFAULT_REPO)
+        with patch.object(d,'run',side_effect=fake):d.update(self.game,d.DEFAULT_REPO,channel='private');d.update(self.game,d.DEFAULT_REPO,channel='private')
         self.assertEqual(sum(d.PAYLOAD in a for a in calls),1);self.assertEqual(d.read_state(self.game)['tag'],m['tag'])
     def test_build_only_managed_payload(self):
         root=self.root/'source';root.mkdir();(root/'pack').mkdir();(root/'resourcepacks/Meridian-RU').mkdir(parents=True);(root/'resourcepacks/Meridian-RU/pack.mcmeta').write_text('{}');(root/'config/ftbquests/quests').mkdir(parents=True);(root/'config/ftbquests/quests/data.snbt').write_text('{}');(root/'saves').mkdir();(root/'saves/private.dat').write_bytes(b'private');(self.game/'mods'/d.OWN).write_bytes(b'own');(self.game/'mods'/'third.jar').write_bytes(b'third');(root/'pack/mods.csv').write_text('Файл;Источник;SHA-512\n'+d.OWN+';pack/Meridian.java;'+H(b'own')+'\nthird.jar;https://modrinth.com/mod/123/version/456;'+H(b'third')+'\n',encoding='utf-8-sig')
@@ -93,3 +93,56 @@ class DistributionTests(unittest.TestCase):
         instance=self.root/'instance';instance.mkdir();path=instance/'mmc-pack.json';path.write_text(json.dumps({'components':[{'uid':'net.minecraft','version':'1.21.1'},{'uid':'net.neoforged','version':'21.1.268'}]}));d.profile_version(instance)
         path.write_text(json.dumps({'components':[{'uid':'net.minecraft','version':'1.21.1'}]}))
         with self.assertRaises(ValueError):d.profile_version(instance)
+    def test_public_prelaunch_without_gh(self):
+        m=self.manifest();calls=[]
+        def download(repo,asset,path,tag=None):
+            calls.append((repo,asset,tag))
+            if asset==d.META:path.write_text(json.dumps(m));return m['tag']
+            path.write_bytes(self.z.read_bytes());return tag
+        with patch.object(d,'public_asset',side_effect=download),patch.object(d,'run',side_effect=AssertionError('gh must never run')):
+            d.update(self.game,d.DEFAULT_REPO);d.update(self.game,d.DEFAULT_REPO)
+        self.assertEqual(calls,[(d.DEFAULT_REPO,d.META,None),(d.DEFAULT_REPO,d.PAYLOAD,m['tag']),(d.DEFAULT_REPO,d.META,None)])
+    def test_public_manifest_tag_mismatch_no_update(self):
+        m=self.manifest()
+        def download(repo,asset,path,tag=None):path.write_text(json.dumps(m));return 'v2.0.0'
+        with patch.object(d,'public_asset',side_effect=download):
+            with self.assertRaisesRegex(ValueError,'Manifest tag mismatch'):d.update(self.game,d.DEFAULT_REPO)
+        self.assertFalse((self.game/'mods'/d.OWN).exists())
+    def test_public_asset_no_auth_and_redirects(self):
+        import io,urllib.request
+        class Response(io.BytesIO):
+            def geturl(self):return 'https://release-assets.githubusercontent.com/asset'
+        opener=type('Opener',(),{'open':lambda self,req,timeout: Response(b'{}')})()
+        with patch.object(d.urllib.request,'build_opener',return_value=opener) as mock:
+            d.public_asset(d.DEFAULT_REPO,d.META,self.root/'manifest.json')
+            handler=mock.call_args.args[0]
+            req=urllib.request.Request('https://github.com/'+d.DEFAULT_REPO+'/releases/latest/download/'+d.META)
+            self.assertIsNone(req.get_header('Authorization'))
+            self.assertIsNotNone(handler.redirect_request(req,None,302,'',{},'https://github.com/'+d.DEFAULT_REPO+'/releases/download/v1.0.0/'+d.META));self.assertEqual(handler.tag,'v1.0.0')
+            with self.assertRaises(ValueError):handler.redirect_request(req,None,302,'',{},'https://evil.example/asset')
+            with self.assertRaises(ValueError):handler.redirect_request(req,None,302,'',{},'https://github.com/other/repo/releases/download/v1.0.0/'+d.META)
+        self.assertEqual((self.root/'manifest.json').read_bytes(),b'{}')
+    def test_public_publisher_visibility(self):
+        with patch.object(d,'run',return_value=json.dumps({'nameWithOwner':d.DEFAULT_REPO,'isPrivate':False})):d.check_publish_repo(d.DEFAULT_REPO,'public')
+        with patch.object(d,'run',return_value=json.dumps({'nameWithOwner':d.DEFAULT_REPO,'isPrivate':True})):
+            with self.assertRaises(ValueError):d.check_publish_repo(d.DEFAULT_REPO,'public')
+    def test_launch_only_after_success(self):
+        exe=self.root/'Launcher.exe';exe.write_bytes(b'local launcher');d.write(d.dest(self.game,'.meridian-updater/start.json'),json.dumps({'repo':d.DEFAULT_REPO,'channel':'public','launcher':str(exe),'args':['--ordinary','profile name']}).encode())
+        with patch.object(d,'update',side_effect=ValueError('bad release')),patch.object(d.subprocess,'Popen') as launch:
+            with self.assertRaises(ValueError):d.start(self.game)
+            launch.assert_not_called()
+        with patch.object(d,'update') as upd,patch.object(d.subprocess,'Popen') as launch:d.start(self.game);upd.assert_called_once_with(self.game,d.DEFAULT_REPO,channel='public');launch.assert_called_once_with([str(exe),'--ordinary','profile name'],cwd=exe.parent,shell=False)
+    def test_generic_setup_preserves_ordinary_launcher(self):
+        exe=self.root/'Launcher.exe';exe.write_bytes(b'local');
+        with patch.object(d,'update') as upd:d.setup(None,d.DEFAULT_REPO,game_dir=self.game,launcher=exe);upd.assert_called_once_with(self.game,d.DEFAULT_REPO,channel='public')
+        c=json.loads(d.dest(self.game,'.meridian-updater/start.json').read_bytes());self.assertEqual(c['launcher'],str(exe));self.assertTrue((self.game/'Meridian Start.cmd').is_file());self.assertEqual(exe.read_bytes(),b'local')
+    def test_frozen_windows_bootstrap_setup(self):
+        exe=self.root/'MeridianStart.exe';exe.write_bytes(b'fake exe')
+        with patch.object(d.sys,'frozen',True,create=True),patch.object(d.sys,'executable',str(exe)),patch.object(d,'update') as upd:
+            path,_=d.setup(None,d.DEFAULT_REPO,game_dir=self.game)
+        self.assertIn(b'MeridianStart.exe',path.read_bytes());self.assertNotIn(b'py -3',path.read_bytes());self.assertEqual(d.dest(self.game,'.meridian-updater/MeridianStart.exe').read_bytes(),b'fake exe')
+    def test_no_overwrite_existing_start_command(self):
+        (self.game/'Meridian Start.cmd').write_text('my local command')
+        with patch.object(d,'update') as upd:
+            with self.assertRaisesRegex(ValueError,'already exists'):d.setup(None,d.DEFAULT_REPO,game_dir=self.game)
+            upd.assert_not_called();self.assertEqual((self.game/'Meridian Start.cmd').read_text(),'my local command')

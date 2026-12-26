@@ -1,7 +1,7 @@
-"""Private Meridian releases. Requires Python 3.10+ and each player's own gh login.
-No shared token, no arbitrary code from a downloaded manifest, no world writes.
+"""Meridian releases. Public asset downloads need only Python 3.10+, no GitHub login.
+Private channels use gh; game authentication remains entirely in the existing launcher.
 """
-import argparse, csv, hashlib, json, os, re, shutil, subprocess, sys, tempfile, urllib.request, uuid, zipfile
+import argparse, csv, hashlib, json, os, re, shutil, subprocess, sys, tempfile, urllib.request, urllib.parse, uuid, zipfile
 from pathlib import Path, PurePosixPath
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -49,10 +49,55 @@ def write(path,data):
 def run(*args):
     return subprocess.check_output(list(args),encoding='utf-8',errors='strict',stderr=subprocess.PIPE,timeout=300).strip()
 
-def private(repo):
-    if not re.fullmatch(r'[A-Za-z0-9-]+/[A-Za-z0-9_.-]+',repo) or repo.lower()=='kwerd-u/meridian-modpack':raise ValueError('Use the separate private distribution repository')
+def repository(repo):
+    if not isinstance(repo,str) or not re.fullmatch(r'[A-Za-z0-9-]+/[A-Za-z0-9_.-]+',repo) or repo.split('/')[1] in ('.','..') or repo.lower()=='kwerd-u/meridian-modpack':raise ValueError('Use the separate distribution repository, not the source repository')
+    return repo
+
+def check_publish_repo(repo,channel):
+    repository(repo)
+    if channel not in ('public','private'):raise ValueError('Unknown release channel')
     data=json.loads(run('gh','repo','view',repo,'--json','nameWithOwner,isPrivate'))
-    if data.get('nameWithOwner','').lower()!=repo.lower() or data.get('isPrivate') is not True:raise ValueError('Distribution repository must be private')
+    if data.get('nameWithOwner','').lower()!=repo.lower() or data.get('isPrivate') is not (channel=='private'):raise ValueError('Distribution repository visibility does not match chosen channel')
+
+def private(repo):check_publish_repo(repo,'private')
+
+ASSET_HOSTS={'github.com','release-assets.githubusercontent.com','objects.githubusercontent.com','github-releases.githubusercontent.com'}
+def asset_url(url):
+    p=urllib.parse.urlsplit(url)
+    if p.scheme!='https' or p.hostname not in ASSET_HOSTS or p.username or p.password or p.port not in (None,443):raise ValueError('Unexpected release asset redirect')
+    return url
+
+class AssetRedirect(urllib.request.HTTPRedirectHandler):
+    def __init__(self,repo,asset):self.repo=repo;self.asset=asset;self.tag=None
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        asset_url(newurl)
+        p=urllib.parse.urlsplit(newurl)
+        if p.hostname=='github.com':
+            match=re.fullmatch('/'+re.escape(self.repo)+'/releases/download/([^/]+)/'+re.escape(self.asset),p.path,re.I)
+            if not match or not TAG.fullmatch(match[1]):raise ValueError('Unexpected GitHub release path')
+            stable_version(match[1]);self.tag=match[1]
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
+
+def public_asset(repo,asset,path,tag=None):
+    """Unauthenticated HTTPS only. No GitHub API token, CLI, account, or rate-limited API call."""
+    repository(repo)
+    if asset not in (META,PAYLOAD):raise ValueError('Unsupported public asset')
+    if tag is not None:
+        if not TAG.fullmatch(tag):raise ValueError('Invalid release tag')
+        stable_version(tag)
+    part='latest/download' if tag is None else 'download/'+tag
+    url=asset_url('https://github.com/'+repo+'/releases/'+part+'/'+asset)
+    handler=AssetRedirect(repo,asset);opener=urllib.request.build_opener(handler)
+    req=urllib.request.Request(url,headers={'User-Agent':'Meridian-Distribution/2.0','Accept':'application/octet-stream'})
+    limit=8*1024*1024 if asset==META else 300*1024*1024
+    with opener.open(req,timeout=60) as response,path.open('wb') as f:
+        asset_url(response.geturl());count=0
+        while data:=response.read(1024*1024):
+            count+=len(data)
+            if count>limit:raise ValueError('Release asset exceeds size limit')
+            f.write(data)
+    if tag is not None and handler.tag is not None and tag!=handler.tag:raise ValueError('Release asset tag mismatch')
+    return handler.tag
 
 def mods_csv(path):
     out={}
@@ -83,7 +128,7 @@ def validate(m):
     if files.get('mods/'+OWN)!=mods.get(OWN,{}).get('sha512') or SCRIPT not in files:raise ValueError('Incomplete Meridian payload')
     return m
 
-def build(game,out,tag,server=None):
+def build(game,out,tag,server=None,bootstrap_exe=None):
     from qa import verify_offline,render_recipe_fixes,recipe_fixes,expert_recipes
     if not TAG.fullmatch(tag):raise ValueError('Expected vMAJOR.MINOR.PATCH')
     stable_version(tag)
@@ -108,11 +153,13 @@ def build(game,out,tag,server=None):
         for name,data in sorted(files.items()):z.writestr(name,data)
     m=validate({'schema':1,'tag':tag,'commit':commit,'minecraft':'1.21.1','neoforge':'21.1.268','payload_sha512':sha(out/PAYLOAD),'files':{k:hashlib.sha512(v).hexdigest() for k,v in files.items()},'mods':mods,'server_mods':server_mods})
     write(out/META,json.dumps(m,indent=2,ensure_ascii=False).encode())
-    # The bootstrap is handed only to invited users; it never includes secrets.
+    # Bootstrap contains no tokens, game binaries, or account data.
+    if bootstrap_exe is not None and (not bootstrap_exe.is_file() or bootstrap_exe.name!='MeridianStart.exe'):raise ValueError('Provide the locally built MeridianStart.exe')
     with zipfile.ZipFile(out/'meridian-bootstrap.zip','w',zipfile.ZIP_DEFLATED) as z:
         z.write(Path(__file__),'distribution.py')
+        if bootstrap_exe is not None:z.write(bootstrap_exe,'MeridianStart.exe')
         z.writestr('install.cmd','@echo off\r\npy -3 "%~dp0distribution.py" setup %*\r\n')
-        z.writestr('README.txt','Install Python 3.10+ and GitHub CLI. Accept the private repository invitation and run gh auth login. Start install.cmd --instance "path to MultiMC instance".\r\n')
+        z.writestr('README.txt','Public releases: no GitHub account or gh required. If MeridianStart.exe is included, double-click it (no Python needed); otherwise install Python 3.10+. Start install.cmd --instance "path to MultiMC/Prism instance". Other existing profiles: install.cmd --game-dir "path to dedicated game folder". Private channel only: --channel private and your own gh login. The updater does not implement Minecraft login or install the game itself.\r\n')
     print('Release prepared:',tag,commit,len(files),'managed files;',len(mods),'pinned mods')
 
 def extract(payload,m,stage):
@@ -212,20 +259,27 @@ def lock(game):
     path=dest(game,'.meridian-updater/lock');path.parent.mkdir(parents=True,exist_ok=True)
     path.mkdir();return path
 
-def update(game,repo,side='client'):
-    private(repo);l=lock(game)
+def update(game,repo,side='client',channel='public'):
+    repository(repo)
+    if channel=='private':private(repo)
+    elif channel!='public':raise ValueError('Unknown release channel')
+    if not game.is_dir():raise ValueError('Existing game/instance directory required')
+    l=lock(game)
     try:
         with tempfile.TemporaryDirectory(dir=l.parent) as tmp:
-            t=Path(tmp);release=json.loads(run('gh','release','view','--repo',repo,'--json','tagName,isDraft,isPrerelease'))
-            tag=release.get('tagName','')
-            if not TAG.fullmatch(tag) or release.get('isDraft') is not False or release.get('isPrerelease') is not False:raise ValueError('Latest release is not a stable version')
-            stable_version(tag)
-            run('gh','release','download',tag,'--repo',repo,'--pattern',META,'--dir',str(t))
-            m=validate(json.loads((t/META).read_bytes()))
-            if m['tag']!=tag:raise ValueError('Manifest tag mismatch')
+            t=Path(tmp)
+            if channel=='private':
+                release=json.loads(run('gh','release','view','--repo',repo,'--json','tagName,isDraft,isPrerelease'))
+                tag=release.get('tagName','')
+                if not TAG.fullmatch(tag) or release.get('isDraft') is not False or release.get('isPrerelease') is not False:raise ValueError('Latest release is not a stable version')
+                stable_version(tag);run('gh','release','download',tag,'--repo',repo,'--pattern',META,'--dir',str(t))
+            else:tag=public_asset(repo,META,t/META)
+            m=validate(json.loads((t/META).read_bytes()));stable_version(m['tag'])
+            if tag is not None and m['tag']!=tag:raise ValueError('Manifest tag mismatch')
             # Pin the archive to the tag read in the manifest, not moving latest.
             if any((side=='client' or not k.startswith('resourcepacks/')) and (not (p:=dest(game,k)).is_file() or sha(p)!=h) for k,h in m['files'].items()):
-                run('gh','release','download',m['tag'],'--repo',repo,'--pattern',PAYLOAD,'--dir',str(t))
+                if channel=='private':run('gh','release','download',m['tag'],'--repo',repo,'--pattern',PAYLOAD,'--dir',str(t))
+                else:public_asset(repo,PAYLOAD,t/PAYLOAD,m['tag'])
             n=update_files(game,m,t/'stage',t/PAYLOAD if (t/PAYLOAD).exists() else None,side)
             print('Meridian',m['tag'],'updated files:',n)
     finally:l.rmdir()
@@ -267,43 +321,139 @@ def configure_ru(game):
             else:write(p,old[p])
         raise
 
-def setup(instance,repo):
-    private(repo);instance=instance.resolve();game=instance/'.minecraft'
-    if not game.is_dir():game=instance/'minecraft'
-    if not game.is_dir() or not (instance/'instance.cfg').is_file():raise ValueError('Select the MultiMC/Prism instance folder (instance.cfg)')
-    profile_version(instance)
-    installer=dest(game,'.meridian-updater/distribution.py')
-    update(game,repo)
-    configure_ru(game)
-    write(installer,Path(__file__).read_bytes())
-    # One-time activation: don't overwrite any existing launcher commands or keybindings.
-    command='"'+str(Path(sys.executable).resolve()).replace('\\','/')+'" "'+str(installer).replace('\\','/')+'" update --repo '+repo
-    print('In MultiMC/Prism Instance Settings > Custom Commands > Pre-launch command, paste:')
-    print(command)
-    print('Russian language, Meridian-RU and disabled IPN arrows configured; other settings retained.')
+def launcher_path(path):
+    p=Path(path).expanduser().resolve()
+    if not p.is_file() or (os.name=='nt' and p.suffix.lower()!='.exe'):raise ValueError('Select the existing launcher executable')
+    return p
 
-def publish(directory,repo):
-    private(repo);m=validate(json.loads((directory/META).read_bytes()))
+def setup(instance,repo,channel='public',game_dir=None,launcher=None,launcher_args=()):
+    repository(repo)
+    if game_dir is not None:
+        game=game_dir.resolve()
+        if not game.is_dir() or not (game/'mods').is_dir():raise ValueError('Select an existing dedicated modded game directory with mods folder (1.21.1 / NeoForge 21.1.268)')
+    else:
+        if instance is None:raise ValueError('Use --instance or --game-dir')
+        instance=instance.resolve();game=instance/'.minecraft'
+        if not game.is_dir():game=instance/'minecraft'
+        if not game.is_dir() or not (instance/'instance.cfg').is_file():raise ValueError('Select the MultiMC/Prism instance folder (instance.cfg)')
+        profile_version(instance)
+    if launcher_args and not launcher:raise ValueError('Launcher arguments require an existing launcher executable')
+    exe=launcher_path(launcher) if launcher else None
+    frozen=getattr(sys,'frozen',False)
+    installer=dest(game,'.meridian-updater/'+('MeridianStart.exe' if frozen else 'distribution.py'))
+    command_file=dest(game,'Meridian Start.cmd')
+    command_data=(b'@echo off\r\n"%~dp0.meridian-updater\\MeridianStart.exe" start --instance "%~dp0."\r\nif errorlevel 1 pause\r\n' if frozen else b'@echo off\r\npy -3 "%~dp0.meridian-updater\\distribution.py" start --instance "%~dp0."\r\nif errorlevel 1 pause\r\n')
+    if command_file.exists() and command_file.read_bytes()!=command_data:raise ValueError('Meridian Start.cmd already exists with different contents; not replacing it')
+    update(game,repo,channel=channel)
+    configure_ru(game)
+    write(installer,Path(sys.executable if frozen else __file__).read_bytes())
+    # Store only local launch settings, never read launch commands from a release.
+    config={'repo':repo,'channel':channel,'launcher':str(exe) if exe else None,'args':list(launcher_args)}
+    write(dest(game,'.meridian-updater/start.json'),json.dumps(config,ensure_ascii=False,indent=2).encode())
+    # Relative paths work for Cyrillic and spaces; no interpolation of remote values into shell code.
+    write(command_file,command_data)
+    command=None
+    if instance is not None and game_dir is None:
+        command=('' if frozen else '"'+str(Path(sys.executable).resolve()).replace('\\','/')+'" ')+ '"'+str(installer).replace('\\','/')+'" update --repo '+repo+' --channel '+channel
+        print('MultiMC/Prism: paste into Instance Settings > Custom Commands > Pre-launch command:')
+        print(command)
+    print('Or double-click in the game folder: Meridian Start.cmd' + (' (updates then opens the existing launcher)' if exe else ' (updates only)'))
+    print('Russian language, Meridian-RU and disabled IPN arrows configured; other settings retained.')
+    return command_file,command
+
+def start(game):
+    config=json.loads(dest(game,'.meridian-updater/start.json').read_bytes())
+    args=config.get('args',[])
+    if not isinstance(args,list) or not all(isinstance(s,str) and '\x00' not in s for s in args):raise ValueError('Invalid local launcher arguments')
+    exe=launcher_path(config['launcher']) if config.get('launcher') else None
+    if args and not exe:raise ValueError('No existing launcher configured')
+    update(game,config['repo'],channel=config['channel'])
+    if exe:subprocess.Popen([str(exe),*args],cwd=exe.parent,shell=False)
+    else:print('Update complete; start your existing launcher normally.')
+
+def publish(directory,repo,channel='private'):
+    check_publish_repo(repo,channel);m=validate(json.loads((directory/META).read_bytes()))
     with tempfile.TemporaryDirectory() as t:extract(directory/PAYLOAD,m,Path(t))
     tag=m['tag'];run('gh','release','create',tag,str(directory/META),str(directory/PAYLOAD),str(directory/'meridian-bootstrap.zip'),'--repo',repo,'--draft','--title','Meridian '+tag,'--notes','Source commit: '+m['commit'])
-    print('Private draft created; inspect then publish with: gh release edit '+tag+' --repo '+repo+' --draft=false --latest')
+    print(channel.capitalize()+' draft created; inspect then publish with: gh release edit '+tag+' --repo '+repo+' --draft=false --latest')
+
+def build_bootstrap(out):
+    if os.name!='nt':raise ValueError('Build the Windows executable on Windows')
+    out.mkdir(parents=True,exist_ok=False)
+    subprocess.run([sys.executable,'-m','PyInstaller','--onefile','--name','MeridianStart','--exclude-module','qa','--exclude-module','verify','--distpath',str(out/'dist'),'--workpath',str(out/'work'),'--specpath',str(out),str(Path(__file__).resolve())],check=True)
+    path=out/'dist'/'MeridianStart.exe'
+    if not path.is_file():raise ValueError('Windows executable not created')
+    print('Standalone updater:',path)
+
+def setup_gui():
+    import tkinter as tk
+    from tkinter import ttk,filedialog,messagebox
+    import queue,threading
+    ui=tk.Tk();ui.title('Meridian Start');ui.geometry('700x390');ui.columnconfigure(1,weight=1)
+    folder=tk.StringVar();launcher=tk.StringVar();repo=tk.StringVar(value=DEFAULT_REPO);status=tk.StringVar(value='Выберите отдельный профиль Minecraft 1.21.1 / NeoForge 21.1.268. Игра должна быть закрыта.')
+    ttk.Label(ui,text='Meridian · установка обновлятора',font=('Segoe UI',15,'bold')).grid(row=0,column=0,columnspan=3,padx=12,pady=14,sticky='w')
+    def field(row,label,var,choose):
+        ttk.Label(ui,text=label).grid(row=row,column=0,padx=12,pady=5,sticky='w');ttk.Entry(ui,textvariable=var).grid(row=row,column=1,padx=5,sticky='ew');ttk.Button(ui,text='Обзор',command=choose).grid(row=row,column=2,padx=12)
+    def directory():
+        v=filedialog.askdirectory();folder.set(v or folder.get())
+    def executable():
+        v=filedialog.askopenfilename(filetypes=[('Launcher executable','*.exe')]);launcher.set(v or launcher.get())
+    field(1,'Папка профиля',folder,directory);field(2,'Лаунчер (необязательно)',launcher,executable)
+    ttk.Label(ui,text='Репозиторий релизов').grid(row=3,column=0,padx=12,pady=5,sticky='w');ttk.Entry(ui,textvariable=repo).grid(row=3,column=1,padx=5,sticky='ew')
+    ttk.Label(ui,textvariable=status,wraplength=665).grid(row=4,column=0,columnspan=3,padx=12,pady=8,sticky='w')
+    command=tk.Text(ui,height=4,width=65,wrap='word');command.grid(row=6,column=0,columnspan=3,padx=12,pady=10,sticky='ew')
+    results=queue.Queue()
+    busy=[False]
+    def action():
+        if not folder.get().strip():messagebox.showerror('Meridian','Выберите папку профиля.');return
+        selected=Path(folder.get());exe=Path(launcher.get()) if launcher.get().strip() else None;repo_name=repo.get().strip()
+        busy[0]=True;button.configure(state='disabled');status.set('Проверка релиза и загрузка файлов… Это может занять несколько минут.')
+        def worker():
+            try:
+                is_instance=(selected/'instance.cfg').is_file()
+                r=setup(selected if is_instance else None,repo_name,game_dir=None if is_instance else selected,launcher=exe)
+                results.put((True,r))
+            except Exception as e:results.put((False,str(e)))
+        threading.Thread(target=worker,daemon=True).start();ui.after(200,poll)
+    def poll():
+        try:ok,result=results.get_nowait()
+        except queue.Empty:ui.after(200,poll);return
+        busy[0]=False;button.configure(state='normal')
+        if not ok:status.set('Обновление не завершено.');messagebox.showerror('Meridian',result);return
+        start_file,prelaunch=result;status.set('Готово. Следующий запуск: Meridian Start.cmd в папке профиля.')
+        command.delete('1.0','end');command.insert('1.0',str(start_file)+('\n\nPre-launch command для MultiMC/Prism:\n'+prelaunch if prelaunch else ''))
+        messagebox.showinfo('Meridian','Обновлятор установлен. Авторизация Minecraft остаётся в выбранном лаунчере.')
+    button=ttk.Button(ui,text='Установить и обновить',command=action);button.grid(row=5,column=0,columnspan=3,pady=5)
+    def closing():
+        if busy[0]:messagebox.showinfo('Meridian','Дождитесь завершения загрузки и применения файлов.');return
+        ui.destroy()
+    ui.protocol('WM_DELETE_WINDOW',closing);ui.mainloop()
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['build','publish','setup','update']);p.add_argument('--repo',default=DEFAULT_REPO);p.add_argument('--instance',type=Path);p.add_argument('--tag');p.add_argument('--server-instance',type=Path);p.add_argument('--side',choices=['client','server'],default='client');p.add_argument('--out',type=Path);a=p.parse_args()
-    if a.action=='build':
+    if len(sys.argv)==1 and getattr(sys,'frozen',False):setup_gui();return
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['build','publish','setup','update','start','bootstrap','gui']);p.add_argument('--repo',default=DEFAULT_REPO);p.add_argument('--channel',choices=['public','private']);p.add_argument('--game-dir',type=Path);p.add_argument('--launcher',type=Path);p.add_argument('--launcher-arg',action='append',default=[]);p.add_argument('--instance',type=Path);p.add_argument('--tag');p.add_argument('--bootstrap-exe',type=Path);p.add_argument('--server-instance',type=Path);p.add_argument('--side',choices=['client','server'],default='client');p.add_argument('--out',type=Path);a=p.parse_args()
+    if getattr(sys,'frozen',False) and a.action in ('build','publish','bootstrap'):raise ValueError('Owner tooling is not bundled in the player executable')
+    if a.action=='gui':setup_gui()
+    elif a.action=='bootstrap':
+        if not a.out:raise ValueError('bootstrap requires --out')
+        build_bootstrap(a.out.resolve())
+    elif a.action=='build':
         from qa import locate,default_instance
         if not a.tag or not a.out:raise ValueError('build requires --tag and --out')
-        build(locate(a.instance or default_instance()),a.out.resolve(),a.tag,a.server_instance.resolve() if a.server_instance else None)
+        build(locate(a.instance or default_instance()),a.out.resolve(),a.tag,a.server_instance.resolve() if a.server_instance else None,a.bootstrap_exe.resolve() if a.bootstrap_exe else None)
     elif a.action=='publish':
         if not a.out:raise ValueError('publish requires --out')
-        publish(a.out.resolve(),a.repo)
+        publish(a.out.resolve(),a.repo,a.channel or 'private')
     elif a.action=='setup':
-        if not a.instance:raise ValueError('setup requires --instance <launcher instance folder>')
-        setup(a.instance,a.repo)
+        if bool(a.instance)==bool(a.game_dir):raise ValueError('setup requires exactly one of --instance or --game-dir')
+        setup(a.instance,a.repo,a.channel or 'public',a.game_dir,a.launcher,a.launcher_arg)
+    elif a.action=='start':
+        if not a.instance:raise ValueError('start requires the game directory')
+        start(a.instance.resolve())
     else:
         path=a.instance or os.environ.get('INST_MC_DIR')
         if not path:raise ValueError('Launch via configured profile or specify --instance <.minecraft>')
-        update(Path(path).resolve(),a.repo,a.side)
+        update(Path(path).resolve(),a.repo,a.side,a.channel or 'public')
 
 if __name__=='__main__':
     try:main()

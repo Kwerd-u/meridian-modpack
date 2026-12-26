@@ -8,4 +8,4 @@ Minecraft 1.21.1 · NeoForge 21.1.268 · Java 21
 
 Экспертная кампания: [12 связанных этапов и реальные межмодовые рецепты](pack/EXPERT.md). QA автоматически публикует результаты в приватные Issues репозитория.
 
-Закрытые релизы: [автообновление и раздача](pack/DISTRIBUTION.md). Отдельно: [dedicated нагрузочный стенд Spark/JFR](pack/PERFORMANCE.md).
+Релизы без GitHub-авторизации игроков: [Meridian Start и автообновление](pack/DISTRIBUTION.md). Отдельно: [dedicated нагрузочный стенд Spark/JFR](pack/PERFORMANCE.md).
