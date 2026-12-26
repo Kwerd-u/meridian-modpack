@@ -132,6 +132,26 @@ displayName="Meridian QA (not for normal play)"
         for f in out.rglob('*.class'):z.write(f,f.relative_to(out))
     return jar
 
+def localization_contract(pack):
+    """Distinguish source resources, rendered strings and non-display metadata."""
+    translations={};conflicting=set();metadata=set();components=set();assets={}
+    for f in sorted((pack/'assets').rglob('*')):
+        if not f.is_file():continue
+        rel=f.relative_to(pack/'assets')
+        resource=rel.parts[0]+':'+Path(*rel.parts[1:]).as_posix()
+        assets[resource]=hashlib.sha256(f.read_bytes()).hexdigest()
+    for f in sorted((pack/'assets').glob('*/lang/ru_ru.json')):
+        for k,v in json.loads(f.read_text(encoding='utf-8')).items():
+            # These are translator comments/encoding sentinels, not user-facing keys.
+            if k.startswith(('_comment','__comment','__support_')) or k in ('comment_id','_mekanism_force_utf8'):
+                metadata.add(k);continue
+            if not isinstance(v,str):components.add(k);continue
+            if k in translations and translations[k]!=v:conflicting.add(k)
+            translations[k]=v
+    for k in conflicting:translations.pop(k)
+    return {'language':translations,'language_conflicts':sorted(conflicting),
+        'language_metadata':sorted(metadata),'language_components':sorted(components),'language_assets':assets}
+
 def expected_contract(auto_only=False):
     quests=json.loads((ROOT/'pack/qa-quests.json').read_text(encoding='utf-8'))
     recipes={};recipe_inputs={}
@@ -140,13 +160,7 @@ def expected_contract(auto_only=False):
         res=d.get('result',d.get('output',d.get('results')))
         if isinstance(res,list):res=res[0]
         recipes[name]=[res['id'],res.get('count',1)];recipe_inputs[name]=d
-    translations={};conflicting=set()
-    for f in sorted((ROOT/'resourcepacks/Meridian-RU/assets').glob('*/lang/ru_ru.json')):
-        for k,v in json.loads(f.read_text(encoding='utf-8')).items():
-            if not isinstance(v,str):continue
-            if k in translations and translations[k]!=v:conflicting.add(k)
-            translations[k]=v
-    for k in conflicting:translations.pop(k)
+    language=localization_contract(ROOT/'resourcepacks/Meridian-RU')
     # The previously observed routes are augmented with the reachable new quest goals.
     # This is static snapshot evidence, not proof of actual gameplay.
     import routes
@@ -174,7 +188,7 @@ def expected_contract(auto_only=False):
         res=d['result']
         grid[k]={'item':o,'count':res.get('count',1) if isinstance(res,dict) else 1,'slots':slots+['minecraft:air']*(9-len(slots))}
     return {'quests':{q['id']:q for q in quests},'recipes':recipes,'recipe_inputs':recipe_inputs,
-        'language':translations,'language_conflicts':sorted(conflicting),'grid':grid,'processes':processes,
+        **language,'grid':grid,'processes':processes,
         'unmodelled_routes':[q['key'] for q in quests if q['item'] not in solved],
         'manual_required':not auto_only}
 

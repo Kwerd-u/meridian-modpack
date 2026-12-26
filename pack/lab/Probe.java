@@ -83,22 +83,66 @@ public final class Probe {
         require(!st.isEmpty(),"empty item "+name);
         return st;
     }
+    private static String sha256(byte[] b)throws Exception{
+        return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(b));
+    }
+    private void checkLocalization(Minecraft m)throws Exception{
+        var diagnostic=new JsonObject();diagnostic.addProperty("run",run);
+        String locale=m.getLanguageManager().getSelected();diagnostic.addProperty("locale",locale);
+        var selected=new JsonArray();m.getResourcePackRepository().getSelectedIds().forEach(selected::add);
+        diagnostic.add("selected_packs",selected);
+        var lang=Language.getInstance();
+        var strings=expected.getAsJsonObject("language");var diffs=new JsonArray();
+        for(var entry:strings.entrySet()){
+            String key=entry.getKey(),want=entry.getValue().getAsString();
+            want=want.replaceAll("%(\\d+\\$)?[\\d.]*[df]","%$1s");
+            String actual=lang.has(key)?lang.getOrDefault(key):null;
+            if(!Objects.equals(actual,want)){
+                var issue=new JsonObject();issue.addProperty("key",key);
+                issue.addProperty("expected",want);issue.addProperty("actual",actual);
+                diffs.add(issue);
+            }
+        }
+        var resources=expected.getAsJsonObject("language_assets");var badAssets=new JsonArray();
+        for(var entry:resources.entrySet()){
+            String name=entry.getKey(),want=entry.getValue().getAsString();
+            var stack=m.getResourceManager().getResourceStack(ResourceLocation.parse(name));
+            var sources=new JsonArray();boolean topMatches=false;
+            for(int i=0;i<stack.size();i++){
+                var resource=stack.get(i);var source=new JsonObject();
+                source.addProperty("pack",resource.sourcePackId());
+                try(var in=resource.open()){
+                    String actual=sha256(in.readAllBytes());source.addProperty("sha256",actual);
+                    if(i==stack.size()-1)topMatches=actual.equals(want);
+                }catch(Exception ex){source.addProperty("error",ex.toString());}
+                sources.add(source);
+            }
+            if(!topMatches){
+                var issue=new JsonObject();issue.addProperty("resource",name);issue.addProperty("expected_sha256",want);
+                issue.add("stack_low_to_high",sources);badAssets.add(issue);
+            }
+        }
+        boolean ok=locale.equals("ru_ru")&&diffs.isEmpty()&&badAssets.isEmpty();
+        diagnostic.addProperty("status",ok?"PASS":"FAIL");
+        diagnostic.addProperty("strings_checked",strings.size());diagnostic.addProperty("assets_checked",resources.size());
+        diagnostic.add("string_differences",diffs);diagnostic.add("asset_differences",badAssets);
+        byte[] bytes=new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().serializeNulls().create().toJson(diagnostic).getBytes(StandardCharsets.UTF_8);
+        Files.write(runDir.resolve("localization-differences.json"),bytes,StandardOpenOption.CREATE_NEW);
+        record("LOCALIZATION",Integer.toString(strings.size()),Integer.toString(diffs.size()),
+                Integer.toString(resources.size()),Integer.toString(badAssets.size()),ok?"PASS":"FAIL",sha256(bytes));
+        if(!ok)record("FAIL","localization: locale="+locale+", string differences="+diffs.size()+", resource differences="+badAssets.size());
+    }
+
     void tick(ClientTickEvent.Post e){
         var m=Minecraft.getInstance();
         if(!started && m.screen instanceof TitleScreen && m.getOverlay()==null){
             started=true;record("START");
             try{
-                require(m.getLanguageManager().getSelected().equals("ru_ru"),"ru_ru is not active");
-                var lang=Language.getInstance();
-                var strings=expected.getAsJsonObject("language");
-                var errors=new ArrayList<String>();
-                for(var entry:strings.entrySet()){
-                    String key=entry.getKey(),want=entry.getValue().getAsString();
-                    want=want.replaceAll("%(\\d+\\$)?[\\d.]*[df]","%$1s");
-                    if(!lang.has(key)||!lang.getOrDefault(key).equals(want)){if(errors.size()<15)errors.add(key);}
-                }
-                require(errors.isEmpty(),"localization not loaded/differs: "+errors);
-                record("LOCALIZATION",Integer.toString(strings.size()));languageChecked=true;
+                // Localization and quest/recipe acceptance are independent checks.
+                // A failed language check must never prevent collection of game evidence.
+                try { checkLocalization(m); }
+                catch(Throwable t){record("FAIL","localization diagnostic: "+t);}
+                languageChecked=true;
                 m.createWorldOpenFlows().createFreshLevel(run,
                     new LevelSettings(run,GameType.SURVIVAL,false,Difficulty.NORMAL,false,new GameRules(),WorldDataConfiguration.DEFAULT),
                     new WorldOptions(47111L,true,false),WorldPresets::createNormalWorldDimensions,m.screen);

@@ -1,6 +1,6 @@
-import json,tempfile,unittest,copy
+import json,tempfile,unittest,copy,hashlib
 from pathlib import Path
-from qa import patch_options,patch_ipn,expected_contract,apply
+from qa import patch_options,patch_ipn,expected_contract,apply,localization_contract
 from verify import parse_snbt,parse_runtime,verify_offline
 
 class QA(unittest.TestCase):
@@ -43,6 +43,36 @@ class QA(unittest.TestCase):
         (d/'run-id.txt').write_text(run)
         (d/'expected.json').write_text(json.dumps({'quests':{'q':{'item':'x','reward_item':'y','reward_count':2}},'recipes':{'r':['p',1]},'grid':{'g':{'item':'z','count':3}},'manual_required':True}))
         (d/'events.tsv').write_text('\n'.join(run+'\t'+l for l in lines)+'\n')
+    def test_localization_contract_metadata_and_assets(self):
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t);f=p/'assets/x/lang/ru_ru.json';f.parent.mkdir(parents=True)
+            data={'shown':'Текст','comment_id':'not shown','_comment':'metadata','component':{'text':'test'}}
+            f.write_text(json.dumps(data),encoding='utf-8')
+            d=p/'assets/x/guide/_ru_ru/page.md';d.parent.mkdir(parents=True);d.write_text('Руководство',encoding='utf-8')
+            x=localization_contract(p)
+            self.assertEqual(x['language'],{'shown':'Текст'})
+            self.assertEqual(x['language_metadata'],['_comment','comment_id'])
+            self.assertEqual(x['language_components'],['component'])
+            self.assertEqual(x['language_assets']['x:lang/ru_ru.json'],hashlib.sha256(f.read_bytes()).hexdigest())
+            self.assertIn('x:guide/_ru_ru/page.md',x['language_assets'])
+    def test_localization_failure_does_not_hide_game_evidence(self):
+        with tempfile.TemporaryDirectory() as t:
+            d=Path(t);run='MeridianQA-'+'a'*32
+            diag={'run':run,'locale':'ru_ru','selected_packs':['file/Meridian-RU'],'strings_checked':1,'assets_checked':1,
+                'string_differences':[{'key':'k','expected':'Русский','actual':'English'}],
+                'asset_differences':[],'status':'FAIL'}
+            b=json.dumps(diag).encode();(d/'localization-differences.json').write_bytes(b)
+            event='LOCALIZATION\t1\t1\t1\t0\tFAIL\t'+hashlib.sha256(b).hexdigest()
+            base=['START',event,'FAIL\tlocalization: mismatch','STRUCTURE\t1','NEGATIVE\tq','RECIPE\tr\tp\t1','GRID\tg\tz\t3','QUEST\tq\tx\ty\t2','AUTO_FINISH\t1','FINISH\t1']
+            self.write_fixture(d,base)
+            p=d/'expected.json';x=json.loads(p.read_text());x.update(language={'k':'Русский'},language_assets={'x:lang/ru_ru.json':'hash'});p.write_text(json.dumps(x))
+            r=parse_runtime(d)
+            self.assertEqual(r['status'],'FAIL');self.assertEqual(r['quests_passed'],1)
+            self.assertEqual(r['recipes_passed'],1);self.assertEqual(r['localization']['string_difference_count'],1)
+            self.assertEqual(r['localization']['string_differences'][0]['actual'],'English')
+            (d/'localization-differences.json').write_text('{}')
+            r=parse_runtime(d);self.assertEqual(r['status'],'FAIL');self.assertEqual(r['quests_passed'],1)
+            self.assertIn('hash mismatch',r['localization']['reason'])
     def test_parser(self):
         base=['START','LOCALIZATION\t1','STRUCTURE\t1','NEGATIVE\tq','RECIPE\tr\tp\t1','GRID\tg\tz\t3','QUEST\tq\tx\ty\t2','AUTO_FINISH\t1']
         with tempfile.TemporaryDirectory() as t:
