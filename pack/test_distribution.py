@@ -146,3 +146,15 @@ class DistributionTests(unittest.TestCase):
         with patch.object(d,'update') as upd:
             with self.assertRaisesRegex(ValueError,'already exists'):d.setup(None,d.DEFAULT_REPO,game_dir=self.game)
             upd.assert_not_called();self.assertEqual((self.game/'Meridian Start.cmd').read_text(),'my local command')
+
+    def test_release_guide_inventory_and_notice(self):
+        source=self.root/'pack/localization/ae2-community-pages.json';source.parent.mkdir(parents=True)
+        page='assets/ae2/ae2guide/_ru_ru/index.md';prefix='resourcepacks/Meridian-RU/'
+        raw=json.dumps({'license':'AGPL-3.0-or-later','pages':[page]}).encode();source.write_bytes(raw)
+        files={prefix+page:b'# editable',prefix+'THIRD_PARTY.md':b'notice',prefix+'LICENSE-AE2-GUIDE.txt':b'license'}
+        d.include_guide_inventory(files,self.root)
+        self.assertEqual(files[prefix+'AE2-COMMUNITY-PAGES.json'],raw)
+        del files[prefix+page]
+        with self.assertRaisesRegex(ValueError,'missing Markdown'):d.include_guide_inventory(files,self.root)
+        files[prefix+page]=b'# editable';del files[prefix+'LICENSE-AE2-GUIDE.txt']
+        with self.assertRaisesRegex(ValueError,'notice or license'):d.include_guide_inventory(files,self.root)

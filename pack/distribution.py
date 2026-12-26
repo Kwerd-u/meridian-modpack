@@ -128,6 +128,20 @@ def validate(m):
     if files.get('mods/'+OWN)!=mods.get(OWN,{}).get('sha512') or SCRIPT not in files:raise ValueError('Incomplete Meridian payload')
     return m
 
+def include_guide_inventory(files,root):
+    prefix='resourcepacks/Meridian-RU/'
+    source=root/'pack/localization/ae2-community-pages.json'
+    if not source.is_file():
+        if any('/_ru_ru/' in name and ('/ae2/' in name or '/ae2wtlib/' in name) for name in files):raise ValueError('Missing AE2 guide source inventory')
+        return
+    data=source.read_bytes();inventory=json.loads(data)
+    if not isinstance(inventory,dict):raise ValueError('Invalid AE2 guide source inventory')
+    pages=inventory.get('pages')
+    if inventory.get('license')!='AGPL-3.0-or-later' or not isinstance(pages,list) or not pages or any(not isinstance(page,str) for page in pages) or len(set(pages))!=len(pages):raise ValueError('Invalid AE2 guide source inventory')
+    if any(not page.startswith('assets/') or not page.endswith('.md') or prefix+page not in files for page in pages):raise ValueError('AE2 guide inventory references missing Markdown')
+    if any(not files.get(prefix+name) for name in ('THIRD_PARTY.md','LICENSE-AE2-GUIDE.txt')):raise ValueError('Missing AE2 guide notice or license')
+    files[prefix+'AE2-COMMUNITY-PAGES.json']=data
+
 def build(game,out,tag,server=None,bootstrap_exe=None):
     from qa import verify_offline,render_recipe_fixes,recipe_fixes,expert_recipes
     if not TAG.fullmatch(tag):raise ValueError('Expected vMAJOR.MINOR.PATCH')
@@ -146,6 +160,7 @@ def build(game,out,tag,server=None,bootstrap_exe=None):
     tracked=[n for n in run('git','-C',str(ROOT),'ls-files','-z','config/ftbquests/quests','resourcepacks/Meridian-RU').split('\0') if n]
     if not tracked or 'resourcepacks/Meridian-RU/pack.mcmeta' not in tracked:raise ValueError('Full resource pack checkout required')
     files={name:(ROOT/name).read_bytes() for name in tracked if managed(name)}
+    include_guide_inventory(files,ROOT)
     files[SCRIPT]=render_recipe_fixes(recipe_fixes(),expert_recipes()['remove']).encode()
     files['mods/'+OWN]=(game/'mods'/OWN).read_bytes()
     out.mkdir(parents=True,exist_ok=False)
