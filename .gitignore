@@ -15,3 +15,9 @@ installer.jar.log
 pack/localization/local-report.json
 
 pack/qa-local.json
+
+# Private distribution and disposable performance worlds
+.meridian-release/
+.meridian-perf/
+.meridian-server-template/
+.meridian-updater/
