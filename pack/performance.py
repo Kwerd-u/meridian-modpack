@@ -149,6 +149,38 @@ def commands(scenario):
                 at=f'{x+j} 301 {z+k}';out.append((f'setblock {at} {block}',r'Changed the block at'));out.append((f'execute if block {at} {block}',r'Test passed'))
     return out
 
+def measure(c,name,wall,seconds,result):
+    """Sample while checking chunk readiness, without concurrent console commands."""
+    samples=[];until=wall+seconds;next_sample=wall+10
+    pending=[];load_deadline=wall+240
+    if name=='chunkgen':
+        for cmd,expected in commands(name):c.execute(cmd,expected,120)
+        pending=[(1600+i*16,1600+j*16) for i in range(8) for j in range(8)]
+        result['chunks_expected']=len(pending);result['chunks_confirmed']=0
+    while True:
+        now=time.monotonic()
+        if pending and now>=load_deadline:raise TimeoutError('Force-loaded chunks did not become available')
+        if now>=next_sample or (now>=until and not pending):
+            timeout=30 if name!='chunkgen' else min(120,max(1,load_deadline-now)) if pending else 120
+            stats=parse_tps(c.capture('spark tps',timeout=timeout))
+            if stats:
+                samples.append({**stats,'elapsed_s':round(time.monotonic()-wall,2),'phase':'loading_or_verifying' if pending else 'after_load_confirmation' if name=='chunkgen' else 'steady'})
+            next_sample=time.monotonic()+10
+            if time.monotonic()>=until and not pending:break
+        if pending:
+            if time.monotonic()>=load_deadline:raise TimeoutError('Force-loaded chunks did not become available')
+            x,z=pending.pop(0)
+            loaded=any(re.search(r'Test passed',line,re.I) for line in c.capture(f'execute if loaded {x} 300 {z}',timeout=min(30,max(1,load_deadline-time.monotonic()))))
+            if time.monotonic()>load_deadline:raise TimeoutError('Force-loaded chunks did not become available')
+            if loaded:
+                result['chunks_confirmed']+=1
+                if not pending:result['load_confirmation_s']=round(time.monotonic()-wall,2)
+            else:
+                pending.append((x,z));time.sleep(min(1,max(0,load_deadline-time.monotonic())))
+        else:
+            time.sleep(max(0,min(next_sample,until)-time.monotonic()))
+    return samples
+
 def scenario(template,directory,name,java,heap,seconds,extra=None):
     clone(template,directory);start=time.monotonic();c=None;result={'scenario':name,'status':'INCOMPLETE','duration_s':seconds,'workload':'active fixture' if extra else 'idle only' if name in MACHINES or name=='mixed_idle' else name}
     try:
@@ -165,14 +197,7 @@ def scenario(template,directory,name,java,heap,seconds,extra=None):
         before=set(directory.rglob('*.sparkprofile'))
         c.execute('spark profiler start',r'profiler.*(?:running|started)|(?:running|started).*profiler',30)
         t0=tick_number(c);wall=time.monotonic();result['measurement_start_utc']=datetime.now(timezone.utc).isoformat()
-        if name=='chunkgen':
-            for cmd,expected in commands(name):c.execute(cmd,expected,120)
-            wait_loaded(c,[(1600+i*16,1600+j*16) for i in range(8) for j in range(8)])
-        until=wall+seconds;samples=[]
-        while time.monotonic()<until:
-            time.sleep(min(10,max(0,until-time.monotonic())))
-            lines=c.capture('spark tps');stats=parse_tps(lines)
-            if stats:samples.append(stats)
+        samples=measure(c,name,wall,seconds,result)
         t1=tick_number(c);elapsed=time.monotonic()-wall;result['measurement_end_utc']=datetime.now(timezone.utc).isoformat()
         c.send('spark profiler stop --save-to-file');deadline=time.monotonic()+90;profiles=[]
         while time.monotonic()<deadline:
@@ -227,6 +252,8 @@ def report_body(report):
     for r in report['scenarios']:
         rows.append(f"| {r['scenario']} | {r['status']} {r.get('budget','')} | {r.get('worst_p95_ms','—')} | {r.get('observed_tps','—')} | {r.get('startup_s','—')} | {r.get('p95_delta_ms','—')} |")
     for r in report['scenarios']:
+        if r['scenario']=='chunkgen':
+            rows.append(f"- chunkgen: confirmed chunks {r.get('chunks_confirmed','—')}/{r.get('chunks_expected','—')}; load confirmation {r.get('load_confirmation_s','—')} s; actual measurement {r.get('wall_s','—')} s. Spark samples are rolling windows, not isolated generation timings.")
         if r.get('reason'):rows.append('- '+r['scenario']+': '+safe(r['reason']))
     rows+=['','## JFR: выборки стека серверного потока (не доля эксклюзивного CPU)']
     for r in report['scenarios']:

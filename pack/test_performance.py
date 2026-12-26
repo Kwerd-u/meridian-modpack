@@ -30,3 +30,37 @@ class PerfTests(unittest.TestCase):
             self.assertEqual(r['status'],'INCOMPLETE');self.assertIn('start failed',r['reason'])
     def test_report_does_not_claim_active(self):
         text=p.report_body({'run':'MeridianPERF-test','status':'MEASURED','heap':'6G','scenarios':[{'scenario':'create','status':'MEASURED','worst_p95_ms':7,'observed_tps':20}]});self.assertIn('незапитанные',text);self.assertIn('7 | 20',text)
+    def test_slow_chunkgen_samples_before_confirmation_and_extends_window(self):
+        class Clock:
+            now=0
+            def sleep(self,delay):self.now+=delay
+        clock=Clock()
+        class Stub:
+            def execute(self,*a):return 'Marked 64 chunks'
+            def capture(self,cmd,timeout=30):
+                clock.sleep(.2)
+                if cmd=='spark tps':return ['Tick durations (min/med/95%ile/max ms): 1/2/3/4']
+                return ['Test passed'] if clock.now>=75 else ['Test failed']
+        result={}
+        with patch.object(p.time,'monotonic',side_effect=lambda:clock.now),patch.object(p.time,'sleep',side_effect=clock.sleep):
+            rows=p.measure(Stub(),'chunkgen',0,60,result)
+        self.assertEqual(result['chunks_confirmed'],64)
+        self.assertGreater(result['load_confirmation_s'],60)
+        self.assertTrue(any(x['phase']=='loading_or_verifying' and x['elapsed_s']<60 for x in rows))
+        self.assertEqual(rows[-1]['phase'],'after_load_confirmation')
+        self.assertGreaterEqual(rows[-1]['elapsed_s'],result['load_confirmation_s'])
+    def test_chunkgen_readiness_timeout_fails_closed(self):
+        class Clock:
+            now=0
+            def sleep(self,delay):self.now+=delay
+        clock=Clock()
+        class Stub:
+            def execute(self,*a):return 'Marked 64 chunks'
+            def capture(self,cmd,timeout=30):
+                clock.sleep(.2)
+                return ['Tick durations (min/med/95%ile/max ms): 1/2/3/4'] if cmd=='spark tps' else ['Test failed']
+        result={}
+        with patch.object(p.time,'monotonic',side_effect=lambda:clock.now),patch.object(p.time,'sleep',side_effect=clock.sleep):
+            with self.assertRaises(TimeoutError):p.measure(Stub(),'chunkgen',0,60,result)
+        self.assertEqual(result['chunks_confirmed'],0)
+        self.assertNotIn('load_confirmation_s',result)
