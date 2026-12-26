@@ -83,3 +83,19 @@ for k,d in R.items():
   edge(d['result']['id'],k,d['pedestalItems']+[d['reagent'],'ars_nouveau:enchanting_apparatus','ars_nouveau:arcane_core','ars_nouveau:arcane_pedestal'])
  if k=='ars_nouveau:glyph_light':
   edge(d['output']['id'],k,d['inputs']+['ars_nouveau:scribes_table'])
+
+# Aeronautics 1.3.3: qualitative recipe routes from the pinned bundled modules.
+world('honey','honey_bottle','glass_bottle honeycomb')
+for k,d in R.items():
+ if k.startswith('simulated:sequenced_assembly/'):
+  ins=[d['ingredient'],'env:rotation']
+  for step in d['sequence']:
+   ins.append({'create:cutting':'create:mechanical_saw','create:pressing':'create:mechanical_press','create:deploying':'create:deployer'}[step['type']])
+   ins.extend(step['ingredients'][1:])
+  edge(d['results'][0]['id'],k,ins)
+ if k=='simulated:filling/honey_glue':
+  edge('simulated:honey_glue',k,[d['ingredients'][0],'honey_bottle','create:spout','create:mechanical_pump','env:rotation'])
+ if k=='simulated:mechanical_crafting/docking_connector':
+  edge(d['result']['id'],k,list(d['key'].values())+['create:mechanical_crafter','env:rotation'])
+ if k=='aeronautics:crushing/end_stone_powder':
+  edge('aeronautics:end_stone_powder',k,d['ingredients']+['create:crushing_wheel','env:rotation'])

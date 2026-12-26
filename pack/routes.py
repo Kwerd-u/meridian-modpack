@@ -3,6 +3,9 @@ import json,collections,re,sys
 p=Path('pack/lab')
 tags={k:v.split(',') if v else [] for k,v in (s.split('\t') for s in (p/'tags.tsv').read_text(encoding='utf8').splitlines())}
 R={k:json.loads(v) for k,v in (s.split('\t',1) for s in (p/'recipes.tsv').read_text(encoding='utf8').splitlines())}
+aero=json.loads((p/'aeronautics-recipes.json').read_text(encoding='utf8'))
+if set(R)&set(aero['recipes']):raise ValueError('Aeronautics snapshot collision')
+R.update(aero['recipes']);tags.update(aero['tags'])
 BASE_R=R.copy()
 # Effective installed recipes: retain the historical snapshot and overlay only approved compatibility fixes.
 fix_file=Path('pack/recipe-fixes.json')

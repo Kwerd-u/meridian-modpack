@@ -39,13 +39,14 @@ public final class Probe {
     private volatile boolean serverReady, done, autoDone;
     private int ticks, wait, negativeTicks, manual;
     private ItemTask lockedProbe;
-    private boolean structureChecked, negativeChecked;
+    private boolean structureChecked, negativeChecked, aeroKitGiven;
     private String current="";
     private final Set<String> passed=new HashSet<>(), invalid=new HashSet<>();
     private static final String[] MANUAL={
-        "Откройте книгу квестов (O/Щ), главы I, V, VII и XII: основной маршрут должен быть ясной змейкой без пересечений, практикумы — отдельными рядами. Проверьте подписи этапов и переходы.",
-        "В JEI откройте механизм точности Create: единственный рецепт — сборка от катушки Меридиана, пять циклов, два результата. Проверьте новые рецепты теплового генератора, МЭ-накопителя и сердца; карта должна вести к их материалам.",
-        "Откройте руководства и несколько подсказок русских модов; проверьте читаемость и форматирование. Откройте инвентарь: фиолетовых стрелок нет, автопополнение не отключено."
+        "Откройте книгу квестов (O/Щ), главы I, IX, XII и практикум Aeronautics: основной маршрут должен быть ясной змейкой без пересечений, практикумы — отдельными рядами. Проверьте подписи этапов и переходы.",
+        "В JEI откройте механизм точности Create: единственный рецепт — сборка от катушки Меридиана, пять циклов, два результата. Проверьте новые рецепты физического сборщика и линзы (требуют процессор и гироскоп соответственно); карта должна вести к их материалам.",
+        "Откройте руководства и несколько подсказок русских модов; проверьте читаемость и форматирование. Откройте инвентарь: фиолетовых стрелок нет, автопополнение не отключено.",
+        "Aeronautics: в этом одноразовом мире выдаётся набор для проверки. Медовым клеем соедините несколько досок, установите сборщик согласно Ponder, активируйте рычагом. Убедитесь, что платформа движется как единое физическое тело, затем разберите её. На безопасной небольшой платформе проверьте двигатель с топливом и винт. Засчитывайте только реально проверенное; при сбое нажмите ОШИБКА."
     };
     public Probe(){
         if(!Files.isRegularFile(MARKER))return;
@@ -158,6 +159,22 @@ public final class Probe {
             m.stop();
         }
     }
+    private static boolean matchesSnapshot(com.google.gson.JsonElement want,com.google.gson.JsonElement got){
+        if(got==null)return false;
+        if(want.isJsonObject()){
+            if(!got.isJsonObject())return false;
+            for(var entry:want.getAsJsonObject().entrySet())
+                if(!matchesSnapshot(entry.getValue(),got.getAsJsonObject().get(entry.getKey())))return false;
+            return true;
+        }
+        if(want.isJsonArray()){
+            if(!got.isJsonArray()||want.getAsJsonArray().size()!=got.getAsJsonArray().size())return false;
+            for(int i=0;i<want.getAsJsonArray().size();i++)
+                if(!matchesSnapshot(want.getAsJsonArray().get(i),got.getAsJsonArray().get(i)))return false;
+            return true;
+        }
+        return want.equals(got);
+    }
     void server(ServerStartedEvent event){
         var s=event.getServer();
         if(!started || !s.isSingleplayer() || !s.getWorldData().getLevelName().equals(run))return;
@@ -173,7 +190,15 @@ public final class Probe {
                     var r=holder.value();
                     ItemStack result;
                     String type=spec.get("type").getAsString();
-                    if(r instanceof CraftingRecipe cr){
+                    if(spec.has("verification")&&spec.get("verification").getAsString().equals("upstream_codec")){
+                        var encoded=Recipe.CODEC.encodeStart(access.createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE),r)
+                                .getOrThrow().getAsJsonObject();
+                        // Serializers may supply default fields omitted by the original data.
+                        var comparable=spec.deepCopy();comparable.remove("verification");
+                        require(matchesSnapshot(comparable,encoded),"upstream machine recipe differs");
+                        var out=encoded.has("result")?encoded.getAsJsonObject("result"):encoded.getAsJsonArray("results").get(0).getAsJsonObject();
+                        result=stack(out.get("id").getAsString());result.setCount(out.has("count")?out.get("count").getAsInt():1);
+                    }else if(r instanceof CraftingRecipe cr){
                         var cells=new ArrayList<ItemStack>();
                         for(var v:spec.getAsJsonArray("ingredients"))
                             cells.add(stack(v.getAsJsonObject().get("item").getAsString()));
@@ -424,6 +449,14 @@ public final class Probe {
     }
     private void showManual(ServerPlayer p){
         if(manual>=MANUAL.length)return;
+        if(manual==3&&!aeroKitGiven){
+            aeroKitGiven=true;
+            for(String name:List.of("minecraft:oak_planks","minecraft:coal","simulated:physics_assembler","simulated:honey_glue","simulated:red_portable_engine","create:shaft","aeronautics:andesite_propeller","aeronautics:propeller_bearing","create:wrench","minecraft:lever")){
+                var item=stack(name);
+                if(name.equals("minecraft:oak_planks")||name.equals("minecraft:coal"))item.setCount(32);
+                if(!p.getInventory().add(item)&&!item.isEmpty())p.drop(item,false);
+            }
+        }
         p.sendSystemMessage(Component.literal("QA "+(manual+1)+"/"+MANUAL.length+" · "+MANUAL[manual]).withStyle(net.minecraft.ChatFormatting.GOLD));
         var buttons=Component.empty();
         for(String choice:List.of("pass","fail","skip")){

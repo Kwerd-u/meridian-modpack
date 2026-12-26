@@ -1,4 +1,4 @@
-﻿Файл;Источник;SHA-512
+Файл;Источник;SHA-512
 AdditionalEnchantedMiner-1.21.1-neoforge-21.1.171.jar;https://modrinth.com/mod/jhxX1zVW/version/MbZ6fFih;b7528622063b68bb826d7754f227f455c589d1ea8a117d1897adad8e0598e9a25203fafcd5e1c9d0e1edd1484c27d1ae079b2e50b8409a19ad9198ae30e1e5ce
 ae2wtlib-19.6.1.jar;https://modrinth.com/mod/pNabrMMw/version/2qu7ZbnL;2157e9e2682a750153b8ca6b539a791c4b641884f66296bb82911d46e831069bc3c7bd4028500aa0b792d903068a3aa3184123d8d17e0e40c350be0e224dc7cf
 aether-1.21.1-1.5.10-neoforge.jar;https://modrinth.com/mod/YhmgMVyu/version/K5X5qMwG;4b004daed6d09362646e204f068dee28e80523e705e862778036c492775672071ca9cc95f9574a842f34d2e058b46138c6154c6a2f251dcdad7a8803907dad46
@@ -31,6 +31,7 @@ Controlling-neoforge-1.21.1-19.0.7.jar;https://modrinth.com/mod/xv94TkTM/version
 cookingforblockheads-neoforge-1.21.1-21.1.26.jar;https://modrinth.com/mod/vJnhuDde/version/kwme0Brg;3ed1c9dc3da0a00b2cbed671f8935f18fe8ecee53fa0d7f1e47665ca65d991d4f6dda1a6bffed375d2d7ebdc7f0982e3f6bac5d56c243a62428964086ffc6548
 craftingtweaks-neoforge-1.21.1-21.1.11.jar;https://modrinth.com/mod/DMu0oBKf/version/IhkQpEve;e1869211c2e037bdaadbe9b9f592d4ccfb7ab94d7ba6803629d6525945edc05db973db6bd7568f2af4550ae4616ae6cbb832e1684412ba439d37f523b564d9a7
 create-1.21.1-6.0.10.jar;https://modrinth.com/mod/LNytGWDc/version/UjX6dr61;11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b
+create-aeronautics-bundled-1.21.1-1.3.3.jar;https://modrinth.com/mod/oWaK0Q19/version/demX2roU;e28026fd6447b997f2c9b81c1d939094cf26c5c8572c6194b65282106f17257729efaecec670d0f2c84c6d7b2160102b08abb4e5822cf0fc01a4f4c74e5640a8
 create-enchantment-industry-2.4.2.jar;https://modrinth.com/mod/JWGBpFUP/version/qUpvzZ83;16bd3dcd82159d6793bd9cc24dcb911b90e838c67f781581afea8c6af21f53106ac54de7f2dffe1a8576cf8908e68658538a1c76d3c44691109a24bc60460436
 createaddition-1.7.2.jar;https://modrinth.com/mod/kU1G12Nn/version/hsjVajlP;f3a3ddb5600189da818fc71ea659d17f0d1097c5ad664433eed400b3ecc67d0f9305b348e5b7c5fd872d7a6e51330c7158b3181e77192c576c205a74dd0298ff
 CreateDragonsPlus-1.11.9.jar;https://modrinth.com/mod/dzb1a5WV/version/b0u9vk8C;43299e49afe7132515aa8ad545b8c9566d90f12cfb39456b3d6e1ebc8e03f05787fbc420e7cc9495df4d6b585d13e7a4c4c7385f82f20aeb829c9491b725af53
@@ -107,6 +108,7 @@ Quark-4.1-491.jar;https://modrinth.com/mod/qnQsVE2z/version/ZVTWK6HS;50492f102c6
 repurposed_structures-7.5.22+1.21.1-neoforge.jar;https://modrinth.com/mod/QDNS5oAT/version/8duZuWci;cb6d22bc8d426aefda37ba63dcd0346db342157500e86782ebf142d09cc81970d4745b81b760a639e5734f91d9f3275d6430d4a8c54dfd8256e732ea682e8bd2
 rftoolsbase-1.21-6.0.14.jar;https://modrinth.com/mod/hIO8IsD8/version/P5CTfcSd;abc150d1cd8c7f43fd92044b785acc2f0103d635f0685c4a261dd3cce25096c847123cbc5da1c391451d1eddd5dfc923532b76aa86d735bfaa6d057093191431
 rhino-2101.2.7-build.85.jar;https://modrinth.com/mod/sk9knFPE/version/cQ4POTah;0a6c7f4410281aeb03b815ec03487a8e80a4d3dae013d81282e447bf9c08144ef57318af614ea6d40b7d9a8c25031c557890ec792a5895a82467c1643116f693
+sable-neoforge-1.21.1-2.0.7.jar;https://modrinth.com/mod/T9PomCSv/version/vmXpTRHT;3256611d44bb29e496e529adbaa00e9c7afea63b8f78241ee75bc8109d84526e32d92f040affa5491b8d4e5165d3c307474256607fe10545eb7ee130dd31f3eb
 ScalableCatsForce-NeoForge-3.7.1-build-11-with-library.jar;https://modrinth.com/mod/zr0QMQMo/version/WG1FLeZM;4da264d203d786efb638a6ecab0cb4f974436a72c84c0a9cdb2cb0eec5757dac294c1435deae048d44741098e6aaedb4def508a47d2bd4d010a3441921119806
 Searchables-neoforge-1.21.1-1.0.2.jar;https://modrinth.com/mod/fuuu3xnx/version/iEE85X0w;d0824bac1900142ac9a53e68f7ec3b4c0d33d9366bbd3f1d0d93eed860e5eb6b5e6f5a215a69bfffa70bcb48573ff49b5a12bbaa96096ceac6636000d506027a
 SmartBrainLib-neoforge-1.21.1-1.16.11.jar;https://modrinth.com/mod/PuyPazRT/version/O5EpeqI3;bfc76f6fd8c388d01b80601ad1b826f6b3f5ec5ea915e5725af129561e6bc4a10890975e6f6d2a0348d842c13042dcf1a9d0a1574fba76bce60119bee76e2dc2

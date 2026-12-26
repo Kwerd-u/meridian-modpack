@@ -146,6 +146,227 @@
 		}
 		{
 			dependencies: ["41000000000017E0"]
+			id: "43D405CE8C144992"
+			rewards: [{
+				count: 2
+				id: "431FEB298703F0F0"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "434CC966AC4A487D"
+				item: { count: 1, id: "create:spout" }
+				type: "item"
+			}]
+			x: 18.9d
+			y: 3.2d
+		}
+		{
+			dependencies: ["43D405CE8C144992"]
+			id: "435E3BCEE92FD155"
+			rewards: [{
+				count: 2
+				id: "43859D9B1C27B266"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "439FE5245ECFCCAE"
+				item: { count: 1, id: "simulated:honey_glue" }
+				type: "item"
+			}]
+			x: 16.2d
+			y: 3.2d
+		}
+		{
+			dependencies: ["435E3BCEE92FD155"]
+			id: "438369B7DAB6554A"
+			rewards: [{
+				count: 2
+				id: "430618F2BF0E0217"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "434067AF48306767"
+				item: { count: 1, id: "simulated:physics_assembler" }
+				type: "item"
+			}]
+			x: 13.5d
+			y: 3.2d
+		}
+		{
+			dependencies: ["438369B7DAB6554A"]
+			id: "436C0AA0CF4E890B"
+			rewards: [{
+				count: 2
+				id: "437B2BB355E1E4E9"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4358173B7430D7FB"
+				item: { count: 1, id: "simulated:engine_assembly" }
+				type: "item"
+			}]
+			x: 10.8d
+			y: 3.2d
+		}
+		{
+			dependencies: ["436C0AA0CF4E890B"]
+			id: "43CAE58C5AA13D41"
+			rewards: [{
+				count: 2
+				id: "430D1B2AD3499254"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "43CD3D6031E17776"
+				item: { count: 1, id: "simulated:red_portable_engine" }
+				type: "item"
+			}]
+			x: 8.1d
+			y: 3.2d
+		}
+		{
+			dependencies: ["43CAE58C5AA13D41"]
+			id: "4326C9E08BC1823A"
+			rewards: [{
+				count: 2
+				id: "4349853F995272AD"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4397254FFB9A9DCB"
+				item: { count: 1, id: "aeronautics:andesite_propeller" }
+				type: "item"
+			}]
+			x: 5.4d
+			y: 3.2d
+		}
+		{
+			dependencies: ["4326C9E08BC1823A"]
+			id: "43E86F4D0AFB51C7"
+			rewards: [{
+				count: 2
+				id: "43DC6319BF453EC8"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "43D594A693C06C8D"
+				item: { count: 1, id: "aeronautics:propeller_bearing" }
+				type: "item"
+			}]
+			x: 2.7d
+			y: 3.2d
+		}
+		{
+			dependencies: ["43E86F4D0AFB51C7"]
+			id: "433310F168C8E35C"
+			rewards: [{
+				count: 2
+				id: "433CAEE5EC2CA689"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "43FA157A547094B2"
+				item: { count: 1, id: "aeronautics:adjustable_burner" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 3.2d
+		}
+		{
+			dependencies: ["433310F168C8E35C"]
+			id: "43961DD6D852706A"
+			rewards: [{
+				count: 2
+				id: "43FA52B4DFE99647"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "43956B41019CE571"
+				item: { count: 1, id: "aeronautics:white_envelope" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 6.4d
+		}
+		{
+			dependencies: ["43961DD6D852706A"]
+			id: "4349CBA720A2E8BF"
+			rewards: [{
+				count: 2
+				id: "43F1FBAA14ACAA89"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "43AB9727D99A80AC"
+				item: { count: 1, id: "simulated:throttle_lever" }
+				type: "item"
+			}]
+			x: 2.7d
+			y: 6.4d
+		}
+		{
+			dependencies: ["4349CBA720A2E8BF"]
+			id: "431106CD14C8A3FA"
+			rewards: [{
+				count: 2
+				id: "43EA108FF12D330B"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4315FDA0C030DD62"
+				item: { count: 1, id: "simulated:gyroscopic_mechanism" }
+				type: "item"
+			}]
+			x: 5.4d
+			y: 6.4d
+		}
+		{
+			dependencies: ["431106CD14C8A3FA"]
+			id: "43C9E235357CF9D0"
+			rewards: [{
+				count: 2
+				id: "4395FE0FAD27DE0F"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4304642DC9E59A59"
+				item: { count: 1, id: "aeronautics:gyroscopic_propeller_bearing" }
+				type: "item"
+			}]
+			x: 8.1d
+			y: 6.4d
+		}
+		{
+			dependencies: ["43C9E235357CF9D0"]
+			id: "43C5073B156859CD"
+			rewards: [{
+				count: 2
+				id: "43C11C76AE7DBE92"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4388559B98C48320"
+				item: { count: 1, id: "simulated:docking_connector" }
+				type: "item"
+			}]
+			x: 10.8d
+			y: 6.4d
+		}
+		{
+			dependencies: ["43C5073B156859CD"]
 			id: "41000000000013F0"
 			rewards: [{
 				count: 8
@@ -158,8 +379,8 @@
 				item: { count: 1, id: "aether:ambrosium_shard" }
 				type: "item"
 			}]
-			x: 18.9d
-			y: 3.2d
+			x: 13.5d
+			y: 6.4d
 		}
 		{
 			dependencies: ["41000000000013F0"]
@@ -176,7 +397,7 @@
 				type: "item"
 			}]
 			x: 16.2d
-			y: 3.2d
+			y: 6.4d
 		}
 		{
 			dependencies: ["42DBD8BC7F9271C6"]
@@ -192,8 +413,8 @@
 				item: { count: 1, id: "aether:zanite_gemstone" }
 				type: "item"
 			}]
-			x: 13.5d
-			y: 3.2d
+			x: 18.9d
+			y: 6.4d
 		}
 		{
 			dependencies: ["41000000000013F4"]
@@ -209,8 +430,8 @@
 				item: { count: 1, id: "meridian:lens" }
 				type: "item"
 			}]
-			x: 10.8d
-			y: 3.2d
+			x: 18.9d
+			y: 9.6d
 			size: 1.4d
 		}
 	]

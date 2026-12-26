@@ -91,20 +91,20 @@ class QA(unittest.TestCase):
         import guides
         names,lang,chapters,records,main=guides.build()
         by={q['key']:q for q in records}
-        self.assertEqual(len(records),320);self.assertEqual(len(main),186)
-        self.assertEqual(len(chapters),20);self.assertEqual(len(names),66)
+        self.assertEqual(len(records),353);self.assertEqual(len(main),199)
+        self.assertEqual(len(chapters),21);self.assertEqual(len(names),66)
         for i,k in enumerate(main):
             self.assertEqual(by[k]['deps'],[by[main[i-1]]['id']] if i else [])
         self.assertEqual(len([q for q in records if q.get('checkpoint')]),12)
         # Main chapters are production stages, not mod-isolated indexes.
         for ch in range(1,13):
             self.assertGreaterEqual(len({q['item'].split(':')[0] for q in chapters[ch]}),2)
-        self.assertEqual(verify_offline()['main_quests'],186)
+        self.assertEqual(verify_offline()['main_quests'],199)
     def test_expert_recipes_and_gates(self):
         import routes
         x=expected_contract();e=expert_recipes();proof=routes.solve()
-        self.assertEqual(len(e['overrides']),22)
-        self.assertEqual(len(x['expert_gates']),len(e['overrides']))
+        self.assertEqual(len(e['overrides']),23)
+        self.assertEqual(len(x['expert_gates']),len(e['overrides'])+1)
         self.assertEqual(x['removed_recipes'],['create:sequenced_assembly/precision_mechanism'])
         self.assertNotIn(x['removed_recipes'][0],routes.R)
         self.assertEqual(x['recipe_inputs']['meridian:precision']['type'],'create:sequenced_assembly')
@@ -138,7 +138,8 @@ class QA(unittest.TestCase):
             'xnet:controller':['ae2:logic_processor'],'modularrouters:modular_router':['ae2:logic_processor'],
             'functionalstorage:storage_controller':['ae2:logic_processor'],
             'create:mechanical_crafter':['meridian:chip'],'create:precision_mechanism':['meridian:coil','create:deployer'],
-            'meridian:lens':['industrialforegoing:plastic','ae2:logic_processor'],
+            'simulated:physics_assembler':['meridian:chip'],
+            'meridian:lens':['industrialforegoing:plastic','ae2:logic_processor','simulated:gyroscopic_mechanism'],
             'meridian:heart':['industrialforegoing:machine_frame_advanced','arseng:source_storage_cell_1k','appmek:chemical_storage_cell_1k'],
             'mekanism:pressurized_reaction_chamber':['industrialforegoing:plastic'],
             'mekanism:solar_neutron_activator':['meridian:lens']}
@@ -178,7 +179,7 @@ class QA(unittest.TestCase):
                 self.assertEqual(hits,[(key,g['item'])],(key,'new grid collision'))
     def test_contract(self):
         r=expected_contract()
-        self.assertEqual(len(r['recipes']),21);self.assertGreater(len(r['grid']),148);self.assertGreater(len(r['language']),10000)
+        self.assertEqual(len(r['recipes']),25);self.assertGreater(len(r['grid']),148);self.assertGreater(len(r['language']),10000)
     def write_fixture(self,d,lines):
         run='MeridianQA-'+'a'*32
         (d/'run-id.txt').write_text(run)

@@ -68,6 +68,7 @@
   "assets/mvs/lang/en_us.json:mvs.curseforge",
   "assets/ponder/lang/en_us.json:ponder.ponder.shared.ctrl_and",
   "assets/primalmagick/lang/en_us.json:item.primalmagick.rune_earth.tooltip",
+  "assets/simulated/lang/en_us.json:simulated.key.alt",
   "assets/sophisticatedcore/lang/en_us.json:item.sophisticatedcore.storage.tooltip.energy",
   "assets/supplementaries/lang/en_us.json:jukebox_song.supplementaries.heave_ho",
   "assets/xnet/lang/en_us.json:xnet.enum.logic.sensormode.rs"

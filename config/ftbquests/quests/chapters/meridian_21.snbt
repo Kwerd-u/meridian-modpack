@@ -1,0 +1,352 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "meridian_21"
+	group: ""
+	id: "4100000000000015"
+	images: [ ]
+	order_index: 20
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["43CAE58C5AA13D41"]
+			id: "4326050B4906A8BE"
+			rewards: [{
+				count: 2
+				id: "43F9A3A47A0CC7FF"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "43759DB272BE30B7"
+				item: { count: 1, id: "simulated:spring" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4326050B4906A8BE"]
+			id: "4375A8E95E87F227"
+			rewards: [{
+				count: 2
+				id: "4344036DAE5B18C2"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "43A946A6C08265AF"
+				item: { count: 1, id: "offroad:wheel_mount" }
+				type: "item"
+			}]
+			x: 2.7d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4375A8E95E87F227"]
+			id: "43C5C8E787E97A0C"
+			rewards: [{
+				count: 2
+				id: "43861AE86CEB8527"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4375F58B4150EDBC"
+				item: { count: 1, id: "offroad:small_tire" }
+				type: "item"
+			}]
+			x: 5.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["43C5C8E787E97A0C"]
+			id: "438E9B77FE2E324A"
+			rewards: [{
+				count: 2
+				id: "434002611175C5EA"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "43CDF49A9ABD3602"
+				item: { count: 1, id: "simulated:steering_wheel" }
+				type: "item"
+			}]
+			x: 8.1d
+			y: 0.0d
+		}
+		{
+			dependencies: ["438E9B77FE2E324A"]
+			id: "433C5F5113667AA0"
+			rewards: [{
+				count: 2
+				id: "4363A06CD363C31D"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "433ACF49A4A3312C"
+				item: { count: 1, id: "simulated:directional_gearshift" }
+				type: "item"
+			}]
+			x: 10.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["433C5F5113667AA0"]
+			id: "43F8B05158DB6DDB"
+			rewards: [{
+				count: 2
+				id: "4396AF8070588E40"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4389D34D225B7A25"
+				item: { count: 1, id: "offroad:tire" }
+				type: "item"
+			}]
+			x: 13.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["43F8B05158DB6DDB"]
+			id: "4373905EB2423997"
+			rewards: [{
+				count: 2
+				id: "43ED53EFE56E17DF"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "43897451BD4A5AC1"
+				item: { count: 1, id: "offroad:large_tire" }
+				type: "item"
+			}]
+			x: 16.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["438369B7DAB6554A"]
+			id: "4301FDA6D7D59E17"
+			rewards: [{
+				count: 2
+				id: "437C24C2EC76871A"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "43E32ECCC22A04D6"
+				item: { count: 1, id: "simulated:swivel_bearing" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 3.2d
+		}
+		{
+			dependencies: ["4301FDA6D7D59E17"]
+			id: "436141EB82409652"
+			rewards: [{
+				count: 2
+				id: "432B6EEA99A26837"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "43C05435DBB0A462"
+				item: { count: 1, id: "simulated:torsion_spring" }
+				type: "item"
+			}]
+			x: 2.7d
+			y: 3.2d
+		}
+		{
+			dependencies: ["436141EB82409652"]
+			id: "43FCD1281037546B"
+			rewards: [{
+				count: 2
+				id: "438CA8A292E5C29C"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "43F4F222934444FB"
+				item: { count: 1, id: "simulated:rope_connector" }
+				type: "item"
+			}]
+			x: 5.4d
+			y: 3.2d
+		}
+		{
+			dependencies: ["43FCD1281037546B"]
+			id: "43590DF8A6DF6170"
+			rewards: [{
+				count: 2
+				id: "436E4A4C8D9E61AC"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "431FD948963B0ADA"
+				item: { count: 1, id: "simulated:rope_coupling" }
+				type: "item"
+			}]
+			x: 8.1d
+			y: 3.2d
+		}
+		{
+			dependencies: ["43590DF8A6DF6170"]
+			id: "431A4D2488E5A248"
+			rewards: [{
+				count: 2
+				id: "4323F4B736358C14"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "43549ACF8520BFC9"
+				item: { count: 1, id: "simulated:rope_winch" }
+				type: "item"
+			}]
+			x: 10.8d
+			y: 3.2d
+		}
+		{
+			dependencies: ["4349CBA720A2E8BF"]
+			id: "437A0DCC1F87F479"
+			rewards: [{
+				count: 2
+				id: "436FB597F4351207"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "43C3FD49DCD71772"
+				item: { count: 1, id: "simulated:altitude_sensor" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 6.4d
+		}
+		{
+			dependencies: ["437A0DCC1F87F479"]
+			id: "438A80C11F81187E"
+			rewards: [{
+				count: 2
+				id: "439EA7AA1846E4D4"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4399E0D7FDAD345E"
+				item: { count: 1, id: "simulated:velocity_sensor" }
+				type: "item"
+			}]
+			x: 2.7d
+			y: 6.4d
+		}
+		{
+			dependencies: ["438A80C11F81187E"]
+			id: "4304483BD9356224"
+			rewards: [{
+				count: 2
+				id: "430B4FF4CEE5CB62"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "43E6C1673AEDBFB7"
+				item: { count: 1, id: "simulated:gimbal_sensor" }
+				type: "item"
+			}]
+			x: 5.4d
+			y: 6.4d
+		}
+		{
+			dependencies: ["4304483BD9356224"]
+			id: "43A26DF7BA67E38D"
+			rewards: [{
+				count: 2
+				id: "435C5A5BD877EFE1"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "43D3BF2806209AD3"
+				item: { count: 1, id: "simulated:analog_transmission" }
+				type: "item"
+			}]
+			x: 8.1d
+			y: 6.4d
+		}
+		{
+			dependencies: ["43A26DF7BA67E38D"]
+			id: "43FADA7852243840"
+			rewards: [{
+				count: 2
+				id: "437B0BBC766375C2"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "437F645B3C3962E9"
+				item: { count: 1, id: "simulated:navigation_table" }
+				type: "item"
+			}]
+			x: 10.8d
+			y: 6.4d
+		}
+		{
+			dependencies: ["4100000000001400"]
+			id: "4306746123CAAD95"
+			rewards: [{
+				count: 2
+				id: "436611097695439A"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4329BCCC35B54D3C"
+				item: { count: 1, id: "aeronautics:end_stone_powder" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 9.6d
+		}
+		{
+			dependencies: ["4306746123CAAD95"]
+			id: "43F95A27D5A72768"
+			rewards: [{
+				count: 2
+				id: "43415861C02D77F5"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "437389387E6659EA"
+				item: { count: 1, id: "aeronautics:levitite_blend_bucket" }
+				type: "item"
+			}]
+			x: 2.7d
+			y: 9.6d
+		}
+		{
+			dependencies: ["43F95A27D5A72768"]
+			id: "434E43489B2C2062"
+			rewards: [{
+				count: 2
+				id: "43C89D7B26424B1E"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "430212E97FD30730"
+				item: { count: 1, id: "aeronautics:levitite" }
+				type: "item"
+			}]
+			x: 5.4d
+			y: 9.6d
+		}
+	]
+}

@@ -200,6 +200,13 @@ def expected_contract(auto_only=False):
         res=d.get('result',d.get('output',d.get('results')))
         if isinstance(res,list):res=res[0]
         recipes[name]=[res['id'],res.get('count',1)];recipe_inputs[name]=d
+    # Verify the four upstream machine recipes by live codec, including random byproducts.
+    aero=json.loads((ROOT/'pack/lab/aeronautics-recipes.json').read_text(encoding='utf-8'))['recipes']
+    for name in ('simulated:filling/honey_glue','simulated:sequenced_assembly/engine_assembly','simulated:sequenced_assembly/gyroscopic_mechanism','simulated:mechanical_crafting/docking_connector'):
+        d=aero[name];res=d.get('result',d.get('results'))
+        if isinstance(res,list):res=res[0]
+        recipes[name]=[res['id'],res.get('count',1)]
+        recipe_inputs[name]={**d,'verification':'upstream_codec'}
     language=localization_contract(ROOT/'resourcepacks/Meridian-RU')
     # The previously observed routes are augmented with the reachable new quest goals.
     # This is static snapshot evidence, not proof of actual gameplay.
@@ -256,13 +263,14 @@ def expected_contract(auto_only=False):
         elif old['type']=='powah:energizing':
             gates[k]={'kind':'old_orb','item':output['id'],'inputs':[choose(x) for x in old['ingredients']]}
         else:raise ValueError('unsupported old expert gate '+k)
+    gates['meridian:lens/previous_expert']={'kind':'old_grid','item':'meridian:lens','slots':slots_for({**expert['overrides']['meridian:lens'],'ingredients':[i for i in expert['overrides']['meridian:lens']['ingredients'] if i.get('item')!='simulated:gyroscopic_mechanism']})}
     for k in ('immersiveengineering:smelting/ingot_silver3','immersiveengineering:smelting/ingot_silver_from_blasting3'):
         d=routes.R[k];result=d['result']
         processes[k]={'item':result['id'],'count':result.get('count',1),'input':d['ingredient']['item'],'input_count':1}
     return {'quests':{q['id']:q for q in quests},'recipes':recipes,'recipe_inputs':recipe_inputs,
         **language,'grid':grid,'processes':processes,'expert_gates':gates,'removed_recipes':expert['remove'],
         'unmodelled_routes':[q['key'] for q in quests if q['item'] not in solved],
-        'manual_required':not auto_only}
+        'manual_total':4,'manual_required':not auto_only}
 
 def source_commit():
     try:

@@ -2358,19 +2358,227 @@
     "track": "main"
   },
   {
+    "id": "43D405CE8C144992",
+    "key": "aero.spout",
+    "task": "434CC966AC4A487D",
+    "item": "create:spout",
+    "reward": "431FEB298703F0F0",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 9,
+    "deps": [
+      "41000000000017E0"
+    ],
+    "x": 18.9,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "435E3BCEE92FD155",
+    "key": "aero.glue",
+    "task": "439FE5245ECFCCAE",
+    "item": "simulated:honey_glue",
+    "reward": "43859D9B1C27B266",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 9,
+    "deps": [
+      "43D405CE8C144992"
+    ],
+    "x": 16.2,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "438369B7DAB6554A",
+    "key": "aero.assembler",
+    "task": "434067AF48306767",
+    "item": "simulated:physics_assembler",
+    "reward": "430618F2BF0E0217",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 9,
+    "deps": [
+      "435E3BCEE92FD155"
+    ],
+    "x": 13.5,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "436C0AA0CF4E890B",
+    "key": "aero.engine_part",
+    "task": "4358173B7430D7FB",
+    "item": "simulated:engine_assembly",
+    "reward": "437B2BB355E1E4E9",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 9,
+    "deps": [
+      "438369B7DAB6554A"
+    ],
+    "x": 10.8,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "43CAE58C5AA13D41",
+    "key": "aero.engine",
+    "task": "43CD3D6031E17776",
+    "item": "simulated:red_portable_engine",
+    "reward": "430D1B2AD3499254",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 9,
+    "deps": [
+      "436C0AA0CF4E890B"
+    ],
+    "x": 8.1,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "4326C9E08BC1823A",
+    "key": "aero.propeller",
+    "task": "4397254FFB9A9DCB",
+    "item": "aeronautics:andesite_propeller",
+    "reward": "4349853F995272AD",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 9,
+    "deps": [
+      "43CAE58C5AA13D41"
+    ],
+    "x": 5.4,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "43E86F4D0AFB51C7",
+    "key": "aero.bearing",
+    "task": "43D594A693C06C8D",
+    "item": "aeronautics:propeller_bearing",
+    "reward": "43DC6319BF453EC8",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 9,
+    "deps": [
+      "4326C9E08BC1823A"
+    ],
+    "x": 2.7,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "433310F168C8E35C",
+    "key": "aero.burner",
+    "task": "43FA157A547094B2",
+    "item": "aeronautics:adjustable_burner",
+    "reward": "433CAEE5EC2CA689",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 9,
+    "deps": [
+      "43E86F4D0AFB51C7"
+    ],
+    "x": 0.0,
+    "y": 3.2,
+    "track": "main"
+  },
+  {
+    "id": "43961DD6D852706A",
+    "key": "aero.envelope",
+    "task": "43956B41019CE571",
+    "item": "aeronautics:white_envelope",
+    "reward": "43FA52B4DFE99647",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 9,
+    "deps": [
+      "433310F168C8E35C"
+    ],
+    "x": 0.0,
+    "y": 6.4,
+    "track": "main"
+  },
+  {
+    "id": "4349CBA720A2E8BF",
+    "key": "aero.throttle",
+    "task": "43AB9727D99A80AC",
+    "item": "simulated:throttle_lever",
+    "reward": "43F1FBAA14ACAA89",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 9,
+    "deps": [
+      "43961DD6D852706A"
+    ],
+    "x": 2.7,
+    "y": 6.4,
+    "track": "main"
+  },
+  {
+    "id": "431106CD14C8A3FA",
+    "key": "aero.gyro",
+    "task": "4315FDA0C030DD62",
+    "item": "simulated:gyroscopic_mechanism",
+    "reward": "43EA108FF12D330B",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 9,
+    "deps": [
+      "4349CBA720A2E8BF"
+    ],
+    "x": 5.4,
+    "y": 6.4,
+    "track": "main"
+  },
+  {
+    "id": "43C9E235357CF9D0",
+    "key": "aero.gyro_bearing",
+    "task": "4304642DC9E59A59",
+    "item": "aeronautics:gyroscopic_propeller_bearing",
+    "reward": "4395FE0FAD27DE0F",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 9,
+    "deps": [
+      "431106CD14C8A3FA"
+    ],
+    "x": 8.1,
+    "y": 6.4,
+    "track": "main"
+  },
+  {
+    "id": "43C5073B156859CD",
+    "key": "aero.dock",
+    "task": "4388559B98C48320",
+    "item": "simulated:docking_connector",
+    "reward": "43C11C76AE7DBE92",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 9,
+    "deps": [
+      "43C9E235357CF9D0"
+    ],
+    "x": 10.8,
+    "y": 6.4,
+    "track": "main"
+  },
+  {
     "id": "41000000000013F0",
     "chapter": 9,
     "key": "sky",
     "deps": [
-      "41000000000017E0"
+      "43C5073B156859CD"
     ],
     "task": "41000000000013F1",
     "item": "aether:ambrosium_shard",
     "reward": "41000000000013F2",
     "reward_item": "minecraft:bread",
     "reward_count": 8,
-    "x": 18.9,
-    "y": 3.2,
+    "x": 13.5,
+    "y": 6.4,
     "track": "main"
   },
   {
@@ -2386,7 +2594,7 @@
     "reward_item": "minecraft:bread",
     "reward_count": 2,
     "x": 16.2,
-    "y": 3.2,
+    "y": 6.4,
     "track": "main"
   },
   {
@@ -2401,8 +2609,8 @@
     "reward": "41000000000013F6",
     "reward_item": "minecraft:golden_apple",
     "reward_count": 3,
-    "x": 13.5,
-    "y": 3.2,
+    "x": 18.9,
+    "y": 6.4,
     "track": "main"
   },
   {
@@ -2417,8 +2625,8 @@
     "reward": "41000000000013FA",
     "reward_item": "minecraft:ender_pearl",
     "reward_count": 4,
-    "x": 10.8,
-    "y": 3.2,
+    "x": 18.9,
+    "y": 9.6,
     "track": "main",
     "checkpoint": true
   },
@@ -5127,6 +5335,326 @@
     "reward_count": 2,
     "x": 2.7,
     "y": 12.8,
+    "track": "optional"
+  },
+  {
+    "id": "4326050B4906A8BE",
+    "key": "aero.spring",
+    "task": "43759DB272BE30B7",
+    "item": "simulated:spring",
+    "reward": "43F9A3A47A0CC7FF",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 21,
+    "deps": [
+      "43CAE58C5AA13D41"
+    ],
+    "x": 0.0,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "4375A8E95E87F227",
+    "key": "aero.wheel_mount",
+    "task": "43A946A6C08265AF",
+    "item": "offroad:wheel_mount",
+    "reward": "4344036DAE5B18C2",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 21,
+    "deps": [
+      "4326050B4906A8BE"
+    ],
+    "x": 2.7,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "43C5C8E787E97A0C",
+    "key": "aero.small_tire",
+    "task": "4375F58B4150EDBC",
+    "item": "offroad:small_tire",
+    "reward": "43861AE86CEB8527",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 21,
+    "deps": [
+      "4375A8E95E87F227"
+    ],
+    "x": 5.4,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "438E9B77FE2E324A",
+    "key": "aero.steering",
+    "task": "43CDF49A9ABD3602",
+    "item": "simulated:steering_wheel",
+    "reward": "434002611175C5EA",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 21,
+    "deps": [
+      "43C5C8E787E97A0C"
+    ],
+    "x": 8.1,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "433C5F5113667AA0",
+    "key": "aero.gearshift",
+    "task": "433ACF49A4A3312C",
+    "item": "simulated:directional_gearshift",
+    "reward": "4363A06CD363C31D",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 21,
+    "deps": [
+      "438E9B77FE2E324A"
+    ],
+    "x": 10.8,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "43F8B05158DB6DDB",
+    "key": "aero.tire",
+    "task": "4389D34D225B7A25",
+    "item": "offroad:tire",
+    "reward": "4396AF8070588E40",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 21,
+    "deps": [
+      "433C5F5113667AA0"
+    ],
+    "x": 13.5,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "4373905EB2423997",
+    "key": "aero.large_tire",
+    "task": "43897451BD4A5AC1",
+    "item": "offroad:large_tire",
+    "reward": "43ED53EFE56E17DF",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 21,
+    "deps": [
+      "43F8B05158DB6DDB"
+    ],
+    "x": 16.2,
+    "y": 0.0,
+    "track": "optional"
+  },
+  {
+    "id": "4301FDA6D7D59E17",
+    "key": "aero.swivel",
+    "task": "43E32ECCC22A04D6",
+    "item": "simulated:swivel_bearing",
+    "reward": "437C24C2EC76871A",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 21,
+    "deps": [
+      "438369B7DAB6554A"
+    ],
+    "x": 0.0,
+    "y": 3.2,
+    "track": "optional"
+  },
+  {
+    "id": "436141EB82409652",
+    "key": "aero.torsion",
+    "task": "43C05435DBB0A462",
+    "item": "simulated:torsion_spring",
+    "reward": "432B6EEA99A26837",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 21,
+    "deps": [
+      "4301FDA6D7D59E17"
+    ],
+    "x": 2.7,
+    "y": 3.2,
+    "track": "optional"
+  },
+  {
+    "id": "43FCD1281037546B",
+    "key": "aero.rope",
+    "task": "43F4F222934444FB",
+    "item": "simulated:rope_connector",
+    "reward": "438CA8A292E5C29C",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 21,
+    "deps": [
+      "436141EB82409652"
+    ],
+    "x": 5.4,
+    "y": 3.2,
+    "track": "optional"
+  },
+  {
+    "id": "43590DF8A6DF6170",
+    "key": "aero.coupling",
+    "task": "431FD948963B0ADA",
+    "item": "simulated:rope_coupling",
+    "reward": "436E4A4C8D9E61AC",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 21,
+    "deps": [
+      "43FCD1281037546B"
+    ],
+    "x": 8.1,
+    "y": 3.2,
+    "track": "optional"
+  },
+  {
+    "id": "431A4D2488E5A248",
+    "key": "aero.winch",
+    "task": "43549ACF8520BFC9",
+    "item": "simulated:rope_winch",
+    "reward": "4323F4B736358C14",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 21,
+    "deps": [
+      "43590DF8A6DF6170"
+    ],
+    "x": 10.8,
+    "y": 3.2,
+    "track": "optional"
+  },
+  {
+    "id": "437A0DCC1F87F479",
+    "key": "aero.altitude",
+    "task": "43C3FD49DCD71772",
+    "item": "simulated:altitude_sensor",
+    "reward": "436FB597F4351207",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 21,
+    "deps": [
+      "4349CBA720A2E8BF"
+    ],
+    "x": 0.0,
+    "y": 6.4,
+    "track": "optional"
+  },
+  {
+    "id": "438A80C11F81187E",
+    "key": "aero.velocity",
+    "task": "4399E0D7FDAD345E",
+    "item": "simulated:velocity_sensor",
+    "reward": "439EA7AA1846E4D4",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 21,
+    "deps": [
+      "437A0DCC1F87F479"
+    ],
+    "x": 2.7,
+    "y": 6.4,
+    "track": "optional"
+  },
+  {
+    "id": "4304483BD9356224",
+    "key": "aero.gimbal",
+    "task": "43E6C1673AEDBFB7",
+    "item": "simulated:gimbal_sensor",
+    "reward": "430B4FF4CEE5CB62",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 21,
+    "deps": [
+      "438A80C11F81187E"
+    ],
+    "x": 5.4,
+    "y": 6.4,
+    "track": "optional"
+  },
+  {
+    "id": "43A26DF7BA67E38D",
+    "key": "aero.analog",
+    "task": "43D3BF2806209AD3",
+    "item": "simulated:analog_transmission",
+    "reward": "435C5A5BD877EFE1",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 21,
+    "deps": [
+      "4304483BD9356224"
+    ],
+    "x": 8.1,
+    "y": 6.4,
+    "track": "optional"
+  },
+  {
+    "id": "43FADA7852243840",
+    "key": "aero.navigation",
+    "task": "437F645B3C3962E9",
+    "item": "simulated:navigation_table",
+    "reward": "437B0BBC766375C2",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 21,
+    "deps": [
+      "43A26DF7BA67E38D"
+    ],
+    "x": 10.8,
+    "y": 6.4,
+    "track": "optional"
+  },
+  {
+    "id": "4306746123CAAD95",
+    "key": "aero.end_powder",
+    "task": "4329BCCC35B54D3C",
+    "item": "aeronautics:end_stone_powder",
+    "reward": "436611097695439A",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 21,
+    "deps": [
+      "4100000000001400"
+    ],
+    "x": 0.0,
+    "y": 9.6,
+    "track": "optional"
+  },
+  {
+    "id": "43F95A27D5A72768",
+    "key": "aero.blend",
+    "task": "437389387E6659EA",
+    "item": "aeronautics:levitite_blend_bucket",
+    "reward": "43415861C02D77F5",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 21,
+    "deps": [
+      "4306746123CAAD95"
+    ],
+    "x": 2.7,
+    "y": 9.6,
+    "track": "optional"
+  },
+  {
+    "id": "434E43489B2C2062",
+    "key": "aero.levitite",
+    "task": "430212E97FD30730",
+    "item": "aeronautics:levitite",
+    "reward": "43C89D7B26424B1E",
+    "reward_item": "minecraft:bread",
+    "reward_count": 2,
+    "chapter": 21,
+    "deps": [
+      "43F95A27D5A72768"
+    ],
+    "x": 5.4,
+    "y": 9.6,
     "track": "optional"
   }
 ]
