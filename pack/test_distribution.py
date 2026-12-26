@@ -1,0 +1,95 @@
+import hashlib,json,tempfile,unittest,zipfile
+from pathlib import Path
+from unittest.mock import patch
+import distribution as d
+
+H=lambda data:hashlib.sha512(data).hexdigest()
+class DistributionTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name);self.game=self.root/'game';(self.game/'mods').mkdir(parents=True);self.stage=self.root/'stage';self.stage.mkdir();self.z=self.root/'bundle.zip'
+    def tearDown(self):self.tmp.cleanup()
+    def manifest(self,version='1.0.0',extra=None):
+        files={'mods/'+d.OWN:b'own','config/ftbquests/quests/chapters/meridian_1.snbt':version.encode(),d.SCRIPT:b'js','resourcepacks/Meridian-RU/pack.mcmeta':b'{}',**(extra or {})}
+        with zipfile.ZipFile(self.z,'w') as z:
+            for k,v in files.items():z.writestr(k,v)
+        return {'schema':1,'tag':'v'+version,'commit':'a'*40,'minecraft':'1.21.1','neoforge':'21.1.268','payload_sha512':d.sha(self.z),'files':{k:H(v) for k,v in files.items()},'mods':{d.OWN:{'source':'pack/Meridian.java','sha512':H(b'own')}},'server_mods':[d.OWN]}
+    def test_update_and_preserve(self):
+        m=self.manifest(extra={'resourcepacks/Meridian-RU/old.txt':b'old'});s=self.game/'saves/world';s.mkdir(parents=True);(s/'level.dat').write_bytes(b'world');(self.game/'options.txt').write_text('key=personal');self.assertEqual(d.update_files(self.game,m,self.stage,self.z),5);self.assertEqual(d.update_files(self.game,m,self.stage),0)
+        m=self.manifest('1.0.1');self.assertEqual(d.update_files(self.game,m,self.stage,self.z),2);self.assertFalse((self.game/'resourcepacks/Meridian-RU/old.txt').exists());self.assertEqual((s/'level.dat').read_bytes(),b'world');self.assertEqual((self.game/'options.txt').read_text(),'key=personal');self.assertEqual(d.read_state(self.game)['tag'],'v1.0.1')
+    def test_bad_zip_no_mutation(self):
+        m=self.manifest();self.z.write_bytes(b'bad');with_error=lambda:d.update_files(self.game,m,self.stage,self.z)
+        with self.assertRaises(ValueError):with_error()
+        self.assertFalse((self.game/'mods'/d.OWN).exists())
+    def test_unknown_jar(self):
+        m=self.manifest();(self.game/'mods'/'extra.jar').write_bytes(b'unknown')
+        with self.assertRaisesRegex(ValueError,'Unexpected JARs'):d.update_files(self.game,m,self.stage,self.z)
+    def test_download_failure_preserves(self):
+        m=self.manifest();d.update_files(self.game,m,self.stage,self.z);m=self.manifest('1.0.1');m['mods']['new.jar']={'sha512':H(b'new'),'source':'https://modrinth.com/mod/123/version/456'}
+        with patch.object(d,'fetch_mod',side_effect=ValueError('network')):
+            with self.assertRaises(ValueError):d.update_files(self.game,m,self.stage,self.z)
+        self.assertEqual(d.read_state(self.game)['tag'],'v1.0.0')
+    def test_private_guard(self):
+        with patch.object(d,'run',return_value=json.dumps({'nameWithOwner':d.DEFAULT_REPO,'isPrivate':False})):
+            with self.assertRaises(ValueError):d.private(d.DEFAULT_REPO)
+        with self.assertRaises(ValueError):d.private('Kwerd-u/meridian-modpack')
+    def test_unsafe(self):
+        for path in ('../saves/a','/foo','config/ftbquests/quests/../a.snbt','mods/CON.jar','x/a:stream','x/a?.jar'):
+            with self.assertRaises(ValueError):d.safe_path(path)
+    def test_rollback(self):
+        m=self.manifest();d.update_files(self.game,m,self.stage,self.z);m=self.manifest('1.0.1',extra={'resourcepacks/Meridian-RU/new.txt':b'x'});orig=d.write
+        def fail(path,data):
+            if path==self.game/'resourcepacks/Meridian-RU/new.txt':raise OSError('disk')
+            orig(path,data)
+        with patch.object(d,'write',side_effect=fail):
+            with self.assertRaises(OSError):d.update_files(self.game,m,self.stage,self.z)
+        self.assertEqual(d.read_state(self.game)['tag'],'v1.0.0');self.assertEqual((self.game/'config/ftbquests/quests/chapters/meridian_1.snbt').read_bytes(),b'1.0.0')
+    def test_server(self):
+        m=self.manifest();self.assertEqual(d.update_files(self.game,m,self.stage,self.z,'server'),3);self.assertFalse((self.game/'resourcepacks').exists())
+        m['server_mods']=None
+        with self.assertRaises(ValueError):d.update_files(self.game,m,self.stage,self.z,'server')
+    def test_lock(self):
+        p=d.lock(self.game)
+        with self.assertRaises(FileExistsError):d.lock(self.game)
+        p.rmdir()
+    def test_same_tag_mutation_and_downgrade(self):
+        m=self.manifest('1.0.1');d.update_files(self.game,m,self.stage,self.z);new=self.manifest('1.0.0')
+        with self.assertRaisesRegex(ValueError,'downgrade'):d.update_files(self.game,new,self.stage,self.z)
+        changed=self.manifest('1.0.1',extra={'resourcepacks/Meridian-RU/changed.txt':b'changed'})
+        with self.assertRaisesRegex(ValueError,'changed assets'):d.update_files(self.game,changed,self.stage,self.z)
+    def test_setup_preferences(self):
+        (self.game/'options.txt').write_text('key_key.jump:key.keyboard.space\nresourcePacks:["other"]\nlang:en_us\n');d.configure_ru(self.game);s=(self.game/'options.txt').read_text();self.assertIn('key_key.jump:key.keyboard.space',s);self.assertIn('lang:ru_ru',s);self.assertIn('"other"',s);self.assertIn('file/Meridian-RU',s)
+        data=json.loads((self.game/'config/inventoryprofilesnext/inventoryprofiles.json').read_text());self.assertFalse(data['AutoRefillSettings']['auto_refill_enable_indicator_icons']['value'])
+    def test_missing_curseforge_preflight(self):
+        m=self.manifest();m['mods']['new.jar']={'sha512':H(b'x'),'source':'https://www.curseforge.com/minecraft/mc-mods/foo/files/123'}
+        with patch.object(d,'fetch_mod') as fetch:
+            with self.assertRaisesRegex(ValueError,'CurseForge'):d.update_files(self.game,m,self.stage,self.z)
+            fetch.assert_not_called();self.assertFalse((self.game/'mods'/d.OWN).exists())
+    def test_prelaunch_update_entry_point(self):
+        m=self.manifest();calls=[]
+        def fake(*args):
+            calls.append(args)
+            if args[:2]==('gh','repo'):return json.dumps({'nameWithOwner':d.DEFAULT_REPO,'isPrivate':True})
+            if args[:3]==('gh','release','view'):return json.dumps({'tagName':m['tag'],'isDraft':False,'isPrerelease':False})
+            if args[:3]==('gh','release','download'):
+                self.assertEqual(args[3],m['tag']);path=Path(args[-1])/args[args.index('--pattern')+1]
+                if path.name==d.META:path.write_text(json.dumps(m))
+                else:path.write_bytes(self.z.read_bytes())
+                return ''
+            raise AssertionError(args)
+        with patch.object(d,'run',side_effect=fake):d.update(self.game,d.DEFAULT_REPO);d.update(self.game,d.DEFAULT_REPO)
+        self.assertEqual(sum(d.PAYLOAD in a for a in calls),1);self.assertEqual(d.read_state(self.game)['tag'],m['tag'])
+    def test_build_only_managed_payload(self):
+        root=self.root/'source';root.mkdir();(root/'pack').mkdir();(root/'resourcepacks/Meridian-RU').mkdir(parents=True);(root/'resourcepacks/Meridian-RU/pack.mcmeta').write_text('{}');(root/'config/ftbquests/quests').mkdir(parents=True);(root/'config/ftbquests/quests/data.snbt').write_text('{}');(root/'saves').mkdir();(root/'saves/private.dat').write_bytes(b'private');(self.game/'mods'/d.OWN).write_bytes(b'own');(self.game/'mods'/'third.jar').write_bytes(b'third');(root/'pack/mods.csv').write_text('Файл;Источник;SHA-512\n'+d.OWN+';pack/Meridian.java;'+H(b'own')+'\nthird.jar;https://modrinth.com/mod/123/version/456;'+H(b'third')+'\n',encoding='utf-8-sig')
+        def git(*args):
+            if 'status' in args:return ''
+            if 'rev-parse' in args:return 'a'*40
+            if 'ls-files' in args:return 'resourcepacks/Meridian-RU/pack.mcmeta\x00config/ftbquests/quests/data.snbt\x00'
+            raise AssertionError(args)
+        out=self.root/'out'
+        with patch.object(d,'ROOT',root),patch.object(d,'run',side_effect=git),patch('qa.verify_offline'),patch('qa.recipe_fixes',return_value={}),patch('qa.expert_recipes',return_value={'remove':[]}):d.build(self.game,out,'v1.0.0')
+        with zipfile.ZipFile(out/d.PAYLOAD) as z:self.assertEqual(set(z.namelist()),{'resourcepacks/Meridian-RU/pack.mcmeta','config/ftbquests/quests/data.snbt',d.SCRIPT,'mods/'+d.OWN})
+        m=json.loads((out/d.META).read_bytes());self.assertEqual(m['mods']['third.jar']['sha512'],H(b'third'))
+    def test_profile_version(self):
+        instance=self.root/'instance';instance.mkdir();path=instance/'mmc-pack.json';path.write_text(json.dumps({'components':[{'uid':'net.minecraft','version':'1.21.1'},{'uid':'net.neoforged','version':'21.1.268'}]}));d.profile_version(instance)
+        path.write_text(json.dumps({'components':[{'uid':'net.minecraft','version':'1.21.1'}]}))
+        with self.assertRaises(ValueError):d.profile_version(instance)

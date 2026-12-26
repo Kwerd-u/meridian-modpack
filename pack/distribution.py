@@ -1,0 +1,311 @@
+"""Private Meridian releases. Requires Python 3.10+ and each player's own gh login.
+No shared token, no arbitrary code from a downloaded manifest, no world writes.
+"""
+import argparse, csv, hashlib, json, os, re, shutil, subprocess, sys, tempfile, urllib.request, uuid, zipfile
+from pathlib import Path, PurePosixPath
+
+ROOT=Path(__file__).resolve().parents[1]
+DEFAULT_REPO='Kwerd-u/meridian-distribution'
+TAG=re.compile(r'v\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?\Z')
+SHA=re.compile(r'[0-9a-f]{128}\Z')
+MODRINTH=re.compile(r'https://modrinth\.com/mod/([A-Za-z0-9]+)/version/([A-Za-z0-9]+)\Z')
+CURSE=re.compile(r'https://www\.curseforge\.com/minecraft/mc-mods/[a-zA-Z0-9_-]+/files/\d+\Z')
+META='meridian-release.json'; PAYLOAD='meridian-managed.zip'
+SCRIPT='kubejs/server_scripts/meridian_recipe_conflicts.js'
+OWN='meridian-1.0.0.jar'
+STATE='.meridian-updater/state.json'
+
+def sha(path):
+    with path.open('rb') as f:
+        h=hashlib.sha512()
+        for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+    return h.hexdigest()
+
+def safe_path(name):
+    if not isinstance(name,str) or not name or '\\' in name or any(c in name for c in ':<>|?*\"') or any(ord(c)<32 for c in name) or name.startswith('/') or any(p in ('','.','..') or p.endswith((' ','.')) for p in name.split('/')):
+        raise ValueError('Unsafe path in release')
+    if any(re.match(r'(?i)^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)',p) for p in name.split('/')):raise ValueError('Reserved Windows path')
+    return PurePosixPath(name)
+
+def managed(name):
+    safe_path(name)
+    return (name.startswith('config/ftbquests/quests/') and name.endswith('.snbt')) or name.startswith('resourcepacks/Meridian-RU/') or name==SCRIPT or name=='mods/'+OWN
+
+def dest(game,name):
+    rel=safe_path(name); target=game.joinpath(*rel.parts)
+    for p in (target,*target.parents):
+        if p==game:break
+        if p.is_symlink() or (hasattr(p,'is_junction') and p.is_junction()):raise ValueError('Linked path: '+name)
+    if not target.resolve().is_relative_to(game.resolve()):raise ValueError('Outside instance')
+    return target
+
+def write(path,data):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent,delete=False) as f:
+        tmp=Path(f.name);f.write(data);f.flush();os.fsync(f.fileno())
+    try:os.replace(tmp,path)
+    finally:tmp.unlink(missing_ok=True)
+
+def run(*args):
+    return subprocess.check_output(list(args),encoding='utf-8',errors='strict',stderr=subprocess.PIPE,timeout=300).strip()
+
+def private(repo):
+    if not re.fullmatch(r'[A-Za-z0-9-]+/[A-Za-z0-9_.-]+',repo) or repo.lower()=='kwerd-u/meridian-modpack':raise ValueError('Use the separate private distribution repository')
+    data=json.loads(run('gh','repo','view',repo,'--json','nameWithOwner,isPrivate'))
+    if data.get('nameWithOwner','').lower()!=repo.lower() or data.get('isPrivate') is not True:raise ValueError('Distribution repository must be private')
+
+def mods_csv(path):
+    out={}
+    with path.open(encoding='utf-8-sig',newline='') as f:
+        for row in csv.DictReader(f,delimiter=';'):
+            name,url,digest=(row[k] for k in ('Файл','Источник','SHA-512'))
+            if not name.endswith('.jar') or len(safe_path(name).parts)!=1 or not SHA.fullmatch(digest) or name.casefold() in (k.casefold() for k in out):raise ValueError('Invalid mod row: '+name)
+            if not (MODRINTH.fullmatch(url) or CURSE.fullmatch(url) or name==OWN and url=='pack/Meridian.java'):raise ValueError('Unsupported source: '+name)
+            out[name]={'sha512':digest,'source':url}
+    if OWN not in out:raise ValueError('Missing Meridian mod')
+    return out
+
+def validate(m):
+    if m.get('schema')!=1 or not TAG.fullmatch(m.get('tag','')) or not re.fullmatch('[0-9a-f]{40}',m.get('commit','')) or m.get('minecraft')!='1.21.1' or m.get('neoforge')!='21.1.268' or not SHA.fullmatch(m.get('payload_sha512','')):raise ValueError('Invalid release manifest/version')
+    files=m.get('files');mods=m.get('mods')
+    if not isinstance(files,dict) or not isinstance(mods,dict) or not files or not mods:raise ValueError('Empty manifest')
+    seen=set()
+    for name,h in files.items():
+        if not managed(name) or not SHA.fullmatch(h) or name.casefold() in seen:raise ValueError('Invalid managed file: '+name)
+        seen.add(name.casefold())
+    seen=set()
+    for name,entry in mods.items():
+        if len(safe_path(name).parts)!=1 or not name.endswith('.jar') or name.casefold() in seen or not isinstance(entry,dict) or not SHA.fullmatch(entry.get('sha512','')):raise ValueError('Invalid mod: '+name)
+        seen.add(name.casefold());url=entry.get('source','')
+        if not (MODRINTH.fullmatch(url) or CURSE.fullmatch(url) or name==OWN and url=='pack/Meridian.java'):raise ValueError('Invalid source')
+    ss=m.get('server_mods')
+    if ss is not None and (not isinstance(ss,list) or len(ss)!=len(set(ss)) or OWN not in ss or not set(ss)<=set(mods)):raise ValueError('Invalid dedicated server subset')
+    if files.get('mods/'+OWN)!=mods.get(OWN,{}).get('sha512') or SCRIPT not in files:raise ValueError('Incomplete Meridian payload')
+    return m
+
+def build(game,out,tag,server=None):
+    from qa import verify_offline,render_recipe_fixes,recipe_fixes,expert_recipes
+    if not TAG.fullmatch(tag):raise ValueError('Expected vMAJOR.MINOR.PATCH')
+    stable_version(tag)
+    verify_offline()
+    if run('git','-C',str(ROOT),'status','--porcelain','--untracked-files=no'):raise ValueError('Release requires a clean tracked checkout')
+    commit=run('git','-C',str(ROOT),'rev-parse','HEAD')
+    mods=mods_csv(ROOT/'pack/mods.csv');actual={p.name for p in (game/'mods').glob('*.jar')}
+    if actual!=set(mods):raise ValueError('Installed mods differ from lockfile; close/disarm QA and reconcile JARs')
+    for name,row in mods.items():
+        if sha(game/'mods'/name)!=row['sha512']:raise ValueError('Mod SHA-512 mismatch: '+name)
+    server_mods=None
+    if server is not None:
+        server_mods=sorted(p.name for p in (server/'mods').glob('*.jar'))
+        if not server_mods or OWN not in server_mods or any(n not in mods or sha(server/'mods'/n)!=mods[n]['sha512'] for n in server_mods):raise ValueError('Dedicated server subset must match the pinned client mods')
+    tracked=[n for n in run('git','-C',str(ROOT),'ls-files','-z','config/ftbquests/quests','resourcepacks/Meridian-RU').split('\0') if n]
+    if not tracked or 'resourcepacks/Meridian-RU/pack.mcmeta' not in tracked:raise ValueError('Full resource pack checkout required')
+    files={name:(ROOT/name).read_bytes() for name in tracked if managed(name)}
+    files[SCRIPT]=render_recipe_fixes(recipe_fixes(),expert_recipes()['remove']).encode()
+    files['mods/'+OWN]=(game/'mods'/OWN).read_bytes()
+    out.mkdir(parents=True,exist_ok=False)
+    with zipfile.ZipFile(out/PAYLOAD,'w',zipfile.ZIP_DEFLATED) as z:
+        for name,data in sorted(files.items()):z.writestr(name,data)
+    m=validate({'schema':1,'tag':tag,'commit':commit,'minecraft':'1.21.1','neoforge':'21.1.268','payload_sha512':sha(out/PAYLOAD),'files':{k:hashlib.sha512(v).hexdigest() for k,v in files.items()},'mods':mods,'server_mods':server_mods})
+    write(out/META,json.dumps(m,indent=2,ensure_ascii=False).encode())
+    # The bootstrap is handed only to invited users; it never includes secrets.
+    with zipfile.ZipFile(out/'meridian-bootstrap.zip','w',zipfile.ZIP_DEFLATED) as z:
+        z.write(Path(__file__),'distribution.py')
+        z.writestr('install.cmd','@echo off\r\npy -3 "%~dp0distribution.py" setup %*\r\n')
+        z.writestr('README.txt','Install Python 3.10+ and GitHub CLI. Accept the private repository invitation and run gh auth login. Start install.cmd --instance "path to MultiMC instance".\r\n')
+    print('Release prepared:',tag,commit,len(files),'managed files;',len(mods),'pinned mods')
+
+def extract(payload,m,stage):
+    if sha(payload)!=m['payload_sha512']:raise ValueError('Release ZIP checksum mismatch')
+    with zipfile.ZipFile(payload) as z:
+        names=z.namelist()
+        if len(names)!=len(set(names)) or set(names)!=set(m['files']):raise ValueError('Unexpected ZIP entries')
+        if sum(x.file_size for x in z.infolist())>300*1024*1024:raise ValueError('Release too large')
+        for name,h in m['files'].items():
+            data=z.read(name)
+            if hashlib.sha512(data).hexdigest()!=h:raise ValueError('Payload file hash mismatch: '+name)
+            write(dest(stage,name),data)
+
+def download(url,path):
+    # Only public official Modrinth endpoints; never forward GitHub credentials.
+    req=urllib.request.Request(url,headers={'User-Agent':'Meridian-Distribution/1.0'})
+    with urllib.request.urlopen(req,timeout=60) as response, path.open('wb') as f:
+        if not response.url.startswith('https://'):raise ValueError('Insecure download redirect')
+        total=0
+        while data:=response.read(1024*1024):
+            total+=len(data)
+            if total>300*1024*1024:raise ValueError('Mod too large')
+            f.write(data)
+
+def fetch_mod(name,row,path):
+    match=MODRINTH.fullmatch(row['source'])
+    if not match:raise ValueError('Install this exact approved CurseForge file first: '+name+' '+row['source'])
+    u='https://api.modrinth.com/v2/version/'+match[2]
+    with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Meridian-Distribution/1.0'}),timeout=30) as f:r=json.load(f)
+    files=[f for f in r['files'] if f.get('hashes',{}).get('sha512')==row['sha512'] and f.get('filename')==name]
+    if r.get('project_id')!=match[1] or len(files)!=1 or not files[0]['url'].startswith('https://cdn.modrinth.com/'):raise ValueError('Official mod metadata mismatch: '+name)
+    path.parent.mkdir(parents=True,exist_ok=True);download(files[0]['url'],path)
+    if sha(path)!=row['sha512']:raise ValueError('Downloaded mod checksum mismatch: '+name)
+
+def stable_version(tag):
+    if '-' in tag:raise ValueError('Pre-release tags are not supported in the stable channel')
+    return tuple(map(int,tag[1:].split('.')))
+
+def read_state(game):
+    p=dest(game,STATE)
+    if not p.exists():return None
+    return validate(json.loads(p.read_bytes()))
+
+def update_files(game,m,stage,payload=None,side='client'):
+    validate(m);old=read_state(game)
+    version=stable_version(m['tag'])
+    if old and (version<stable_version(old['tag']) or version==stable_version(old['tag']) and old!=m):raise ValueError('Refusing downgrade or changed assets under an already installed release tag');
+    if (game/'.meridian-qa'/'active.json').exists() or (game/'mods/meridianprobe-1.0.0.jar').exists():raise ValueError('Disarm QA with game closed before updating')
+    def selected(manifest):
+        if side=='server' and not manifest.get('server_mods'):raise ValueError('Release has no verified dedicated-server mod subset')
+        mods=manifest['mods'] if side=='client' else {k:manifest['mods'][k] for k in manifest['server_mods']}
+        return {**{k:v for k,v in manifest['files'].items() if side=='client' or not k.startswith('resourcepacks/')},**{'mods/'+k:v['sha512'] for k,v in mods.items()}}
+    expected=selected(m)
+    previous={} if old is None else selected(old)
+    obsolete={k for k in previous if k not in expected}
+    actual={p.name for p in (game/'mods').glob('*.jar')}
+    unknown=actual-{Path(k).name for k in expected if k.startswith('mods/')}-{Path(k).name for k in obsolete if k.startswith('mods/')}
+    if unknown:raise ValueError('Unexpected JARs; no files changed: '+', '.join(sorted(unknown)))
+    for name in obsolete:
+        p=dest(game,name)
+        if p.exists() and sha(p)!=previous[name]:raise ValueError('Locally edited obsolete file: '+name)
+    changed={k:h for k,h in expected.items() if not (p:=dest(game,k)).is_file() or sha(p)!=h}
+    manual=[m['mods'][Path(k).name]['source']+' ('+Path(k).name+')' for k in changed if k.startswith('mods/') and k not in m['files'] and CURSE.fullmatch(m['mods'][Path(k).name]['source'])]
+    if manual:raise ValueError('Install exact CurseForge files before updating:\n'+'\n'.join(manual))
+    if not changed and not obsolete:
+        if old!=m:write(dest(game,STATE),json.dumps(m).encode())
+        return 0
+    if any(k in m['files'] for k in changed):
+        if payload is None:raise ValueError('Managed payload required')
+        extract(payload,m,stage)
+    for name,h in changed.items():
+        if name not in m['files']:fetch_mod(Path(name).name,m['mods'][Path(name).name],dest(stage,name))
+        if sha(dest(stage,name))!=h:raise ValueError('Staged checksum mismatch')
+    # No live files changed until EVERY requested file is staged and verified.
+    backup=game/'.meridian-updater'/'backups'/uuid.uuid4().hex;backed=[];written=[]
+    try:
+        for name in sorted(set(changed)|obsolete):
+            p=dest(game,name)
+            if p.exists():
+                b=dest(backup,name);b.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,b);backed.append(name)
+        for name in sorted(changed):
+            p=dest(game,name);write(p,dest(stage,name).read_bytes());written.append(name)
+        for name in sorted(obsolete):
+            p=dest(game,name)
+            if p.exists():p.unlink();written.append(name)
+        write(dest(game,STATE),json.dumps(m).encode())
+    except BaseException:
+        for name in reversed(written):
+            p=dest(game,name)
+            if name in backed:write(p,dest(backup,name).read_bytes())
+            else:p.unlink(missing_ok=True)
+        raise
+    return len(changed)+len(obsolete)
+
+def lock(game):
+    # Exclusive directory also survives a crashed updater; never clear another running updater.
+    path=dest(game,'.meridian-updater/lock');path.parent.mkdir(parents=True,exist_ok=True)
+    path.mkdir();return path
+
+def update(game,repo,side='client'):
+    private(repo);l=lock(game)
+    try:
+        with tempfile.TemporaryDirectory(dir=l.parent) as tmp:
+            t=Path(tmp);release=json.loads(run('gh','release','view','--repo',repo,'--json','tagName,isDraft,isPrerelease'))
+            tag=release.get('tagName','')
+            if not TAG.fullmatch(tag) or release.get('isDraft') is not False or release.get('isPrerelease') is not False:raise ValueError('Latest release is not a stable version')
+            stable_version(tag)
+            run('gh','release','download',tag,'--repo',repo,'--pattern',META,'--dir',str(t))
+            m=validate(json.loads((t/META).read_bytes()))
+            if m['tag']!=tag:raise ValueError('Manifest tag mismatch')
+            # Pin the archive to the tag read in the manifest, not moving latest.
+            if any((side=='client' or not k.startswith('resourcepacks/')) and (not (p:=dest(game,k)).is_file() or sha(p)!=h) for k,h in m['files'].items()):
+                run('gh','release','download',m['tag'],'--repo',repo,'--pattern',PAYLOAD,'--dir',str(t))
+            n=update_files(game,m,t/'stage',t/PAYLOAD if (t/PAYLOAD).exists() else None,side)
+            print('Meridian',m['tag'],'updated files:',n)
+    finally:l.rmdir()
+
+def profile_version(instance):
+    p=instance/'mmc-pack.json'
+    components=json.loads(p.read_bytes()).get('components',[])
+    if not any(c.get('uid')=='net.minecraft' and c.get('version')=='1.21.1' for c in components) or not any(str(c.get('uid','')).startswith('net.neoforged') and c.get('version')=='21.1.268' for c in components):raise ValueError('Install Minecraft 1.21.1 + NeoForge 21.1.268 in the profile first')
+
+def configure_ru(game):
+    # Only the pack-related keys, once at setup. Do not copy the owner's options.txt.
+    options=dest(game,'options.txt');ipn=dest(game,'config/inventoryprofilesnext/inventoryprofiles.json')
+    lines=options.read_text(encoding='utf-8-sig').splitlines() if options.exists() else []
+    old=next((x.split(':',1)[1] for x in lines if x.startswith('resourcePacks:')),'[]');packs=json.loads(old)
+    if not isinstance(packs,list) or not all(isinstance(x,str) for x in packs):raise ValueError('Malformed resourcePacks in options.txt')
+    builtins=['vanilla','mod_resources','moonlight:merged_pack'];packs=builtins+[p for p in packs if p not in (*builtins,'file/Meridian-RU')]+['file/Meridian-RU']
+    def replace(key,value):
+        for i,line in enumerate(lines):
+            if line.startswith(key+':'):lines[i]=key+':'+value;return
+        lines.append(key+':'+value)
+    replace('lang','ru_ru');replace('resourcePacks',json.dumps(packs,ensure_ascii=False,separators=(',',':')))
+    config=json.loads(ipn.read_bytes()) if ipn.exists() else {}
+    if not isinstance(config,dict):raise ValueError('Invalid IPN configuration')
+    auto=config.setdefault('AutoRefillSettings',{})
+    if not isinstance(auto,dict):raise ValueError('Invalid IPN AutoRefillSettings')
+    for key in ('auto_refill_enable_indicator_icons','auto_refill_enable_horbar_indicator_icons'):
+        val=auto.get(key,{})
+        if isinstance(val,bool):val={}
+        if not isinstance(val,dict):raise ValueError('Invalid IPN setting: '+key)
+        auto[key]={**val,'value':False}
+    backup=game/'.meridian-updater'/'backups'/uuid.uuid4().hex;written=[];old={p:p.read_bytes() if p.exists() else None for p in (options,ipn)}
+    try:
+        for p,data in old.items():
+            if data is not None:write(dest(backup,p.relative_to(game).as_posix()),data)
+        for p,data in ((options,('\n'.join(lines)+'\n').encode()),(ipn,json.dumps(config,ensure_ascii=False,indent=2).encode())):write(p,data);written.append(p)
+    except BaseException:
+        for p in reversed(written):
+            if old[p] is None:p.unlink(missing_ok=True)
+            else:write(p,old[p])
+        raise
+
+def setup(instance,repo):
+    private(repo);instance=instance.resolve();game=instance/'.minecraft'
+    if not game.is_dir():game=instance/'minecraft'
+    if not game.is_dir() or not (instance/'instance.cfg').is_file():raise ValueError('Select the MultiMC/Prism instance folder (instance.cfg)')
+    profile_version(instance)
+    installer=dest(game,'.meridian-updater/distribution.py')
+    update(game,repo)
+    configure_ru(game)
+    write(installer,Path(__file__).read_bytes())
+    # One-time activation: don't overwrite any existing launcher commands or keybindings.
+    command='"'+str(Path(sys.executable).resolve()).replace('\\','/')+'" "'+str(installer).replace('\\','/')+'" update --repo '+repo
+    print('In MultiMC/Prism Instance Settings > Custom Commands > Pre-launch command, paste:')
+    print(command)
+    print('Russian language, Meridian-RU and disabled IPN arrows configured; other settings retained.')
+
+def publish(directory,repo):
+    private(repo);m=validate(json.loads((directory/META).read_bytes()))
+    with tempfile.TemporaryDirectory() as t:extract(directory/PAYLOAD,m,Path(t))
+    tag=m['tag'];run('gh','release','create',tag,str(directory/META),str(directory/PAYLOAD),str(directory/'meridian-bootstrap.zip'),'--repo',repo,'--draft','--title','Meridian '+tag,'--notes','Source commit: '+m['commit'])
+    print('Private draft created; inspect then publish with: gh release edit '+tag+' --repo '+repo+' --draft=false --latest')
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['build','publish','setup','update']);p.add_argument('--repo',default=DEFAULT_REPO);p.add_argument('--instance',type=Path);p.add_argument('--tag');p.add_argument('--server-instance',type=Path);p.add_argument('--side',choices=['client','server'],default='client');p.add_argument('--out',type=Path);a=p.parse_args()
+    if a.action=='build':
+        from qa import locate,default_instance
+        if not a.tag or not a.out:raise ValueError('build requires --tag and --out')
+        build(locate(a.instance or default_instance()),a.out.resolve(),a.tag,a.server_instance.resolve() if a.server_instance else None)
+    elif a.action=='publish':
+        if not a.out:raise ValueError('publish requires --out')
+        publish(a.out.resolve(),a.repo)
+    elif a.action=='setup':
+        if not a.instance:raise ValueError('setup requires --instance <launcher instance folder>')
+        setup(a.instance,a.repo)
+    else:
+        path=a.instance or os.environ.get('INST_MC_DIR')
+        if not path:raise ValueError('Launch via configured profile or specify --instance <.minecraft>')
+        update(Path(path).resolve(),a.repo,a.side)
+
+if __name__=='__main__':
+    try:main()
+    except (ValueError,OSError,RuntimeError,subprocess.SubprocessError) as e:
+        print('Meridian NOT UPDATED:',str(e) if not isinstance(e,subprocess.SubprocessError) else 'gh/git failed; check your authorization or network',file=sys.stderr);sys.exit(1)
