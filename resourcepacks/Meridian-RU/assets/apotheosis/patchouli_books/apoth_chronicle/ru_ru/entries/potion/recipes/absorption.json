@@ -1,0 +1,19 @@
+{
+  "name": "Поглощение",
+  "icon": "minecraft:textures/mob_effect/absorption.png",
+  "category": "apotheosis:potion/recipes",
+  "flag": "apotheosis:potion",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Поглощение$() Это интересный эффект.$(p)Каждый уровень дает 2 дополнительных временных сердца.$(p)Однако, эти сердца не освежаются в течение всего периода, поэтому $(l:apotheosis:potion/charms/charm)Очарование в питчинге$() Предпочтительнее."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Рецепт пивоварения",
+      "item": "minecraft:golden_apple",
+      "text": "Это зелье может быть изготовлено с неловким питоном и золотым яблоком.$(p)Он может быть расширен, усилен или превращен в плесневое зелье с обычными ингредиентами."
+    }
+  ]
+}

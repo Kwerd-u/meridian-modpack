@@ -1,0 +1,17 @@
+{
+  "name": "Кровать гидропоники",
+  "icon": "industrialforegoing:hydroponic_bed",
+  "category": "industrialforegoing:agriculture_husbandry",
+  "sortnum": 16,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Эта машина в сочетании с мощностью и $(6)вода$() или $(6)лава$() Для чистых культур это немного ускорит рост урожая. $(br2)Предоставляя очень небольшие суммы $(l:resource_production/ether_gas)Эфир$() Посевы будут расти намного быстрее, и они будут пересажены автоматически."
+    },
+    {
+      "type": "crafting",
+      "recipe": "industrialforegoing:hydroponic_bed"
+    }
+  ]
+}

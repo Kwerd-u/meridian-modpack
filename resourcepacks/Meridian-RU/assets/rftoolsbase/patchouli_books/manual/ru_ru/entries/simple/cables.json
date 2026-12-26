@@ -1,0 +1,31 @@
+{
+  "name": "кабели",
+  "icon": "xnet:netcable_red",
+  "category": "rftoolsbase:category_xnet_simple",
+  "extra_recipe_mappings": {
+    "xnet:netcable_red": 0,
+    "xnet:netcable_green": 0,
+    "xnet:netcable_blue": 0,
+    "xnet:netcable_yellow": 0,
+    "xnet:netcable_routing": 1
+  },
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Цветные кабели образуют локальные сети.Красные, зеленые, синие и желтые кабели не соединяются друг с другом, даже если расположены рядом друг с другом."
+    },
+    {
+      "type": "text",
+      "text": "У кабеля маршрутизации есть белая полоса. Используйте его между маршрутизаторами для соединения маршрутизаторов и беспроводных маршрутизаторов. Для локальной сети контроллера используйте цветной сетевой кабель и соответствующие соединители."
+    },
+    {
+      "type": "crafting",
+      "recipe": "xnet:netcable_red"
+    },
+    {
+      "type": "crafting",
+      "recipe": "xnet:netcable_routing"
+    }
+  ]
+}

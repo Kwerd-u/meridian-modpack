@@ -1,0 +1,17 @@
+{
+  "name": "Устойчивое положение",
+  "icon": "minecraft:enchanted_book",
+  "category": "apotheosis:enchanting/enchantments",
+  "flag": "apotheosis:enchanting",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Устойчивое положение$() Очарование для ботинок.$(p)Это приводит к тому, что штраф за превышение скорости полета отменяется.$(p)Это включает в себя все наказания за то, что не стоит на земле."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "В сочетании с $(9)Aqua Affinity$()Вы можете иметь полную скорость при плавании."
+    }
+  ]
+}

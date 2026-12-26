@@ -1,0 +1,17 @@
+{
+  "name": "Бесконечный трезубец",
+  "icon": "industrialforegoing:infinity_trident",
+  "category": "industrialforegoing:tools",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Трезубец Бесконечности — это инструмент, который позволяет высвободить истинную силу Трезубца. Увеличение уровня даст вам доступ к различным уровням. $(6)верность$(), $(6)Риптид$() и $(6)ченнелинг$(). $(br2)Каналирование и повреждение удара будут применяться в аоэ."
+    },
+    {
+      "type": "industrialforegoing:dissolution",
+      "recipe": "industrialforegoing:dissolution_chamber/infinity_trident"
+    }
+  ]
+}

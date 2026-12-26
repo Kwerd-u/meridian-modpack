@@ -1,0 +1,17 @@
+{
+  "name": "Обсуждение Attack Knockback",
+  "icon": "minecraft:piston",
+  "category": "apotheosis:adventure/attributes",
+  "flag": "apotheosis:adventure",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Обсуждение Attack Knockback$() Как далеко вы отбрасываете врагов, когда нападаете на них.$(p)Каждая точка будет заставлять врагов наносить удары на расстоянии полублока.$(p)Оружие Мели может обеспечить этот статус."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Очарование Knockback обеспечивает бонус, эквивалентный этому статусу, но оно не учитывается в максимальную величину."
+    }
+  ]
+}

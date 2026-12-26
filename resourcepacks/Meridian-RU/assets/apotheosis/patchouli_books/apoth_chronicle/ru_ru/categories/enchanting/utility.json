@@ -1,0 +1,7 @@
+{
+  "name": "Полезные предметы",
+  "description": "В этом разделе подробно описаны все случайные инструменты, используемые для облегчения очарования.",
+  "icon": "apothic_enchanting:library",
+  "flag": "apotheosis:enchanting",
+  "parent": "apotheosis:enchanting/enchanting"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Рыболов",
+  "icon": "industrialforegoing:marine_fisher",
+  "category": "industrialforegoing:resource_production",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Лучший друг для кошки <3$(br2)Когда над ним установлена $(6)водоем$() По крайней мере, $(6)3x3$() и $(6)1$() Блокировать глубоко, это начнется. $(6)рыбалка$() и положить рыбу (а может быть, и что-нибудь еще?) во внутренний инвентарь, за счет $(6)5000$()РЧ за операцию."
+    },
+    {
+      "type": "crafting",
+      "recipe": "industrialforegoing:marine_fisher"
+    }
+  ]
+}

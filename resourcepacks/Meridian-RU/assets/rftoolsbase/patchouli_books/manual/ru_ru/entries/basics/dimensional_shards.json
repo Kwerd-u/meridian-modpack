@@ -1,0 +1,62 @@
+{
+  "name": "3.2.1.1 Опорные заслонки",
+  "icon": "rftoolsbase:dimensionalshard",
+  "category": "rftoolsbase:category_basics",
+  "extra_recipe_mappings": {
+    "rftoolsbase:dimensionalshard": 0,
+    "rftoolsbase:dimensionalshard_overworld": 0,
+    "rftoolsbase:dimensionalshard_nether": 0,
+    "rftoolsbase:dimensionalshard_end": 0
+  },
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(item)Размерное осколочное рудо$() могут быть найдены под землей в небольших кластерах в различных измерениях. $(thing)Удача$(), и капли $(item)3.2.1.1 Опорные заслонки$() Когда сломано. $(br2)Они используются в нескольких более сложных рецептах, а также могут быть использованы для $(l:rftoolsbase:machines/infusing)наполнить машины$()."
+    },
+    {
+      "type": "image",
+      "images": [
+        "rftoolsbase:textures/manual/image_ore.png"
+      ],
+      "text": "Некоторое измерение твердой руды под землей в Загробном мире."
+    },
+    {
+      "type": "crafting",
+      "recipe": "rftoolsbase:infused_diamond",
+      "recipe2": "rftoolsbase:infused_enderpearl"
+    },
+    {
+      "type": "text",
+      "flag": "mod:rftoolsdim",
+      "text": "$(item)3.2.1.1 Опорные заслонки$() Также может быть использована для создания разнообразных $(item)Декоративные блоки$()."
+    },
+    {
+      "type": "text",
+      "flag": "!mod:rftoolsdim",
+      "text": "Если бы у вас были размеры RFTools, вы могли бы сделать несколько довольно классных декоративных блоков, но вы не можете, ох, хорошо :"
+    },
+    {
+      "type": "crafting",
+      "flag": "mod:rftoolsdim",
+      "recipe": "rftoolsdim:dimensional_blank_block",
+      "recipe2": "rftoolsdim:dimensional_block"
+    },
+    {
+      "type": "crafting",
+      "flag": "mod:rftoolsdim",
+      "recipe": "rftoolsdim:dimensional_small_blocks",
+      "recipe2": "rftoolsdim:dimensional_cross_block"
+    },
+    {
+      "type": "crafting",
+      "flag": "mod:rftoolsdim",
+      "recipe": "rftoolsdim:dimensional_pattern1_block",
+      "recipe2": "rftoolsdim:dimensional_pattern2_block"
+    },
+    {
+      "type": "crafting",
+      "flag": "mod:rftoolsdim",
+      "recipe": "rftoolsdim:dimensional_cross2_block"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Атрибуты",
+  "description": "Помимо ванильных свойств, $(9)Апофические атрибуты$() Добавляет много новых.$(p)В этом разделе подробно описаны атрибуты, которые вы найдете на аффиксах предметов и драгоценных камней.",
+  "icon": "minecraft:diamond_chestplate",
+  "flag": "apotheosis:adventure",
+  "parent": "apotheosis:adventure/adventure"
+}

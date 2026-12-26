@@ -1,0 +1,15 @@
+{
+  "name": "Дополнение: Имитатор",
+  "category": "modularrouters:augments",
+  "icon": "modularrouters:mimic_augment",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Это увеличение может быть добавлено только к $(l:modules/extruder_2)Модуль: Экструдер Мк2/$.$(p)При наличии, любые поддельные блоки, экструдированные модулем, принимают на себя свойства поддельного блока, например. $(item)осадок/$ Тяжело сломать, $(item)Глоустон/$ излучает свет, и $(item)Блоки Redstone/$ Испускайте сигнал красного камня."
+    },
+    {
+      "type": "crafting",
+      "recipe": "modularrouters:mimic_augment"
+    }
+  ]
+}

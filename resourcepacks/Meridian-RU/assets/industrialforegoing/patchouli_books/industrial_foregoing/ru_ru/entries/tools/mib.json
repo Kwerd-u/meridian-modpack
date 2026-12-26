@@ -1,0 +1,17 @@
+{
+  "name": "Заключатель мобов",
+  "icon": "industrialforegoing:mob_imprisonment_tool",
+  "category": "industrialforegoing:tools",
+  "sortnum": 0,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Когда ты $(6)Правильный клик$() сущность с MIB в руке, которая будет храниться внутри MIB. $(br2)Вы можете освободить объект путем $(6)Правильный щелчок$() С ним в земле"
+    },
+    {
+      "type": "crafting",
+      "recipe": "industrialforegoing:mob_imprisonment_tool"
+    }
+  ]
+}

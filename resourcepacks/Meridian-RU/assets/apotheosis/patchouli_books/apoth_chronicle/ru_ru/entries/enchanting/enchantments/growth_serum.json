@@ -1,0 +1,13 @@
+{
+  "name": "Сыворотка роста",
+  "icon": "minecraft:enchanted_book",
+  "category": "apotheosis:enchanting/enchantments",
+  "flag": "apotheosis:enchanting",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(2)Сыворотка роста$() Это мастерская заклинание для ножниц.$(p)У овец есть 50% cДля того, чтобы немедленно отрастить шерсть."
+    }
+  ]
+}

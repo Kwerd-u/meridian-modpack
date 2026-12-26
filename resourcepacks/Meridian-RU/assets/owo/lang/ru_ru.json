@@ -1,0 +1,111 @@
+{
+  "text.owo.config.applies_after_restart": [
+    {
+      "color": "#FAEA48",
+      "text": "⏻ "
+    },
+    {
+      "color": "gray",
+      "text": "Параметр вступает в силу после перезапуска"
+    }
+  ],
+  "text.owo.config.boolean_toggle.disabled": [
+    "",
+    {
+      "color": "gray",
+      "text": "["
+    },
+    {
+      "color": "#EB1D36",
+      "text": "❌"
+    },
+    {
+      "color": "gray",
+      "text": "]"
+    },
+    " Выключено"
+  ],
+  "text.owo.config.boolean_toggle.enabled": [
+    "",
+    {
+      "color": "gray",
+      "text": "["
+    },
+    {
+      "color": "#28FFBF",
+      "text": "✔"
+    },
+    {
+      "color": "gray",
+      "text": "]"
+    },
+    " Включено"
+  ],
+  "text.owo.config.button.done": "Готово",
+  "text.owo.config.button.exit_minecraft": "Выйти из Minecraft",
+  "text.owo.config.button.ignore_restart": "Перезапустить позже",
+  "text.owo.config.button.range.edit_as_text": "Редактировать как текст",
+  "text.owo.config.button.range.edit_with_slider": "Редактировать с помощью слайдера",
+  "text.owo.config.button.reload": "Перезагрузка",
+  "text.owo.config.list.add_entry": "Добавить запись",
+  "text.owo.config.managed_by_server": [
+    {
+      "color": "#EB1D36",
+      "text": "⚑ "
+    },
+    {
+      "color": "gray",
+      "text": "Этот параметр управляется сервером\n   Отключитесь для изменения"
+    }
+  ],
+  "text.owo.config.must_restart": "Некоторые изменения, которые вы внесли, требуют перезапуска для применения.",
+  "text.owo.config.search": "Поиск...",
+  "text.owo.config.search.matches": "%d из %d",
+  "text.owo.config.search.no_matches": "Никаких матчей",
+  "text.owo.config.sections": {
+    "text": "Разделы",
+    "underlined": true
+  },
+  "text.owo.config.sections_tooltip": "Разделы",
+  "text.owo.configure_hot_reload.choose_file": "Выберите файл",
+  "text.owo.configure_hot_reload.model": [
+    {
+      "color": "yellow",
+      "text": "Модель: "
+    },
+    {
+      "color": "gray",
+      "index": 0
+    }
+  ],
+  "text.owo.configure_hot_reload.reload_from": [
+    {
+      "color": "yellow",
+      "text": "Перезагрузить из: "
+    },
+    {
+      "color": "gray",
+      "index": 0
+    }
+  ],
+  "text.owo.configure_hot_reload.reload_from.unset": "отключено",
+  "text.owo.configure_hot_reload.save": "Сохранить",
+  "text.owo.configure_hot_reload.title": "Настройка Hot Reload",
+  "text.owo.itemGroup.select_hint": {
+    "color": "gray",
+    "text": "Щёлкните с Shift для выбора нескольких элементов"
+  },
+  "text.owo.itemGroup.tab_template": [
+    {
+      "index": 0
+    },
+    {
+      "color": "gray",
+      "text": " > "
+    },
+    {
+      "color": "dark_gray",
+      "index": 1
+    }
+  ]
+}

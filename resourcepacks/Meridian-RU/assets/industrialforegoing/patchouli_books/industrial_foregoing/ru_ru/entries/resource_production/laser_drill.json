@@ -1,0 +1,17 @@
+{
+  "name": "Лазерная дрель",
+  "icon": "industrialforegoing:laser_drill",
+  "category": "industrialforegoing:resource_production",
+  "sortnum": 13,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Эта машина, когда она снабжена питанием, заряжает первую $(l:resource_production/ore_laser_base)Лазерная основа$() и $(l:resource_production/fluid_laser_base)Основа жидкостного лазера$() которые находятся в его рабочей зоне."
+    },
+    {
+      "type": "crafting",
+      "recipe": "industrialforegoing:laser_drill"
+    }
+  ]
+}

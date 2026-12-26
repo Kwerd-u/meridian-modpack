@@ -1,0 +1,19 @@
+{
+  "name": "Горная усталость",
+  "icon": "minecraft:textures/mob_effect/mining_fatigue.png",
+  "category": "apotheosis:potion/recipes",
+  "flag": "apotheosis:potion",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(c)Горная усталость$() Это отрицательный эффект, который обычно применяется только Старшими Стражами.$(p)В то время как вы активны, ваша скорость майнинга снижается до 30.% aУровень I и 9% aУровень II."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Рецепт пивоварения",
+      "item": "minecraft:fermented_spider_eye",
+      "text": "Это зелье может быть изготовлено с $(9)Зелье спешки$() И синяк с глазом паука.$(p)Он может быть расширен, усилен или превращен в плесневое зелье с обычными ингредиентами."
+    }
+  ]
+}

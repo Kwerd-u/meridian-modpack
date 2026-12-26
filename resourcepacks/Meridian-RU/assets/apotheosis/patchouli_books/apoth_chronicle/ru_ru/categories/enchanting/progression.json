@@ -1,0 +1,8 @@
+{
+  "name": "Прогресс уровня",
+  "description": "В этом разделе представлен обзор того, как обновить свой очаровательный стол.",
+  "icon": "apothic_enchanting:dormant_deepshelf",
+  "flag": "apotheosis:enchanting",
+  "parent": "apotheosis:enchanting/enchanting",
+  "sortnum": -1
+}

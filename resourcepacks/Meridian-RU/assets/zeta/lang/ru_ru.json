@@ -1,0 +1,11 @@
+{
+  "zeta.gui.config.default": "Устанавливается по умолчанию",
+  "zeta.gui.config.defaultvalue": "По умолчанию: %s",
+  "zeta.gui.config.discard": "Отменить изменения",
+  "zeta.gui.config.header": "%s Конфигурация",
+  "zeta.gui.config.missingaddon": "Вы упускаете необходимый аддон мод для этой категории.",
+  "zeta.gui.config.nchildren": "%d дети",
+  "zeta.gui.config.onechild": "1 ребенок",
+  "zeta.gui.config.save": "Сохранить изменения",
+  "zeta.gui.config.subcategories": "------- Подкатегории -------"
+}

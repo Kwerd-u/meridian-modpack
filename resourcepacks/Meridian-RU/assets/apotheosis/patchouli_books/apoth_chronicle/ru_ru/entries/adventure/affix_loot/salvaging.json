@@ -1,0 +1,44 @@
+{
+  "name": "Утилизация",
+  "icon": "apotheosis:salvaging_table",
+  "category": "apotheosis:adventure/affix_loot",
+  "flag": "apotheosis:adventure",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "apotheosis:salvaging_table",
+      "text": "The $(9)Стол утилизации$() используется для разбиения элементов аффикса на соответствующие им $(9)Редкие материалы$().$(p)Обычная техника и драгоценные камни также можно спасти."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "apotheosis:mysterious_scrap_metal",
+      "link_recipe": true,
+      "text": "Странная форма куска неопознаваемого металла.$(p)Этот материал получают при спасении общих предметов."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "apotheosis:timeworn_fabric",
+      "link_recipe": true,
+      "text": "Невероятно прочная ткань, изношенная бесчисленными веками, не может похвастаться ни одной слезинкой.$(p)Найден при спасении необычных предметов."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "apotheosis:luminous_crystal_shard",
+      "link_recipe": true,
+      "text": "Кусочек самого яркого кристалла, который когда-либо существовал, хотя это всего лишь осколок, он содержит сильную магическую силу.$(p)Приобретена для спасения редких предметов."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "apotheosis:arcane_sands",
+      "link_recipe": true,
+      "text": "Зерна песка из волшебного царства, где тайная магия искривляет всю жизнь.$(p)Спасение эпических предметов сводит их к этой форме."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "apotheosis:godforged_pearl",
+      "link_recipe": true,
+      "text": "Жемчужина очищенной богоподобной энергии. Огромная сила, заключенная внутри, делает ее довольно изменчивой.$(p)Эти необычные творения получаются путем спасения мифических предметов."
+    }
+  ]
+}

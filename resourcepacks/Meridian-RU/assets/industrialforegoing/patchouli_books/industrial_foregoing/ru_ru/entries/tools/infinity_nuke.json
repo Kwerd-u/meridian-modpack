@@ -1,0 +1,17 @@
+{
+  "name": "Бесконечная ядерная бомба",
+  "icon": "industrialforegoing:infinity_nuke",
+  "category": "industrialforegoing:tools",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Ядерное оружие бесконечности — это инструмент массового уничтожения, где радиус взрыва будет увеличен на основе яруса и количества биотоплива в нем. Ядерное ядро не уничтожит вещи в заявленных кусках. $(br2)Чтобы он взорвался, вам нужно поместить его на землю, щелкните правой кнопкой мыши, чтобы вооружить его, и щелкните правой кнопкой мыши кремнем и сталью, чтобы он взорвался."
+    },
+    {
+      "type": "industrialforegoing:dissolution",
+      "recipe": "industrialforegoing:dissolution_chamber/infinity_nuke"
+    }
+  ]
+}

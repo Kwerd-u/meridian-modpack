@@ -1,0 +1,8 @@
+{
+  "name": "Очаровательные питоны",
+  "parent": "apotheosis:potion/potion",
+  "description": "В этом разделе подробно $(9)Очаровательные питоны$() и все их применения и нюансы.$(p)Если некоторые моды не установлены, этот раздел может быть немного пустым.",
+  "icon": "apotheosis:potion_charm",
+  "flag": "apotheosis:potion",
+  "sortnum": 1
+}

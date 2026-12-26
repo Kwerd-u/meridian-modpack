@@ -1,0 +1,13 @@
+{
+  "name": "Прот Пирс",
+  "icon": "apothic_attributes:textures/mob_effect/sundering.png",
+  "category": "apotheosis:adventure/attributes",
+  "flag": "apotheosis:adventure",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Прот Пирс$() Это позволяет вам игнорировать плоское количество точек защиты вашей цели при атаке.$(p)Дополнительный прот Пирс не приводит к тому, что ваша цель имеет отрицательную защиту."
+    }
+  ]
+}

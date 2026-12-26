@@ -1,0 +1,6 @@
+{
+  "misc.apothic_spawners.off": "%sВыключено.",
+  "misc.apothic_spawners.on": "%s: включено",
+  "stat.apothic_spawners.youthful": "молодой",
+  "stat.apothic_spawners.youthful.desc": "Нерест всегда будет порождать детскую сущность, когда это возможно."
+}

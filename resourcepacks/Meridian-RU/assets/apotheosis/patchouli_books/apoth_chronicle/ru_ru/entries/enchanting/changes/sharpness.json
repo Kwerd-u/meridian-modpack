@@ -1,0 +1,13 @@
+{
+  "name": "резкость",
+  "icon": "minecraft:netherite_sword",
+  "category": "apotheosis:enchanting/changes",
+  "flag": "apotheosis:enchanting",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)резкость$() Он больше не является эксклюзивным с другими заклинаниями.$(p)Это означает, что теперь вы можете иметь $(9)резкость$() И еще одно завораживающее свойство, которое обычно является исключительным."
+    }
+  ]
+}

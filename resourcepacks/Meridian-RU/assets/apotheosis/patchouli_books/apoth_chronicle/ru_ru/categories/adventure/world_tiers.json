@@ -1,0 +1,7 @@
+{
+  "name": "Уровни мира",
+  "description": "По мере того, как вы становитесь сильнее, мир вокруг вас тоже становится сильнее.$(p)Этот раздел охватывает Апотические Мировые Уровни - что они изменяют, как их разблокировать и как изменить текущий.",
+  "icon": "apotheosis:textures/gui/book/summit_icon.png",
+  "flag": "apotheosis:adventure",
+  "parent": "apotheosis:adventure/adventure"
+}

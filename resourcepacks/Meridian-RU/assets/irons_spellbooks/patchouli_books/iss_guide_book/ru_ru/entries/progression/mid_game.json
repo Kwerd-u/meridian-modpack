@@ -1,0 +1,50 @@
+{
+  "name": "Средняя игра",
+  "icon": "irons_spellbooks:scroll_forge",
+  "category": "irons_spellbooks:root",
+  "sortnum": -2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Кузница свитков",
+      "text": "Достигнув ресурсов нижнего уровня, вы откроете совершенно новую динамику для получения власти: кузница свитков$(br2)Кузница свитков используется для создания свитков с использованием чернил, бумаги и фокуса. Чернила определяют редкость (и, следовательно, уровень), а фокус определяет школу заклинания."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:scroll_forge"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Новые книги Spell",
+      "text": "Кроме того, промежуточные книги заклинаний могут быть созданы с использованием более чистых ресурсов.",
+      "recipe": "irons_spellbooks:gold_spell_book"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:diamond_spell_book",
+      "text": "Хогскин отбрасывается Хоглинсом"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:magic_cloth",
+      "title": "Новые материалы",
+      "text": "Также следует приступать к изготовлению более прочной брони с помощью подпольной ткани. Для того чтобы получить большое количество подпольной сущности, нужно будет сосредоточиться на рейдерских магических сооружениях."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Броня Пугало",
+      "entity": "minecraft:armor_stand{ArmorItems:[{id:'irons_spellbooks:pumpkin_boots',Count:1b},{id:'irons_spellbooks:pumpkin_leggings',Count:1b},{id:'irons_spellbooks:pumpkin_chestplate',Count:1b},{id:'irons_spellbooks:pumpkin_helmet',Count:1b}],NoBasePlate:1b}"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "irons_spellbooks:blank_rune",
+      "title": "Редкие материалы",
+      "text": "Чтобы продолжать прогрессировать, следите за рунами в магических структурах. Рунстоны используются для изготовления еще более мощной брони. Классные маги всегда сбрасывают руну своей школы."
+    },
+    {
+      "type": "patchouli:empty",
+      "draw_filler": false
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "ars_creo.display_link": "Ars Creo: Display Link (альбом)",
+  "ars_creo.display_source.for_source_status": "статус источника",
+  "ars_creo.display_source.source_count": "Источник: %s",
+  "ars_creo.display_source.source_jar": "Количество источников",
+  "ars_creo.display_source.turret": "заклинание",
+  "ars_creo.display_source.turret.for_turret_status": "Для статуса башни",
+  "ars_creo.display_source.turret.no_spell": "Никаких заклинаний.",
+  "ars_creo.display_source.turret.not_enough_space": "нет места",
+  "ars_creo.display_source.turret.spell": "%s",
+  "ars_creo.display_source.turret.spell_name": "Заклинание: %s",
+  "ars_creo.display_source.turret_target": "Заклинание башни",
+  "ars_creo.fluid_tank": "Ars Creo: жидкостный танк",
+  "ars_creo.page.behaviors": "Ars Creo обеспечивает специальное поведение приспособлений для блоков из Ars Nouveau, в том числе Spell Turrets и Source Jars. Basic Spell Turret - Огнет заклинание на приспособлении при взаимодействии. Timer Turret - Огнет заклинание на его интервале. Зачарованная заклинание Turret - Огнет заклинание каждый новый посещенный блок. Source Jar - Можно потреблять башенками на приспособлении.",
+  "ars_creo.page1.ars_creo.display_link": "Ссылка на дисплей может быть прикреплена к Source Jar для отображения количества источника в банке или к башне заклинания для отображения текущего заклинания на Display Board.",
+  "ars_creo.page1.ars_creo.fluid_tank": "Позиции могут храниться и передаваться между резервуаром для создания жидкости с использованием труб и резервуара.",
+  "ars_creo.page1.starbuncle_wheel": "Генерирует вращательную силу для Create. Размещение золотого блока перед колесом увеличит RPM.",
+  "block.ars_creo.starbuncle_wheel": "Колесо Звездного Бункула",
+  "itemGroup.ars_creo.general": "Арс Крео"
+}

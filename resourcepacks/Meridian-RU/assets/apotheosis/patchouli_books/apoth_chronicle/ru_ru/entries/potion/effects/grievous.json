@@ -1,0 +1,17 @@
+{
+  "name": "Тяжёлые раны",
+  "icon": "apothic_attributes:textures/mob_effect/grievous.png",
+  "category": "apotheosis:potion/effects",
+  "flag": "apotheosis:potion",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(c)Тяжёлые раны$() Это отрицательный эффект, предоставляемый Позицией Исцеления.$(p)В то время как под его воздействием все получаемое исцеление уменьшается."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Исцеляющее снижение равно 40% pУровень.$(p)На уровне III или выше, все исцеления предотвращаются."
+    }
+  ]
+}

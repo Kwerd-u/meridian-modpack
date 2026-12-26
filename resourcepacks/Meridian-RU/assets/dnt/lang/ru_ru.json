@@ -1,0 +1,20 @@
+{
+  "enchantment.dnt.multishot": "Три-шот",
+  "enchantment.dnt.multishot.desc": "Это просто мультишот, но для луков.",
+  "enchantment.dnt.piercing": "Пропуск",
+  "enchantment.dnt.piercing.desc": "Это просто пирсинг, но для луков.",
+  "enchantment.dnt.power": "Может быть",
+  "enchantment.dnt.power.desc": "Это просто сила, но для арбалетов.",
+  "item.dnt.blindness_lingering_potion": "Затяжное рычание слепоты",
+  "item.dnt.levitation_arrow": "Стрела левитации",
+  "item.dnt.levitation_lingering_potion": "Туманное зелье левитации",
+  "item.dnt.levitation_potion": "Зелье левитации",
+  "item.dnt.levitation_splash_potion": "Взрывное зелье левитации",
+  "item.dnt.nausea_arrow": "Стрела Головокружения",
+  "item.dnt.nausea_lingering_potion": "Затяжное пятно головокружения",
+  "item.dnt.ominous_swamp_village_key": "Ужасный ключ от святыни",
+  "item.dnt.wither_arrow": "Стрела упадка",
+  "item.dnt.wither_lingering_potion": "Затяжное позволение от упадка",
+  "item.dnt.wither_potion": "Позиция Декай",
+  "item.dnt.wither_splash_potion": "Сплэш Потион Декай"
+}

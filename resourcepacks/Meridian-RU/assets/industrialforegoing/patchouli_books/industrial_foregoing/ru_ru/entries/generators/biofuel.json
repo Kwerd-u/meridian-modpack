@@ -1,0 +1,13 @@
+{
+  "name": "Биотопливо (жидкость)",
+  "icon": "industrialforegoing:biofuel_bucket",
+  "category": "industrialforegoing:generators",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Фиолетовая жидкость, сделанная из растений, красителей и некоторых сомнительных вещей, таких как черепа в одном месте. $(l:generators/bioreactor)Биогенератор$(). $(br2)Используется в a $(l:generators/biofuel_generator)Генератор на биотопливе$() или в $(l:tools/infinity_tools)Инструменты бесконечности$()."
+    }
+  ]
+}

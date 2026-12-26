@@ -1,0 +1,13 @@
+{
+  "name": "Урон текущего ОЗ",
+  "icon": "minecraft:dragon_head",
+  "category": "apotheosis:adventure/attributes",
+  "flag": "apotheosis:adventure",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Урон текущего ОЗ$() Каждый удар, вы будете иметь дело с процентом от текущего состояния здоровья цели как дополнительный физический ущерб.$(p)Эта статистика встречается только на оружии ближнего боя."
+    }
+  ]
+}

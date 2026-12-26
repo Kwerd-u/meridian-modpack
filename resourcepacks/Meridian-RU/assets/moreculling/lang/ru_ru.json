@@ -1,0 +1,6 @@
+{
+  "moreculling.config.category.item_frame": "Обсуждение Frame Culling",
+  "moreculling.config.category.leaves": "Отбраковка листьев",
+  "moreculling.config.option.paintingCulling": "Покраска Culling",
+  "moreculling.config.option.paintingCulling.tooltip": "Откидывает назад и внутренние лица картины"
+}

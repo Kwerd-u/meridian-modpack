@@ -1,0 +1,13 @@
+{
+  "name": "Прот Шред",
+  "icon": "apothic_attributes:textures/mob_effect/sundering.png",
+  "category": "apotheosis:adventure/attributes",
+  "flag": "apotheosis:adventure",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Прот Шред$() Это позволяет вам игнорировать процент точек защиты вашей цели при атаке.$(p)$(9)Прот Шред$() применяется до $(9)Прот Пирс$()."
+    }
+  ]
+}

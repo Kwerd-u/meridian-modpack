@@ -1,0 +1,17 @@
+{
+  "name": "Защита брони",
+  "icon": "minecraft:netherite_chestplate",
+  "category": "apotheosis:adventure/attributes",
+  "flag": "apotheosis:adventure",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Защита брони$() Это стат, который снижает эффективность входящего сокращения брони.$(p)Как правило, это предметы брони или щиты."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Каждая точка жесткости брони снижает эффективность брони Пирса и брони Шреда на 2.%, uр до 60%.$(p)Эта функция уникальна для Apotheosis.В Vanilla Minecraft жесткость доспехов способствует уменьшению повреждений."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Холодный урон",
+  "icon": "minecraft:blue_ice",
+  "category": "apotheosis:adventure/attributes",
+  "flag": "apotheosis:adventure",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Холодный урон$() Это бонусное магическое повреждение, применяемое к атакам ближнего боя. Это также применяется медленно, в зависимости от силы повреждения.$(p)Найдено на оружии ближнего боя."
+    }
+  ]
+}

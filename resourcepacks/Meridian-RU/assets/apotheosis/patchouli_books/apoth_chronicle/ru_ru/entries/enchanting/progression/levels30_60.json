@@ -1,0 +1,44 @@
+{
+  "name": "Уровни 30 - 60",
+  "icon": "apothic_enchanting:hellshelf",
+  "category": "apotheosis:enchanting/progression",
+  "flag": "apotheosis:enchanting",
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Достижение уровня 45",
+      "recipe": "apothic_enchanting:hellshelf",
+      "text": "Чтобы достичь 45-го уровня, вам нужно создать несколько $(9)Адские полки$()Добавьте их к уже имеющимся у вас книгам."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Достижение уровня 45",
+      "recipe": "apothic_enchanting:seashelf",
+      "text": "Если вы не любите Нитер, вы также можете отправиться в океан и создать его. $(9)Морские полки$() Вместо этого."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Достижение уровня 60",
+      "item": "apothic_enchanting:infused_hellshelf",
+      "text": "Как только вы достигнете 45-го уровня, вам нужно будет исследовать его. $(l:apotheosis:enchanting/table/infusion)Чары наполнения$() Чтобы обновить свои полки."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Достижение уровня 60",
+      "item": "apothic_enchanting:infused_seashelf",
+      "text": "Создайте еще несколько типов полки, которую вы использовали, наполните их и обновите.$(p)Эти новые полки, поверх старых, позволят вам достичь уровня 60."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Очаровательные клюшки",
+      "item": "apothic_enchanting:sightshelf",
+      "text": "Теперь у вас есть доступ к лучшим вариантам для увеличения других показателей.$(p)Помимо бонусов от Hellshelves и Seashelves, теперь вы можете также создать свой собственный сайт. $(9)Адская книжная полка видения$() Чтобы увеличить свой $(clues)."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Квантовая стабильность",
+      "recipe": "apothic_enchanting:geode_shelf",
+      "text": "Выполнив настой для создания аметиста Budding, вы можете создать $(9)Книжная полка стабильности$().$(p)Это не позволит вам получить отрицательные броски Quanta."
+    }
+  ]
+}

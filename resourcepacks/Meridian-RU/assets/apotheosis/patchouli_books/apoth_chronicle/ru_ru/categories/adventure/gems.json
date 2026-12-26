@@ -1,0 +1,7 @@
+{
+  "name": "Gems & Sockets",
+  "description": "Блестящий камень всегда может попасться на глаза.$(p)Будьте в поиске Apothic Gems, предметов, которые могут обеспечить бонусы при вложении в Affix Items.",
+  "icon": "apotheosis:gem",
+  "flag": "apotheosis:adventure",
+  "parent": "apotheosis:adventure/adventure"
+}

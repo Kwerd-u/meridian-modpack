@@ -1,0 +1,19 @@
+{
+  "ae2wtlib.configuration.always_show_terminal_selector": "Всегда покажите универсальный терминал",
+  "ae2wtlib.configuration.magnet_card_range": "Магнитный диапазон карт",
+  "gui.ae2wtlib.allow": "Допускать",
+  "gui.ae2wtlib.craft_if_missing.text": "Ремесло, если оно отсутствует",
+  "gui.ae2wtlib.current_terminal": "Текущий терминал: %s",
+  "gui.ae2wtlib.cycle_terminal.desc": "Открыть %s",
+  "gui.ae2wtlib.cycle_terminal.desc1": "Правильный клик, чтобы открыть %s",
+  "gui.ae2wtlib.deny": "Отрицать",
+  "gui.ae2wtlib.magnet.text": "Магнит",
+  "gui.ae2wtlib.magnet_settings_title": "Настройки магнита",
+  "gui.ae2wtlib.magnetcard.desc.me_no_magnet": "Магнит выключен, Пикап ко мне",
+  "gui.ae2wtlib.pick_block.text": "Включить Pick Block",
+  "gui.ae2wtlib.pickup_to_me.text": "Подключение к системе ME",
+  "gui.ae2wtlib.restock.text": "Загр.",
+  "gui.ae2wtlib.terminal_empty": "Этот терминал не содержит никаких других терминалов.",
+  "gui.ae2wtlib.wireless_terminal_settings_title": "Настройки беспроводных терминалов",
+  "key.ae2.ae2wtlib_stow": "Stow Stack в руке в системе ME"
+}

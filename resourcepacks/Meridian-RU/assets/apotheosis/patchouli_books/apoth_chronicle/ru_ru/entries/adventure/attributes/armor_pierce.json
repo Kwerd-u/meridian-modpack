@@ -1,0 +1,13 @@
+{
+  "name": "Пробивание брони",
+  "icon": "apothic_attributes:textures/mob_effect/sundering.png",
+  "category": "apotheosis:adventure/attributes",
+  "flag": "apotheosis:adventure",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Пробивание брони$() Это позволяет вам игнорировать плоское количество брони вашей цели при атаке.$(p)Дополнительная броня Пирса может привести к тому, что ваша цель будет иметь отрицательную броню."
+    }
+  ]
+}

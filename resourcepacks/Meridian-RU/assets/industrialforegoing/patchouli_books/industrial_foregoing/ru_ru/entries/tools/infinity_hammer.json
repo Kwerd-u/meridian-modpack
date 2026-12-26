@@ -1,0 +1,21 @@
+{
+  "name": "Бесконечный молот",
+  "icon": "industrialforegoing:infinity_hammer",
+  "category": "industrialforegoing:tools",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Молот Бесконечности — это инструмент, который позволяет наносить урон врагам в области. Увеличение яруса даст вам доступ к различным уровням $(6)Обезглавливание$()Это позволяет легко получить головки мафии."
+    },
+    {
+      "type": "text",
+      "text": "Если же он войдет в землю, то будет $(6)разрушать$() Эффект в землю в форме конуса перед пользователем."
+    },
+    {
+      "type": "industrialforegoing:dissolution",
+      "recipe": "industrialforegoing:dissolution_chamber/infinity_hammer"
+    }
+  ]
+}

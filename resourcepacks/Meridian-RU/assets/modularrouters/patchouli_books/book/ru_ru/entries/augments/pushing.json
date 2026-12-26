@@ -1,0 +1,15 @@
+{
+  "name": "Дополнение: Отталкиватель",
+  "category": "modularrouters:augments",
+  "icon": "modularrouters:pushing_augment",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Это увеличение может быть добавлено только к $(l:modules/extruder_1)Экструдер Mk1/$ и $(l:modules/extruder_2)Экструдер Mk2/$ Модули.$(p)Он может быть сложен; каждое увеличение увеличивает силу, которую объекты толкают, когда модуль выдавливает блок."
+    },
+    {
+      "type": "crafting",
+      "recipe": "modularrouters:pushing_augment"
+    }
+  ]
+}

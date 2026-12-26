@@ -1,0 +1,918 @@
+{
+  "mods": [
+    {
+      "jar": "AdditionalEnchantedMiner-1.21.1-neoforge-21.1.171.jar",
+      "status": "verified",
+      "en_keys": 241,
+      "upstream_missing_or_english": 1
+    },
+    {
+      "jar": "ae2wtlib-19.6.1.jar",
+      "status": "verified",
+      "en_keys": 46,
+      "upstream_missing_or_english": 17
+    },
+    {
+      "jar": "aether-1.21.1-1.5.10-neoforge.jar",
+      "status": "verified",
+      "en_keys": 1238,
+      "upstream_missing_or_english": 173
+    },
+    {
+      "jar": "Apotheosis-1.21.1-8.9.1.jar",
+      "status": "verified",
+      "en_keys": 802,
+      "upstream_missing_or_english": 68
+    },
+    {
+      "jar": "ApothicAttributes-1.21.1-2.11.0.jar",
+      "status": "verified",
+      "en_keys": 161,
+      "upstream_missing_or_english": 7
+    },
+    {
+      "jar": "ApothicEnchanting-1.21.1-1.6.4.jar",
+      "status": "verified",
+      "en_keys": 425,
+      "upstream_missing_or_english": 19
+    },
+    {
+      "jar": "ApothicSpawners-1.21.1-1.4.0.jar",
+      "status": "verified",
+      "en_keys": 89,
+      "upstream_missing_or_english": 4
+    },
+    {
+      "jar": "appleskin-neoforge-mc1.21-3.0.9.jar",
+      "status": "verified",
+      "en_keys": 22,
+      "upstream_missing_or_english": 10
+    },
+    {
+      "jar": "Applied-Mekanistics-1.6.3.jar",
+      "status": "verified",
+      "en_keys": 15,
+      "upstream_missing_or_english": 1
+    },
+    {
+      "jar": "appliedenergistics2-19.2.20.jar",
+      "status": "verified",
+      "en_keys": 1021,
+      "upstream_missing_or_english": 6
+    },
+    {
+      "jar": "architectural-building-wand-1.3.1.jar",
+      "status": "verified",
+      "en_keys": 48,
+      "upstream_missing_or_english": 48
+    },
+    {
+      "jar": "architectury-13.0.12-neoforge.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "ars_creo-1.21.1-5.4.0.jar",
+      "status": "verified",
+      "en_keys": 18,
+      "upstream_missing_or_english": 18
+    },
+    {
+      "jar": "ars_nouveau-1.21.1-5.14.0.jar",
+      "status": "verified",
+      "en_keys": 2334,
+      "upstream_missing_or_english": 15
+    },
+    {
+      "jar": "arseng-2.1.1-beta.jar",
+      "status": "verified",
+      "en_keys": 17,
+      "upstream_missing_or_english": 1
+    },
+    {
+      "jar": "artifacts-neoforge-13.2.5.jar",
+      "status": "verified",
+      "en_keys": 448,
+      "upstream_missing_or_english": 55
+    },
+    {
+      "jar": "BadOptimizations-3.0.1-1.20.6-1.21.8.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "balm-neoforge-1.21.1-21.0.68.jar",
+      "status": "verified",
+      "en_keys": 36,
+      "upstream_missing_or_english": 36
+    },
+    {
+      "jar": "better-advanced-tooltips-2101.1.0-build.5.jar",
+      "status": "verified",
+      "en_keys": 5,
+      "upstream_missing_or_english": 5
+    },
+    {
+      "jar": "BiomesOPlenty-neoforge-1.21.1-21.1.0.14.jar",
+      "status": "verified",
+      "en_keys": 550,
+      "upstream_missing_or_english": 177
+    },
+    {
+      "jar": "BOMD-NeoForge-1.21-1.3.3.jar",
+      "status": "verified",
+      "en_keys": 151,
+      "upstream_missing_or_english": 2
+    },
+    {
+      "jar": "bookshelf-neoforge-1.21.1-21.1.81.jar",
+      "status": "verified",
+      "en_keys": 208,
+      "upstream_missing_or_english": 208
+    },
+    {
+      "jar": "carryon-neoforge-1.21.1-2.2.8.jar",
+      "status": "verified",
+      "en_keys": 12,
+      "upstream_missing_or_english": 1
+    },
+    {
+      "jar": "CerbonsAPI-NeoForge-1.21-1.3.0.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "cloth-config-15.0.166-neoforge.jar",
+      "status": "verified",
+      "en_keys": 51,
+      "upstream_missing_or_english": 5
+    },
+    {
+      "jar": "Clumps-neoforge-1.21.1-19.0.0.1.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "comforts-neoforge-9.0.5+1.21.1.jar",
+      "status": "verified",
+      "en_keys": 83,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "common-networking-neoforge-1.0.21-1.21.1.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "Controlling-neoforge-1.21.1-19.0.7.jar",
+      "status": "verified",
+      "en_keys": 12,
+      "upstream_missing_or_english": 2
+    },
+    {
+      "jar": "cookingforblockheads-neoforge-1.21.1-21.1.26.jar",
+      "status": "verified",
+      "en_keys": 260,
+      "upstream_missing_or_english": 9
+    },
+    {
+      "jar": "craftingtweaks-neoforge-1.21.1-21.1.11.jar",
+      "status": "verified",
+      "en_keys": 40,
+      "upstream_missing_or_english": 20
+    },
+    {
+      "jar": "create-1.21.1-6.0.10.jar",
+      "status": "verified",
+      "en_keys": 3639,
+      "upstream_missing_or_english": 25
+    },
+    {
+      "jar": "create-enchantment-industry-2.4.2.jar",
+      "status": "verified",
+      "en_keys": 364,
+      "upstream_missing_or_english": 100
+    },
+    {
+      "jar": "createaddition-1.7.2.jar",
+      "status": "verified",
+      "en_keys": 292,
+      "upstream_missing_or_english": 34
+    },
+    {
+      "jar": "CreateDragonsPlus-1.11.9.jar",
+      "status": "verified",
+      "en_keys": 356,
+      "upstream_missing_or_english": 225
+    },
+    {
+      "jar": "cristellib-neoforge-1.21.1-3.1.7.jar",
+      "status": "verified",
+      "en_keys": 4,
+      "upstream_missing_or_english": 4
+    },
+    {
+      "jar": "curios-neoforge-9.6.1+1.21.1.jar",
+      "status": "verified",
+      "en_keys": 48,
+      "upstream_missing_or_english": 6
+    },
+    {
+      "jar": "Dragon Mounts Remastered-1.21.1-1.9.2.jar",
+      "status": "verified",
+      "en_keys": 262,
+      "upstream_missing_or_english": 262
+    },
+    {
+      "jar": "dungeons-and-taverns-v4.4.4.jar",
+      "status": "verified",
+      "en_keys": 137,
+      "upstream_missing_or_english": 18
+    },
+    {
+      "jar": "enchdesc-neoforge-1.21.1-21.1.11.jar",
+      "status": "verified",
+      "en_keys": 182,
+      "upstream_missing_or_english": 119
+    },
+    {
+      "jar": "entangled-1.4.1-neoforge-mc1.21.jar",
+      "status": "verified",
+      "en_keys": 24,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "entityculling-neoforge-1.12.3-mc1.21.1.jar",
+      "status": "verified",
+      "en_keys": 27,
+      "upstream_missing_or_english": 8
+    },
+    {
+      "jar": "ExplorersCompass-1.21.1-3.4.0-neoforge.jar",
+      "status": "verified",
+      "en_keys": 68,
+      "upstream_missing_or_english": 1
+    },
+    {
+      "jar": "Explorify v1.6.6.mod.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "FarmersDelight-1.21.1-1.3.4.jar",
+      "status": "verified",
+      "en_keys": 479,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "farmingforblockheads-neoforge-1.21.1-21.1.14.jar",
+      "status": "verified",
+      "en_keys": 55,
+      "upstream_missing_or_english": 8
+    },
+    {
+      "jar": "fast-ip-ping-v1.0.13-mc1.21.1-neoforge.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "ferritecore-7.0.3-neoforge.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "forbidden_arcanus-2.6.1.jar",
+      "status": "verified",
+      "en_keys": 288,
+      "upstream_missing_or_english": 141
+    },
+    {
+      "jar": "framework-neoforge-1.21.1-0.13.11.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "ftb-chunks-neoforge-2101.1.25.jar",
+      "status": "verified",
+      "en_keys": 349,
+      "upstream_missing_or_english": 20
+    },
+    {
+      "jar": "ftb-library-neoforge-2101.1.41.jar",
+      "status": "verified",
+      "en_keys": 114,
+      "upstream_missing_or_english": 5
+    },
+    {
+      "jar": "ftb-quests-neoforge-2101.1.42.jar",
+      "status": "verified",
+      "en_keys": 802,
+      "upstream_missing_or_english": 468
+    },
+    {
+      "jar": "ftb-teams-neoforge-2101.1.12.jar",
+      "status": "verified",
+      "en_keys": 112,
+      "upstream_missing_or_english": 22
+    },
+    {
+      "jar": "functionalstorage-1.21.1-1.5.7.jar",
+      "status": "verified",
+      "en_keys": 157,
+      "upstream_missing_or_english": 1
+    },
+    {
+      "jar": "gatewayofdoom-neoforge-1.21.1-2.3.7.jar",
+      "status": "verified",
+      "en_keys": 793,
+      "upstream_missing_or_english": 45
+    },
+    {
+      "jar": "geckolib-neoforge-1.21.1-4.9.6.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "GlitchCore-neoforge-1.21.1-2.1.0.2.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+      "status": "verified",
+      "en_keys": 11,
+      "upstream_missing_or_english": 11
+    },
+    {
+      "jar": "guideme-21.1.22.jar",
+      "status": "verified",
+      "en_keys": 36,
+      "upstream_missing_or_english": 36
+    },
+    {
+      "jar": "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "ImmersiveEngineering-1.21.1-12.4.2-194.jar",
+      "status": "verified",
+      "en_keys": 1952,
+      "upstream_missing_or_english": 950
+    },
+    {
+      "jar": "industrialforegoing-1.21-3.6.27.jar",
+      "status": "verified",
+      "en_keys": 677,
+      "upstream_missing_or_english": 101
+    },
+    {
+      "jar": "InventoryProfilesNext-neoforge-1.21.1-2.2.5.jar",
+      "status": "verified",
+      "en_keys": 557,
+      "upstream_missing_or_english": 200
+    },
+    {
+      "jar": "irons_lib-1.21.1-2.5.0.jar",
+      "status": "verified",
+      "en_keys": 89,
+      "upstream_missing_or_english": 89
+    },
+    {
+      "jar": "irons_spellbooks-1.21.1-3.16.5.jar",
+      "status": "verified",
+      "en_keys": 1316,
+      "upstream_missing_or_english": 171
+    },
+    {
+      "jar": "itemcollectors-1.1.13-neoforge-mc1.21.jar",
+      "status": "verified",
+      "en_keys": 15,
+      "upstream_missing_or_english": 5
+    },
+    {
+      "jar": "Jade-1.21.1-NeoForge-15.10.6.jar",
+      "status": "verified",
+      "en_keys": 410,
+      "upstream_missing_or_english": 133
+    },
+    {
+      "jar": "jei-1.21.1-neoforge-19.76.1.484.jar",
+      "status": "verified",
+      "en_keys": 628,
+      "upstream_missing_or_english": 27
+    },
+    {
+      "jar": "JustEnoughResources-NeoForge-1.21.1-1.6.0.57.jar",
+      "status": "verified",
+      "en_keys": 144,
+      "upstream_missing_or_english": 5
+    },
+    {
+      "jar": "kotlinforforge-5.13.0-all.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "kubejs-neoforge-2101.7.2-build.381.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "L_Ender's Cataclysm 1.21.1-3.33.jar",
+      "status": "verified",
+      "en_keys": 735,
+      "upstream_missing_or_english": 69
+    },
+    {
+      "jar": "libIPN-neoforge-1.21.1-6.6.3.jar",
+      "status": "verified",
+      "en_keys": 34,
+      "upstream_missing_or_english": 16
+    },
+    {
+      "jar": "lionfishapi-3.1.jar",
+      "status": "verified",
+      "en_keys": 4,
+      "upstream_missing_or_english": 4
+    },
+    {
+      "jar": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "lootr-neoforge-1.21.1-1.11.38.128.jar",
+      "status": "verified",
+      "en_keys": 250,
+      "upstream_missing_or_english": 1
+    },
+    {
+      "jar": "mcjtylib-1.21-9.0.23.jar",
+      "status": "verified",
+      "en_keys": 3,
+      "upstream_missing_or_english": 3
+    },
+    {
+      "jar": "Mekanism-1.21.1-10.7.20.86.jar",
+      "status": "verified",
+      "en_keys": 3239,
+      "upstream_missing_or_english": 1363
+    },
+    {
+      "jar": "MekanismAdditions-1.21.1-10.7.20.86.jar",
+      "status": "verified",
+      "en_keys": 472,
+      "upstream_missing_or_english": 137
+    },
+    {
+      "jar": "MekanismGenerators-1.21.1-10.7.20.86.jar",
+      "status": "verified",
+      "en_keys": 364,
+      "upstream_missing_or_english": 118
+    },
+    {
+      "jar": "MekanismTools-1.21.1-10.7.20.86.jar",
+      "status": "verified",
+      "en_keys": 800,
+      "upstream_missing_or_english": 3
+    },
+    {
+      "jar": "meridian-1.0.0.jar",
+      "status": "local_source"
+    },
+    {
+      "jar": "mezz_config-1.21.1-neoforge-0.7.6-standalone.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "modernfix-neoforge-5.29.1+mc1.21.1.jar",
+      "status": "verified",
+      "en_keys": 117,
+      "upstream_missing_or_english": 55
+    },
+    {
+      "jar": "modonomicon-1.21.1-neoforge-1.124.1.jar",
+      "status": "verified",
+      "en_keys": 242,
+      "upstream_missing_or_english": 187
+    },
+    {
+      "jar": "modular-routers-13.2.7+mc1.21.1.jar",
+      "status": "verified",
+      "en_keys": 371,
+      "upstream_missing_or_english": 137
+    },
+    {
+      "jar": "MonsterPlus-Neoforge1.21.1-v1.2.0.0.jar",
+      "status": "verified",
+      "en_keys": 73,
+      "upstream_missing_or_english": 73
+    },
+    {
+      "jar": "MoogsEndStructures-universal-1.21-2.2.1.jar",
+      "status": "verified",
+      "en_keys": 28,
+      "upstream_missing_or_english": 28
+    },
+    {
+      "jar": "MoogsStructureLib-neoforge-1.21.1-4.1.1.jar",
+      "status": "verified",
+      "en_keys": 15,
+      "upstream_missing_or_english": 15
+    },
+    {
+      "jar": "MoogsVoyagerStructures-universal-1.21-5.2.1.jar",
+      "status": "verified",
+      "en_keys": 31,
+      "upstream_missing_or_english": 31
+    },
+    {
+      "jar": "moonlight-1.21.1-3.9.7-neoforge.jar",
+      "status": "verified",
+      "en_keys": 266,
+      "upstream_missing_or_english": 257
+    },
+    {
+      "jar": "moreculling-neoforge-1.21.1-1.0.11.jar",
+      "status": "verified",
+      "en_keys": 55,
+      "upstream_missing_or_english": 4
+    },
+    {
+      "jar": "MouseTweaks-neoforge-mc1.21-2.26.1.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "Mythic-Origins-1.1.3-neoforge-1.21.jar",
+      "status": "verified",
+      "en_keys": 88,
+      "upstream_missing_or_english": 88
+    },
+    {
+      "jar": "NaturesCompass-1.21.1-3.4.0-neoforge.jar",
+      "status": "verified",
+      "en_keys": 44,
+      "upstream_missing_or_english": 1
+    },
+    {
+      "jar": "occultism-1.21.1-neoforge-1.228.0.jar",
+      "status": "verified",
+      "en_keys": 3587,
+      "upstream_missing_or_english": 3
+    },
+    {
+      "jar": "owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar",
+      "status": "verified",
+      "en_keys": 25,
+      "upstream_missing_or_english": 25
+    },
+    {
+      "jar": "Patchouli-1.21.1-93-NEOFORGE.jar",
+      "status": "verified",
+      "en_keys": 92,
+      "upstream_missing_or_english": 2
+    },
+    {
+      "jar": "Placebo-1.21.1-9.9.4.jar",
+      "status": "verified",
+      "en_keys": 6,
+      "upstream_missing_or_english": 1
+    },
+    {
+      "jar": "player-animation-lib-forge-2.0.4+1.21.1.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "Powah-6.2.10.jar",
+      "status": "verified",
+      "en_keys": 240,
+      "upstream_missing_or_english": 19
+    },
+    {
+      "jar": "prickle-neoforge-1.21.1-21.1.11.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "primalmagick-neoforge-1.21.1-6.0.7.jar",
+      "status": "verified",
+      "en_keys": 3287,
+      "upstream_missing_or_english": 3287
+    },
+    {
+      "jar": "Quark-4.1-491.jar",
+      "status": "verified",
+      "en_keys": 1525,
+      "upstream_missing_or_english": 39
+    },
+    {
+      "jar": "repurposed_structures-7.5.22+1.21.1-neoforge.jar",
+      "status": "verified",
+      "en_keys": 163,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "rftoolsbase-1.21-6.0.14.jar",
+      "status": "verified",
+      "en_keys": 58,
+      "upstream_missing_or_english": 58
+    },
+    {
+      "jar": "rhino-2101.2.7-build.85.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "ScalableCatsForce-NeoForge-3.7.1-build-11-with-library.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "Searchables-neoforge-1.21.1-1.0.2.jar",
+      "status": "verified",
+      "en_keys": 1,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "SmartBrainLib-neoforge-1.21.1-1.16.11.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "sodium-neoforge-0.8.15+mc1.21.1.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "sophisticatedbackpacks-1.21.1-3.26.27.2292.jar",
+      "status": "verified",
+      "en_keys": 429,
+      "upstream_missing_or_english": 25
+    },
+    {
+      "jar": "sophisticatedcore-1.21.1-1.5.52.2544.jar",
+      "status": "verified",
+      "en_keys": 321,
+      "upstream_missing_or_english": 36
+    },
+    {
+      "jar": "sophisticatedstorage-1.21.1-1.6.31.2284.jar",
+      "status": "verified",
+      "en_keys": 451,
+      "upstream_missing_or_english": 160
+    },
+    {
+      "jar": "spark-1.10.124-neoforge.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "supermartijn642configlib-1.1.8-neoforge-mc1.21.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "supermartijn642corelib-1.1.29.1-neoforge-mc1.21.jar",
+      "status": "verified",
+      "en_keys": 1,
+      "upstream_missing_or_english": 1
+    },
+    {
+      "jar": "supplementaries-1.21.1-4.1.8-neoforge.jar",
+      "status": "verified",
+      "en_keys": 1469,
+      "upstream_missing_or_english": 42
+    },
+    {
+      "jar": "t_and_t-fabric-neoforge-1.13.11.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "TerraBlender-neoforge-1.21.1-4.1.0.8.jar",
+      "status": "verified",
+      "en_keys": 2,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "titanium-1.21-4.0.57.jar",
+      "status": "verified",
+      "en_keys": 73,
+      "upstream_missing_or_english": 73
+    },
+    {
+      "jar": "tombstone-neoforge-1.21.1-9.5.6.jar",
+      "status": "verified",
+      "en_keys": 1240,
+      "upstream_missing_or_english": 21
+    },
+    {
+      "jar": "trade-cycling-neoforge-1.21.1-1.0.23.jar",
+      "status": "verified",
+      "en_keys": 2,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "trashslot-neoforge-1.21.1-21.1.11.jar",
+      "status": "verified",
+      "en_keys": 24,
+      "upstream_missing_or_english": 5
+    },
+    {
+      "jar": "valhelsia_core-neoforge-1.21.1-1.1.4.jar",
+      "status": "verified",
+      "en_keys": 0,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "waystones-neoforge-1.21.1-21.1.48.jar",
+      "status": "verified",
+      "en_keys": 360,
+      "upstream_missing_or_english": 270
+    },
+    {
+      "jar": "xaerominimap-neoforge-1.21.1-26.6.0.jar",
+      "status": "verified",
+      "en_keys": 724,
+      "upstream_missing_or_english": 78
+    },
+    {
+      "jar": "xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
+      "status": "verified",
+      "en_keys": 326,
+      "upstream_missing_or_english": 326
+    },
+    {
+      "jar": "xnet-1.21-7.0.10.jar",
+      "status": "verified",
+      "en_keys": 188,
+      "upstream_missing_or_english": 188
+    },
+    {
+      "jar": "YungsApi-1.21.1-NeoForge-5.1.9.jar",
+      "status": "verified",
+      "en_keys": 3,
+      "upstream_missing_or_english": 2
+    },
+    {
+      "jar": "YungsBetterDesertTemples-1.21.1-NeoForge-4.1.5.jar",
+      "status": "verified",
+      "en_keys": 13,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar",
+      "status": "verified",
+      "en_keys": 86,
+      "upstream_missing_or_english": 1
+    },
+    {
+      "jar": "YungsBetterEndIsland-1.21.1-NeoForge-3.1.2.jar",
+      "status": "verified",
+      "en_keys": 13,
+      "upstream_missing_or_english": 9
+    },
+    {
+      "jar": "YungsBetterJungleTemples-1.21.1-NeoForge-3.1.2.jar",
+      "status": "verified",
+      "en_keys": 11,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "YungsBetterMineshafts-1.21.1-NeoForge-5.1.1.jar",
+      "status": "verified",
+      "en_keys": 60,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "YungsBetterOceanMonuments-1.21.1-NeoForge-4.1.2.jar",
+      "status": "verified",
+      "en_keys": 4,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
+      "status": "verified",
+      "en_keys": 11,
+      "upstream_missing_or_english": 5
+    },
+    {
+      "jar": "Zeta-1.1-41.jar",
+      "status": "verified",
+      "en_keys": 11,
+      "upstream_missing_or_english": 9
+    },
+    {
+      "jar": "ae2wtlib-19.6.1.jar!META-INF/jarjar/de.mari_023.ae2wtlib_api-19.6.1.jar",
+      "status": "embedded",
+      "en_keys": 5,
+      "upstream_missing_or_english": 5
+    },
+    {
+      "jar": "aether-1.21.1-1.5.10-neoforge.jar!META-INF/jarjar/accessories-neoforge-1.1.0-beta.48+1.21.1.jar",
+      "status": "embedded",
+      "en_keys": 178,
+      "upstream_missing_or_english": 0
+    },
+    {
+      "jar": "aether-1.21.1-1.5.10-neoforge.jar!META-INF/jarjar/nitrogen_internals-1.21.1-1.1.25-neoforge.jar",
+      "status": "embedded",
+      "en_keys": 6,
+      "upstream_missing_or_english": 6
+    },
+    {
+      "jar": "aether-1.21.1-1.5.10-neoforge.jar!META-INF/jarjar/cumulus_menus-1.21.1-2.0.7-neoforge.jar",
+      "status": "embedded",
+      "en_keys": 23,
+      "upstream_missing_or_english": 23
+    },
+    {
+      "jar": "ars_nouveau-1.21.1-5.14.0.jar!META-INF/jarjar/nuggets-neoforge-1.21.1-1.1.0.48.jar",
+      "status": "embedded",
+      "en_keys": 25,
+      "upstream_missing_or_english": 25
+    },
+    {
+      "jar": "comforts-neoforge-9.0.5+1.21.1.jar!META-INF/jarjar/spectrelib-neoforge-0.17.2+1.21.jar",
+      "status": "embedded",
+      "en_keys": 1,
+      "upstream_missing_or_english": 1
+    },
+    {
+      "jar": "create-1.21.1-6.0.10.jar!META-INF/jarjar/ponder-neoforge-1.0.82+mc1.21.1.jar",
+      "status": "embedded",
+      "en_keys": 62,
+      "upstream_missing_or_english": 3
+    },
+    {
+      "jar": "create-1.21.1-6.0.10.jar!META-INF/jarjar/flywheel-neoforge-1.21.1-1.0.6.jar",
+      "status": "embedded",
+      "en_keys": 12,
+      "upstream_missing_or_english": 12
+    },
+    {
+      "jar": "mezz_config-1.21.1-neoforge-0.7.6-standalone.jar!META-INF/jarjar/mezz_config-1.21.1-neoforge-0.7.6.jar",
+      "status": "embedded",
+      "en_keys": 18,
+      "upstream_missing_or_english": 18
+    },
+    {
+      "jar": "Quark-4.1-491.jar!META-INF/jarjar/biolith-neoforge-3.0.14.jar",
+      "status": "embedded",
+      "en_keys": 19,
+      "upstream_missing_or_english": 19
+    },
+    {
+      "jar": "sodium-neoforge-0.8.15+mc1.21.1.jar!META-INF/jarjar/net.caffeinemc.sodium-neoforge-0.8.15+mc1.21.1-mod.jar",
+      "status": "embedded",
+      "en_keys": 89,
+      "upstream_missing_or_english": 89
+    },
+    {
+      "jar": "xaerominimap-neoforge-1.21.1-26.6.0.jar!META-INF/jarjar/xaerolib-neoforge-1.21.1-1.7.3.jar",
+      "status": "embedded",
+      "en_keys": 46,
+      "upstream_missing_or_english": 36
+    }
+  ],
+  "verified_mods": 138,
+  "unique_english_keys": 45241,
+  "overlay_keys": 11660,
+  "missing_keys": [],
+  "token_mismatches": [],
+  "untranslated_suspects": [],
+  "book_files_expected": 549,
+  "book_files_missing": [],
+  "book_structure_errors": [],
+  "issues": []
+}

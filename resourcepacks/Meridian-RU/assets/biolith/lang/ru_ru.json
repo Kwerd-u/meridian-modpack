@@ -1,0 +1,21 @@
+{
+  "biolith.command.describe.biome.moderner_beta": "Современный бета-биом: ",
+  "biolith.command.describe.biome.nearest": "Ближайший: ",
+  "biolith.command.describe.biome.none": "(ничего)",
+  "biolith.command.describe.biome.replacement": "Биом замещения: ",
+  "biolith.command.describe.biome.scale": "масштаб",
+  "biolith.command.describe.biome.sub": "Подбиом выбран: ",
+  "biolith.command.describe.biome.terrablender": "Биом TerraBlender: ",
+  "biolith.command.describe.biome.vanilla": "Биом ваниль/данные: ",
+  "biolith.command.describe.header": "значения биомассы",
+  "biolith.command.describe.nonPlayer": "Caller не является игроком; пожалуйста, предоставьте объект или позицию.",
+  "biolith.command.describe.notOurs": "Целевой размер не изменяется Biolith.",
+  "biolith.command.help": "Варианты команд:\n  §9Биолитическая помощь§r - Информация о команде Biolith\n  §9/biolith описание§r - Информация о биоме и шуме",
+  "biolith.command.help.describe": "§9/biolith описание [at (<entity>|<position>)]§r Информация о шуме и выборе биома",
+  "biolith.command.help.missing": "§eНикакой помощи для указанной команды нет.",
+  "biolith.command.hint": "§6(Попробуй)§9Биолитическая помощь§6\"для командной информации...",
+  "biolith.world.minecraft.overworld": "Обычный мир",
+  "biolith.world.minecraft.the_end": "Энд",
+  "biolith.world.minecraft.the_nether": "Незер",
+  "modmenu.descriptionTranslation.biolith": "Утилиты мирового поколения Terraformers"
+}

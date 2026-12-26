@@ -1,0 +1,7 @@
+{
+  "name": "Апофические мобы",
+  "description": "Апофеоз вводит различные подтипы мобов, которые появятся в вашем мире.$(p)В этом разделе обсуждается, какие виды толпы существуют, и где вы их найдете.",
+  "icon": "apotheosis:boss_summoner",
+  "flag": "apotheosis:adventure",
+  "parent": "apotheosis:adventure/adventure"
+}

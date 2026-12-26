@@ -1,0 +1,13 @@
+{
+  "name": "Отталкивание",
+  "icon": "minecraft:enchanted_book",
+  "category": "apotheosis:enchanting/enchantments",
+  "flag": "apotheosis:enchanting",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Отталкивание$() Это заклинание для грудных пластин и леггинсов.$(p)Это приводит к тому, что близлежащие злоумышленники ближнего боя запускаются вдали от пользователя.$(p)Более высокие уровни увеличивают расстояние."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Ранняя игра",
+  "icon": "irons_spellbooks:inscription_table",
+  "category": "irons_spellbooks:root",
+  "sortnum": -3,
+  "read_by_default": false,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Общие сведения",
+      "text": "В ранней игровой прогрессии преобладают исследования и грабежи. Мир полон магической добычи, особенно в новых магических структурах, которые можно найти разбросанными по землям. Но будьте осторожны! Каждая магическая структура является домом для могущественного мага, который не будет любезен с вами."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "irons_spellbooks:scroll",
+      "title": "Свитки",
+      "text": "Свитки будут вашим первым вкусом магии.В то время как они могут быть использованы, чтобы отлить заклинание, которое они держат, лучше сохранить их, пока вы не сможете вписать его в книгу заклинаний, где он может использоваться неоднократно, через Таблицу надписи >>>"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Начертательный стол",
+      "text": "Чтобы правильно использовать книгу заклинаний, вы должны вписать в нее заклинания с помощью таблицы надписей с помощью свитков. Свитки можно извлечь, когда их поместят в книгу заклинаний, но они отменят заклинание. Начните писать книги заклинаний можно создавать с помощью основных материалов."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:inscription_table",
+      "recipe2": "irons_spellbooks:copper_spell_book"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "irons_spellbooks:arcane_essence",
+      "title": "Основные материалы",
+      "text": "Некоторые основные материалы можно найти даже в ванильных структурах.$(br2)Arcane Essence может быть объединен с кожаной броней для изготовления брони Wandering Magician, раннего источника дополнительной маны макса."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Блуждающий волшебный доспех",
+      "entity": "minecraft:armor_stand{ArmorItems:[{id:'irons_spellbooks:wandering_magician_boots',Count:1b},{id:'irons_spellbooks:wandering_magician_leggings',Count:1b},{id:'irons_spellbooks:wandering_magician_chestplate',Count:1b},{id:'irons_spellbooks:wandering_magician_helmet',Count:1b}],NoBasePlate:1b}"
+    }
+  ]
+}

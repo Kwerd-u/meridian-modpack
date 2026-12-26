@@ -1,0 +1,7 @@
+{
+  "key.categories.trashslot": "Слот для мусора",
+  "key.trashslot.delete_all": "Удалить все элементы типа",
+  "key.trashslot.toggle_lock": "Скачать / Unlock TrashSlot",
+  "tooltip.trashslot.destroy_item": "Уничтожить предмет",
+  "tooltip.trashslot.trash_item": "мусорный предмет"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Нерушимые шармы",
+  "icon": "minecraft:enchanting_table",
+  "category": "apotheosis:potion/charms",
+  "flag": "&apotheosis:potion,apotheosis:enchanting",
+  "sortnum": -1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "через $(l:apotheosis:enchanting/table/infusion)Чары наполнения$()Прелести можно сделать нерушимыми.$(p)Благодаря этому можно иметь неограниченную продолжительность любого зелийного эффекта."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Рецепт инфузии для нерушимых прелестей довольно сложен.$(p)Вам понадобится твердое понимание $(l:apotheosis:enchanting/table/stats)Завораживающая статистика$() Для того, чтобы завершить его, вам также нужно быть в World Tier: $(9)Пик$()."
+    }
+  ]
+}

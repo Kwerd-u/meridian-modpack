@@ -1,0 +1,49 @@
+{
+  "name": "Наполнение",
+  "icon": "rftoolsbase:machine_infuser",
+  "category": "rftoolsbase:category_machines",
+  "extra_recipe_mappings": {
+    "rftoolsbase:machine_infuser": 0
+  },
+  "pages": [
+    {
+      "type": "text",
+      "text": "The $(item)Машинный инфузор$() использование $(l:rftoolsbase:basics/dimensional_shards)3.2.1.1 Опорные заслонки$() то $(thing)Повышение эффективности$() Для большинства вещей, вливание их снизит их требования к мощности. Некоторые устройства будут иметь дополнительные преимущества от инфузии. $(br2)$(thing)Наполнение$() Инфузория заставит его использовать меньше энергии."
+    },
+    {
+      "type": "crafting",
+      "recipe": "rftoolsbase:machine_infuser",
+      "text": "Посмотрите на Overleaf для дополнительного использования для машинного инфузории, в зависимости от того, какие другие моды вы установили."
+    },
+    {
+      "type": "text",
+      "flag": "mod:rftoolsutility",
+      "title": "RFTools Утилита",
+      "text": "$(li)$(l:rftoolsutility:machines/environmental)Экологический контроль$() $(li)$(l:rftoolsutility:machines/dialing_device)Диалоговое устройство$() $(li)$(l:rftoolsutility:machines/matter_receiver)Получатель материала$() $(li)$(l:rftoolsutility:machines/matter_transmitter)Передатчик материи$() (+скорость) $(li)$(l:rftoolsutility:machines/spawner)Спаунер$() $(li)$(l:rftoolsutility:machines/matter_beamer)Вещество-пучковое$() (+Скорость, нужные предметы) $(li)$(l:rftoolsutility:machines/screen_controller)Диспетчер экрана$() (+Range) $(li)$(l:rftoolsutility:machines/crafter)Сборщик$()"
+    },
+    {
+      "type": "text",
+      "flag": "mod:rftoolsstorage",
+      "title": "Хранение RFTools",
+      "text": "$(li)$(l:rftoolsstorage:scanner/scanner)Сканер хранения$()"
+    },
+    {
+      "type": "text",
+      "flag": "mod:rftoolspower",
+      "title": "RFTools Power",
+      "text": "$(li)$(l:rftoolspower:powergeneration/coalgenerator)Генератор угля$() $(li)$(l:rftoolspower:powergeneration/endergenic)Эндергенный$() (+Созданная мощность, меньше потерь при удержании жемчуга) $(li)$(l:rftoolspower:powerstorage/dimensionalcell)размерная клетка$() (- Стоимость извлечения RF на большие расстояния, + RF/t выход) $(li)$(l:rftoolspower:powergeneration/blazingagitator)Блестящий агитатор$() (+ Качество смазочных материалов) $(li)$(l:rftoolspower:powergeneration/blazinggenerator)Взрывной генератор$() (+генерируемая энергия)"
+    },
+    {
+      "type": "text",
+      "flag": "mod:rftoolsdim",
+      "title": "RFTools Размеры",
+      "text": "$(li)$(l:rftoolsdim:dimlets/researcher)исследователь$() (+скорость) $(li)$(l:rftoolsdim:dimensions/dimension_builder)Строитель измерений$() (+скорость)"
+    },
+    {
+      "type": "text",
+      "flag": "mod:rftoolsbuilder",
+      "title": "Разработчик RFTools",
+      "text": "$(li)$(l:rftoolsbuilder:shield/shield_intro)Щитный проектор$() (+Ущерб) $(li)$(l:rftoolsbuilder:builder/builder_intro)Строитель$() (+скорость)"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Бесконечная колчан",
+  "icon": "minecraft:enchanted_book",
+  "category": "apotheosis:enchanting/enchantments",
+  "flag": "apotheosis:enchanting",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(2)Бесконечная колчан$() Это мастерское заклинание для луков.$(p)При стрельбе из лука стрелы не расходуются, независимо от типа.$(p)Считается прямым обновлением от $(9)Бесконечность$()."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Это очарование должно даже сделать стрелы из других модов бесконечными."
+    }
+  ]
+}

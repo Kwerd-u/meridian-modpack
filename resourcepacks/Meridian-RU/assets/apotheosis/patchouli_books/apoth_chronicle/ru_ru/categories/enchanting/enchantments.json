@@ -1,0 +1,7 @@
+{
+  "name": "Новые очарования",
+  "description": "Каждая запись в этом разделе подробно описывает новое очарование, добавленное Apothic Enchanting.$(p)Очарования от других модов, таких как Capturing, покрыты собственными секциями.",
+  "icon": "minecraft:enchanted_book",
+  "flag": "apotheosis:enchanting",
+  "parent": "apotheosis:enchanting/enchanting"
+}

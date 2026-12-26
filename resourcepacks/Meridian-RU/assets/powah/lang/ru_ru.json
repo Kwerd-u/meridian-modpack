@@ -1,0 +1,14 @@
+{
+  "block.powah.deepslate_uraninite_ore": "Уранинитовые руды Deepslate Uraninite Ore",
+  "block.powah.deepslate_uraninite_ore_dense": "Deepslate Uraninite Ore (Денс)",
+  "block.powah.deepslate_uraninite_ore_poor": "Уранинитовая руда Deepslate Uraninite Ore (Бедные)",
+  "gui.powah.jei.category.reactor.fuels": "Топливо реактора",
+  "tag.item.c.blue_ices": "Голубой лед",
+  "tag.item.c.dry_ices": "Сухой лёд",
+  "tag.item.c.ices": "Любой лед",
+  "tag.item.c.packed_ices": "Упакованный лед",
+  "tag.item.c.raw_uraninite_ores": "Сырые уранинитовые руды",
+  "tag.item.c.regular_ices": "Лёд",
+  "tag.item.c.uraninite_blocks": "Уранинитовые блоки",
+  "tag.item.c.uraninite_ores": "Уранинитовые ореса"
+}

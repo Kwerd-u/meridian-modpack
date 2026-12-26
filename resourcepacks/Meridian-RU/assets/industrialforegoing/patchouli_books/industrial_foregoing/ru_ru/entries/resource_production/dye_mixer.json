@@ -1,0 +1,17 @@
+{
+  "name": "Красочный миксер",
+  "icon": "industrialforegoing:dye_mixer",
+  "category": "industrialforegoing:resource_production",
+  "sortnum": 12,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Эта машина смешивает первичные красители для создания цветов радуги.$(br2)Например, если запрашиваемый $(6)краситель$() Он белый, и ему понадобится 1. $(4)Красный$(0), $(2)Зелёный$(0) и $(1)Синий$(0).$(br)Он будет потреблять $(6)30$()RF/t"
+    },
+    {
+      "type": "crafting",
+      "recipe": "industrialforegoing:dye_mixer"
+    }
+  ]
+}

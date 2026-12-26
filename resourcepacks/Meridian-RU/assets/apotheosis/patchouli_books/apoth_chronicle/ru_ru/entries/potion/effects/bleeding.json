@@ -1,0 +1,17 @@
+{
+  "name": "Кровотечение",
+  "icon": "apothic_attributes:textures/mob_effect/bleeding.png",
+  "category": "apotheosis:potion/effects",
+  "flag": "apotheosis:potion",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(c)Кровотечение$() Это отрицательный эффект, применяемый некоторыми аффиксами и бонусами драгоценных камней.$(p)Это заставляет вас принимать повреждения каждые две секунды."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Ущерб увеличивается с уровнем $(c)Кровотечение$().$(p)ущерб от $(c)Кровотечение$() Обходит броню."
+    }
+  ]
+}

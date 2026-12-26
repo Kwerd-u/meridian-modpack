@@ -1,0 +1,13 @@
+{
+  "name": "соблазнять",
+  "icon": "minecraft:enchanted_book",
+  "category": "apotheosis:enchanting/enchantments",
+  "flag": "apotheosis:enchanting",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)соблазнять$() Очарование мотыги.$(p)Когда вы держите мотыгу с этим очарованием в своей главной руке, все животные будут следовать за вами, как будто держа их предмет размножения."
+    }
+  ]
+}

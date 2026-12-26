@@ -1,0 +1,17 @@
+{
+  "name": "Фабрика каменных материалов",
+  "icon": "industrialforegoing:material_stonework_factory",
+  "category": "industrialforegoing:resource_production",
+  "sortnum": 0,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Следующее поколение $(6)булыжник$() Генератор.$(br2)Когда поставляется $(6)60$()RF/t и оба $(6)вода$() и $(6)лава$()Можно поручить создать определенные материалы.$(br)Этими материалами можно манипулировать посредством действий:$(br)$(li)Выплавка$(br)$(li)Дробление$(br)$(li)Создание"
+    },
+    {
+      "type": "crafting",
+      "recipe": "industrialforegoing:material_stonework_factory"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "craftingtweaks.configuration.client": "Клиент",
+  "craftingtweaks.configuration.client.disabledAddons": "Инвалидные аддоны",
+  "craftingtweaks.configuration.client.disabledAddons.tooltip": "Добавьте сюда модификаты модов, для которых вы хотите отключить поддержку Crafting Tweaks.",
+  "craftingtweaks.configuration.client.hideVanillaCraftingGuide": "Скрыть Ванильное ремесло гид",
+  "craftingtweaks.configuration.client.hideVanillaCraftingGuide.tooltip": "Мы оба знаем, что JEI намного лучше. Эта опция скрывает кнопку Ваниллы для книжки, вместо того, чтобы перемещать ее.",
+  "craftingtweaks.configuration.client.mode": "Режим",
+  "craftingtweaks.configuration.client.mode.tooltip": "Настройка на \"Неправильно\" для включения как кнопок, так и горячих клавиш. Настройка на \"Буттоны\" для включения только кнопок. Настройка на \"Хотки\" для включения только горячих клавиш. Настройка на \"Безопасный\" для полного отключения.",
+  "craftingtweaks.configuration.client.rightClickCraftsStack": "Скачать Crafts Stack",
+  "craftingtweaks.configuration.client.rightClickCraftsStack.tooltip": "Если установить правильно, щелчок правой кнопкой мыши по слоту в крафтовом столе создаст полный стек.",
+  "craftingtweaks.configuration.client.vanillaCraftingGuideOffsetX": "Оригинальное название: Vanilla Crafting Guide Offset X",
+  "craftingtweaks.configuration.client.vanillaCraftingGuideOffsetX.tooltip": "Сдвиньте с правой стороны при перепозиционировании кнопки книги рецептов ванили.",
+  "craftingtweaks.configuration.client.vanillaCraftingGuideOffsetY": "Оригинальное название: Vanilla Crafting Guide Offset Y",
+  "craftingtweaks.configuration.client.vanillaCraftingGuideOffsetY.tooltip": "Смещение сверху при перепозиционировании кнопки книги рецептов ванили.",
+  "craftingtweaks.configuration.common": "Обычный",
+  "craftingtweaks.configuration.common.compressDenylist": "Сжатие Denylist",
+  "craftingtweaks.configuration.common.compressDenylist.tooltip": "Список modid:name Записи, которые не будут обработаны компресс-ключом.",
+  "craftingtweaks.configuration.common.compressRequiresCraftingGrid": "Компресс требует крафтовой сетки",
+  "craftingtweaks.configuration.common.compressRequiresCraftingGrid.tooltip": "Установите это как ложное, если вы хотите, чтобы функция (de)compress работала за пределами создания графических интерфейсов (работает только в том случае, если она установлена на сервере во время инвентаризации игрока).",
+  "key.categories.craftingtweaks": "Ремесло Tweaks",
+  "key.craftingtweaks.transfer_stack": "Трансфер в Crafting Grid"
+}

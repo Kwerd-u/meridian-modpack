@@ -1,0 +1,54 @@
+{
+  "name": "Основные книги Spell",
+  "icon": "irons_spellbooks:iron_spell_book",
+  "category": "irons_spellbooks:root",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Ремесленные книги Spell Books",
+      "text": "Многие книги заклинаний могут быть изготовлены из комбинации ванильных и тайных материалов.Каждый дополнительный ярус увеличивает количество слотов книги заклинаний и часто поставляется с дополнительными бонусами, увеличивая мощность и количество заклинаний, которые она может содержать."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:copper_spell_book",
+      "recipe2": "irons_spellbooks:iron_spell_book"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:gold_spell_book",
+      "recipe2": "irons_spellbooks:diamond_spell_book"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:netherite_spell_book",
+      "recipe2": "irons_spellbooks:dragonskin_spell_book"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Оригинальное название: Spell Books",
+      "text": "Названные книги заклинаний можно найти во многих уголках мира, часто предлагая бонусы счастливчикам, ищущим в нужных местах."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "irons_spellbooks:rotten_spell_book",
+      "text": "То, что когда-то было более могущественной книгой, с тех пор сгнило, оставив только три страницы. Тем не менее, все еще более мощные, чем большинство книг о заклинаниях Overworld. Они могут быть разграблены из одинаково прогнивших мест по всему Overworld."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "irons_spellbooks:villager_spell_book",
+      "text": "Регулярная книга с небольшим благословением делает подходящий канал для божественной магии.Построение репутации у жителей деревни, особенно путем освобождения пленников от Архевокера, в конечном итоге обеспечит попадание в ваши руки."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "irons_spellbooks:blaze_spell_book",
+      "text": "Каждый Блэйз, без их ведома, приходит с одним из них, спрятанным, и трюк убивает их, надеясь, что он не превратится в пепел."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:druidic_spell_book",
+      "text": "Сильная магическая энергия все еще сохраняется в книге Гнилого Заклинания. Книга может быть благословлена заново, если будет применено надлежащее средство."
+    }
+  ]
+}

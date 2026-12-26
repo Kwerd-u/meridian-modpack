@@ -1,0 +1,13 @@
+{
+  "name": "Сточные воды (Bucket)",
+  "icon": "industrialforegoing:sewage_bucket",
+  "category": "industrialforegoing:agriculture_husbandry",
+  "sortnum": 13,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Жидкость, производимая $(l:agr_hus/sewer)Сборщик мусора$()Ты не хочешь знать об этом."
+    }
+  ]
+}

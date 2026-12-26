@@ -1,0 +1,17 @@
+{
+  "name": "Применятель зачарований",
+  "icon": "industrialforegoing:enchantment_applicator",
+  "category": "industrialforegoing:misc",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Эта машина функционирует так же, как наковальня, но вместо опыта она использует $(l:agr_husb/essence)Эссенция$()Он может захватить сущность из резервуара поверх стоимости слишком большой."
+    },
+    {
+      "type": "crafting",
+      "recipe": "industrialforegoing:enchantment_applicator"
+    }
+  ]
+}

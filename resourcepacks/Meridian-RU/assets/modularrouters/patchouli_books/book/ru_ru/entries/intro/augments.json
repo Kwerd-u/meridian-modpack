@@ -1,0 +1,19 @@
+{
+  "name": "Увеличение",
+  "icon": "modularrouters:augment_core",
+  "category": "modularrouters:intro",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(thing)Увеличение/$ Как будто $(l:intro/upgrades)улучшения/$ но вставлена в $(l:intro/modules)модуль/$ Вместо того, чтобы быть $(l:intro/modular_router)Маршрутизатор/$Каждый модуль имеет слоты для 4-х дополнений (некоторые дополнения могут быть сложены). Добавления улучшают или расширяют функциональность модуля различными способами."
+    },
+    {
+      "type": "image",
+      "images": [
+        "modularrouters:textures/patchouli/augments.png"
+      ],
+      "text": "$(italic)Вакуумный модуль с 6 дополнениями Range Up и дополнением XP Vacuum/$",
+      "border": true
+    }
+  ]
+}

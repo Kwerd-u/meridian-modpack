@@ -1,0 +1,10 @@
+{
+  "farmingforblockheads.configuration.disabledDefaultPresets": "Пресеты по умолчанию Disabled Default",
+  "farmingforblockheads.configuration.disabledDefaultPresets.tooltip": "Список предустановлений по умолчанию для отключения.",
+  "farmingforblockheads.configuration.enabledOptionalPresets": "Опциональные предустановки",
+  "farmingforblockheads.configuration.enabledOptionalPresets.tooltip": "Список дополнительных предустановок для включения.",
+  "farmingforblockheads.configuration.excludedGroups": "Исключенные группы",
+  "farmingforblockheads.configuration.excludedGroups.tooltip": "Перечень групп для отключения. Имеет приоритет перед включенными группами. Например, «продажа.семена» отключит все семена с рынка.",
+  "farmingforblockheads.configuration.includedGroups": "Включенные группы",
+  "farmingforblockheads.configuration.includedGroups.tooltip": "Список групп для включения. «по умолчанию» является псевдонимом для встроенных дефолтов (продажа. семена, продажа. саплинги и продажа. удобрения. Minecraft)."
+}

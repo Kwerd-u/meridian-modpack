@@ -1,0 +1,20 @@
+{
+  "name": "Модуль: Извлекатель Мк2",
+  "category": "modularrouters:modules",
+  "icon": "modularrouters:puller_module_2",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Это ведет себя как $(l:modules/puller_1)Пульс Mk1/$, но может извлекать предметы из несмежных запасов.$(p)Инвентарь может быть до 12 блоков (до 24 с) $(l:augments/range_up)Диапазон дополнений/$; четкая линия зрения $(italic)не/$ требуется."
+    },
+    {
+      "type": "text",
+      "text": "$(li)Чтобы выбрать целевой инвентарь, $(thing)Щелкните правой кнопкой мыши/$ Блок с модулем Puller Mk2 в руке. Вы получите сообщение-подтверждение.$(li)При проведении Puller Mk2 с целевым набором будет выделен целевой блок."
+    },
+    {
+      "type": "crafting",
+      "recipe": "modularrouters:puller_module_2",
+      "recipe2": "modularrouters:puller_module_2_x4"
+    }
+  ]
+}

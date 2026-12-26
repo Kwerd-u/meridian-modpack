@@ -1,0 +1,13 @@
+{
+  "name": "Скорость копания",
+  "icon": "minecraft:netherite_pickaxe",
+  "category": "apotheosis:adventure/attributes",
+  "flag": "apotheosis:adventure",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Увеличить свой $(9)Скорость копания$() Увеличивает скорость, с которой вы разбиваете блоки. При базовом значении 1,0 вы разбиваете блоки, как обычно.$(p)Найдено на инструментах, которые разбивают блоки, и ножницах."
+    }
+  ]
+}

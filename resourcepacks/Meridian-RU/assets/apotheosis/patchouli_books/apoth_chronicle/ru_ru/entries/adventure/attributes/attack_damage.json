@@ -1,0 +1,13 @@
+{
+  "name": "Ущерб от нападения",
+  "icon": "minecraft:diamond_sword",
+  "category": "apotheosis:adventure/attributes",
+  "flag": "apotheosis:adventure",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Ущерб от нападения$() Атрибут, который контролирует, насколько вредны ваши атаки.$(p)Как правило, оружие будет обеспечивать этот показатель."
+    }
+  ]
+}

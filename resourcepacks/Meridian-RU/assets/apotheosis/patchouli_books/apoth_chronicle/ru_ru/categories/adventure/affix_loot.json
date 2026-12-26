@@ -1,0 +1,7 @@
+{
+  "name": "Аффикс Лут",
+  "description": "Во время приключений вы можете столкнуться с предметами с различными бонусами.$(p)Это предметы крепления, реликвии прошлого с различной степенью мощности.",
+  "icon": "minecraft:chest",
+  "flag": "apotheosis:adventure",
+  "parent": "apotheosis:adventure/adventure"
+}

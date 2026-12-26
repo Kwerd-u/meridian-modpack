@@ -1,0 +1,135 @@
+{
+  "name": "Спаунер Рунс",
+  "icon": "apotheosis:spawner_rune",
+  "category": "apotheosis:spawner/spawner",
+  "flag": "apotheosis:spawner",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "После прочтения о $(l:apotheosis:spawner/stats)Статистика Spawner$()Возможно, вы задаетесь вопросом, как их изменить.$(p)Входить $(9)Спаунер Рунс$()Держите руну и щелкните правой кнопкой мыши $(9)Маб Спаунер$() применять его.$(p)Каждая руна и ее эффект видны в JEI под использованием Mob Spawners."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "apotheosis:spawner_chain",
+      "title": "Исполнитель: Spawner Chains",
+      "text": "Руны выкованы из $(9)Исполнитель: Spawner Chains$()который падает, когда нерест разрушается взрывом.$(p)Первоначальный взрыв запускает каскад, через несколько секунд он взрывается, засоряя землю хранимой толпой и множеством цепей."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "apotheosis:spawner_rune",
+      "title": "Бланк Рунес",
+      "text": "Как только у вас есть несколько цепей, первое, что вам нужно сделать, это создать какую-то пустоту. $(9)Спаунер Рунс$()."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Обновление рун",
+      "text": "Существует четыре основных руны обновления, по одной для каждого уровня World Tier над Haven.$(p)Эти руны изменяют базовую статистику: Min/Max Spawn Delay, Spawn Count, Max Entities и диапазон активации."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Руна пограничника",
+      "recipe": "apotheosis:frontier_spawner_upgrade_rune",
+      "text": "Каждая руна яруса создана вокруг яруса. $(9)Редкий материал$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Руна Вейфарера",
+      "recipe": "apotheosis:ascent_spawner_upgrade_rune",
+      "text": "Улучшения базового состояния увеличиваются с ярусом руны."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Руна альпиниста",
+      "recipe": "apotheosis:summit_spawner_upgrade_rune",
+      "text": "Высшие руны требуют $(9)Спаунер Руне Spawner Rune$() Редкие материалы."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Громовая Руна",
+      "recipe": "apotheosis:pinnacle_spawner_upgrade_rune",
+      "text": "Финальная руна создаст неудержимый двигатель создания толпы."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Стат Руне",
+      "text": "Для изменения других (неосновных) статистических данных требуется руна, предназначенная для этой статистики. Каждая статистика имеет одну руну, стоимость которой зависит от того, насколько сильным является эффект."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Диапазон нереста",
+      "recipe": "apotheosis:spawn_range_spawner_rune",
+      "text": "Эта руна меняет хребет Спауна Спаунера."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Контроль",
+      "recipe": "apotheosis:redstone_control_spawner_rune",
+      "text": "Эта руна дает нерестилителю контроль над красным камнем. Нерест не будет работать без сигнала красного камня."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Вечные сумерки",
+      "recipe": "apotheosis:ignore_light_spawner_rune",
+      "text": "Эта руна заставляет процесс нереста толпы игнорировать уровни света.$(p)Темные толпы могут нереститься на свету, и наоборот."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Тишина!",
+      "recipe": "apotheosis:silent_spawner_rune",
+      "text": "Эта руна заставляет все нерестовые толпы не издавать ни звука.$(p)Никаких шумов, никаких шумов, ничего."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Фонтан молодости",
+      "recipe": "apotheosis:youthful_spawner_rune",
+      "text": "Эта руна приведет к тому, что нерестовые толпы будут возвращены в свою младенческую форму.$(p)Если у них есть один, то если нет, ничего не случится."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Сожги их всех!",
+      "recipe": "apotheosis:burning_spawner_rune",
+      "text": "Эта руна заставляет нерестовые толпы поджигаться.$(p)Очевидно, что это не сработает, если толпа невосприимчива к огню."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "apotheosis:infused_spawner_rune",
+      "title": "Настоянные руны",
+      "text": "Более сильные руны нуждаются в $(9)Спаунер Руне Spawner Rune$()Они создаются с помощью инфузионного чародея."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Утечка мозгов",
+      "recipe": "apotheosis:no_ai_spawner_rune",
+      "text": "Эта влитая руна приводит к тому, что нерестовые толпы не имеют ИИ.$(p)В отличие от «истинных» мафиози, их все еще можно толкать."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Опровержение всей логики",
+      "recipe": "apotheosis:ignore_conditions_spawner_rune",
+      "text": "Эта влитая руна является прямым обновлением до $(9)Оригинальное название: Perpetual Twilight$().$(p)Все нерестовые условия, включая свет, будут проигнорированы. Пустое пространство по-прежнему требуется."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Одинокий в мире",
+      "recipe": "apotheosis:ignore_players_spawner_rune",
+      "text": "Эта влитая руна позволяет нерестилителю бежать без игрока поблизости.$(p)Толпам может быть одиноко."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Снова и снова",
+      "recipe": "apotheosis:echoing_spawner_rune",
+      "text": "Эта влитая руна дает эхо, что заставляет нерестовые толпы опустить дополнительную копию их таблицы добычи.$(p)Его можно применять несколько раз."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Перевернутые руны",
+      "text": "Удержание $(9)Нижний Кварц$() в нерабочее время, применяя руну, чтобы обратить вспять ее эффект.$(p)Кварц не потребляется.$(p)Руны не могут быть перевернуты."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Заметки",
+      "text": "Руны Stat уважают шапки, показанные в JEI, в то время как руны уровня устанавливают значения непосредственно.$(p)Держите Shift над нерестовым элементом, чтобы увидеть его статистику."
+    }
+  ]
+}

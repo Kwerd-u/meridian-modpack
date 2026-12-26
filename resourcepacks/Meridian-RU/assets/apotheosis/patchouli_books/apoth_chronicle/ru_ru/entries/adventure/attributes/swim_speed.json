@@ -1,0 +1,13 @@
+{
+  "name": "Скорость плавания",
+  "icon": "minecraft:kelp",
+  "category": "apotheosis:adventure/attributes",
+  "flag": "apotheosis:adventure",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Скорость плавания$() Это модификатор вашей реальной скорости плавания. Если ваша скорость плавания была 200%, yВы будете плавать вдвое быстрее.$(p)Найден только на сапогах."
+    }
+  ]
+}

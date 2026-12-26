@@ -1,0 +1,16 @@
+{
+  "name": "Нашел жука?",
+  "icon": "minecraft:tnt",
+  "category": "rftoolsbase:category_basics",
+  "priority": "true",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Если вы нашли ошибку в одном из моих модов, пожалуйста, сообщите об этом по одной из этих ссылок! (если вы не нашли ее в модпаке - в этом случае вы захотите сначала сообщить об этом производителям пакетов, чтобы они могли определить, является ли это ошибкой на их конце)."
+    },
+    {
+      "type": "text",
+      "text": "$(li)$(l:https://github.com/McJtyMods/DeepResonance/issues)Глубокий резонанс$() $(li)$(l:https://github.com/McJtyMods/RFToolsBase/issues)База RFTools$() $(li)$(l:https://github.com/McJtyMods/RFToolsBuilder/issues)Разработчик RFTools$() $(li)$(l:https://github.com/McJtyMods/RFToolsControl/issues)Управление RFTools$() $(li)$(l:https://github.com/McJtyMods/RFToolsDimensions/issues)RFTools Размеры$() $(li)$(l:https://github.com/McJtyMods/RFToolsPower/issues)RFTools Power$() $(li)$(l:https://github.com/McJtyMods/RFToolsStorage/issues)Хранение RFTools$() $(li)$(l:https://github.com/McJtyMods/RFToolsUtility/issues)RFTools Утилита$() $(li)$(l:https://github.com/McJtyMods/XNet/issues)XNet$()"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Удар щитом",
+  "icon": "minecraft:enchanted_book",
+  "category": "apotheosis:enchanting/enchantments",
+  "flag": "apotheosis:enchanting",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Удар щитом$() Это щитовое очарование.$(p)Это заставляет атаки ближнего боя с этим щитом наносить дополнительный ущерб на уровне.$(p)Однако, нападая на $(9)Удар щитом$() Это приводит к дополнительному повреждению долговечности."
+    }
+  ]
+}

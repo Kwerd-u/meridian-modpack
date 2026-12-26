@@ -1,0 +1,13 @@
+{
+  "name": "Любопытство",
+  "icon": "curios:textures/slot/empty_charm_slot.png",
+  "category": "apotheosis:potion/charms",
+  "flag": "&apotheosis:potion,apotheosis:curiosloaded",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Когда у вас есть $(9)Любопытство$() установленный, вы можете оборудовать зелья шарм в $(9)Амулет$() Слот.$(p)Они будут работать так же, как и в инвентаре."
+    }
+  ]
+}

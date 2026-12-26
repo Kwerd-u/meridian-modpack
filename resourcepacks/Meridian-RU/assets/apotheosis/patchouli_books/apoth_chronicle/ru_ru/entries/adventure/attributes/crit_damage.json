@@ -1,0 +1,13 @@
+{
+  "name": "Крит урон",
+  "icon": "minecraft:netherite_axe",
+  "category": "apotheosis:adventure/attributes",
+  "flag": "apotheosis:adventure",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Крит урон$() Модификатор повреждений для ваших критических ударов.$(p)Скачайте также используйте значение Crit Damage вместо обычного множителя 1.5x.$(p)Найдено на оружии."
+    }
+  ]
+}

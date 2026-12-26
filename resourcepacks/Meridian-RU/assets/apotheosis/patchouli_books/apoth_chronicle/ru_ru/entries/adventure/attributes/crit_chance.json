@@ -1,0 +1,17 @@
+{
+  "name": "Шанс крита",
+  "icon": "minecraft:netherite_sword",
+  "category": "apotheosis:adventure/attributes",
+  "flag": "apotheosis:adventure",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Шанс крита$() вероятность того, что любой ущерб, который вы нанесете, станет критической стачкой.% aПозволь тебе выполнять мультикриты.$(p)Найдено на оружии."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Размер ущерба, наносимого вашей сделке с критическими ударами, зависит от вашей $(l:apotheosis:adventure/attributes/crit_damage)Крит урон$()."
+    }
+  ]
+}

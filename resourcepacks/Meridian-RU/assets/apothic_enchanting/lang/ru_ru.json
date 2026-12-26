@@ -1,0 +1,21 @@
+{
+  "apothic_enchanting:max_eterna": "Макс Этерна",
+  "apothic_enchanting:max_eterna.desc": "Максимальное количество Этерны вы можете использовать в чарующем столе.",
+  "block.apothic_enchanting.apothic_enchanting_table": "Апотический очаровательный стол",
+  "block.apothic_enchanting.apothic_enchanting_table.desc": "Косметический вариант Завораживающего стола.",
+  "block.apothic_enchanting.basic_bookshelf": "Базовая книжная полка",
+  "block.apothic_enchanting.raven_enchanting_table": "Очаровательный стол ворона",
+  "block.apothic_enchanting.raven_enchanting_table.desc": "Позволяет вручную настраивать ядро очаровательной статистики.",
+  "gui.apothic_enchanting.enchant.eterna.limited": "Ограниченный %s Свой атрибут Max Eterna",
+  "gui.apothic_enchanting.enchant.eterna.limited.world_tier": "Ограниченный %s Ваш мировой уровень (CTRL + T)",
+  "item.apothic_enchanting.music_disc_arcana": "Пластинка",
+  "item.apothic_enchanting.music_disc_eterna": "Пластинка",
+  "item.apothic_enchanting.music_disc_quanta": "Пластинка",
+  "jukebox_song.apothic_enchanting.arcana": "Фейерл - Аркан",
+  "jukebox_song.apothic_enchanting.eterna": "Фейерл - Этерна",
+  "jukebox_song.apothic_enchanting.quanta": "Файрел - Кванта",
+  "subtitle.apothic_enchanting.music_disc.arcana": "Фейерл - Аркан",
+  "subtitle.apothic_enchanting.music_disc.eterna": "Фейерл - Этерна",
+  "subtitle.apothic_enchanting.music_disc.quanta": "Файрел - Кванта",
+  "text.apothic_enchanting.star_prefix": "🌟 "
+}

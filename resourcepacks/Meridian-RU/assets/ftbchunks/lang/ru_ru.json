@@ -1,0 +1,22 @@
+{
+  "ftbchunks.admin_bypass_reminder": "Напоминание: в настоящее время включен обход администратора FTB Chunks.\nВы можете переключать это с помощью «/ftbchunks admin bypass_protection».",
+  "ftbchunks.claim_mode.circle": "Циркулярная претензия",
+  "ftbchunks.claim_mode.freehand": "Фриханд утверждает",
+  "ftbchunks.claim_mode.rectangle": "прямоугольные претензии",
+  "ftbchunks.config.client": "Настройки клиента",
+  "ftbchunks.config.client.appearance.claim_mode": "Чанк утверждает моду",
+  "ftbchunks.config.client.minimap.reticle": "Сетчатые линии",
+  "ftbchunks.config.client.minimap.text_above_minimap": "Показать текст выше мини-карты",
+  "ftbchunks.config.server": "Настройки сервера",
+  "ftbchunks.config.server.fire_spread_protection": "Защита от пожаров",
+  "ftbchunks.config.server.fire_spread_protection.tooltip": "Если это правда, огонь не распространяется по претензиям, принадлежащим различным командам (если только целевое требование не имеет публичных разрешений на «редактирование блока»).\nЛожная по умолчанию; включение этого может потенциально привести к проблемам с производительностью сервера, особенно когда многие блоки горят.\nЕсли «disable_protection» установлен на истинном уровне, этот параметр игнорируется.",
+  "ftbchunks.config.server.flowing_fluid_protection": "Защита от текучей жидкости",
+  "ftbchunks.config.server.flowing_fluid_protection.tooltip": "Если это правда, то жидкости не могут течь горизонтально по претензиям, принадлежащим различным командам (если целевое требование не имеет публичных разрешений на «редактирование блока»).\nЛожно по умолчанию; включение этого может потенциально привести к проблемам производительности сервера, поскольку клещи потока жидкости проверяются очень часто, особенно для больших тел текучих жидкостей.\nЕсли «disable_protection» установлен на истинном уровне, этот параметр игнорируется.",
+  "ftbchunks.config.server.nether_portal_creation": "Создание портала Nether",
+  "ftbchunks.config.server.nether_portal_creation.tooltip": "Как действовать, если ваниль пытается создать портал для игрока в куске, который заявлен другой командой\nno_portal: позволяет игроку телепортироваться, но не создает структуру портала\nНеисправность: полностью исключить телепортацию\nРазрешить: просто идите вперед и создайте портал как обычно",
+  "ftbchunks.fps": "FPS: %d",
+  "ftbchunks.gui.edit": "Изменить",
+  "ftbchunks.gui.edit_waypoint": "Изменить метку",
+  "ftbchunks.nether_portal.failure": "Телепортироваться здесь нельзя: удаленное создание портала предотвращено!",
+  "ftbchunks.nether_portal.no_portal": "Телепортация разрешена, создание портала не допускается."
+}

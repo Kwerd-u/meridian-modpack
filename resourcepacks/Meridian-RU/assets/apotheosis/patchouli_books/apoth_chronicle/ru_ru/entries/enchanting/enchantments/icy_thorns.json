@@ -1,0 +1,13 @@
+{
+  "name": "Ледяные шипы",
+  "icon": "minecraft:enchanted_book",
+  "category": "apotheosis:enchanting/enchantments",
+  "flag": "apotheosis:enchanting",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Ледяные шипы$() Это заклинание на грудных пластинах.$(p)Он применяет медлительность к нападающим. Шанс приложения и эффект шкалы силы с уровнем очарования.$(p)Он является эксклюзивным с $(9)шипы$()."
+    }
+  ]
+}

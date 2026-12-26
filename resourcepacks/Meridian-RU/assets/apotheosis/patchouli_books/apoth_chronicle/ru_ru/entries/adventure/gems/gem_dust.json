@@ -1,0 +1,21 @@
+{
+  "name": "Самоцветная пыль",
+  "icon": "apotheosis:gem_dust",
+  "category": "apotheosis:adventure/gems",
+  "flag": "apotheosis:adventure",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "apotheosis:gem_dust",
+      "link_recipe": true,
+      "text": "Все Апофические Драгоценности могут быть сведены к $(br)$(9)Самоцветная пыль$() через дробление.$(p)Один из способов - раздавить их наковальней. $(br)в мире."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "apotheosis:salvaging_table",
+      "title": "Спасательные камни",
+      "text": "После того, как вы раздавили несколько драгоценных камней наковальней, вы можете создать и использовать $(9)Стол утилизации$() Вместо этого."
+    }
+  ]
+}

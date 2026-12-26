@@ -1,0 +1,13 @@
+{
+  "name": "Бензопила",
+  "icon": "minecraft:enchanted_book",
+  "category": "apotheosis:enchanting/enchantments",
+  "flag": "apotheosis:enchanting",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(2)Бензопила$() Это мастерство, которое можно применить к топорам.$(p)При разбивании дерева будет собрано все дерево.$(p)При этом используется долговечность от топора."
+    }
+  ]
+}

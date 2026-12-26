@@ -1,0 +1,16 @@
+{
+  "name": "Постройщик визеров",
+  "icon": "industrialforegoing:wither_builder",
+  "category": "industrialforegoing:agriculture_husbandry",
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Машина, используемая для завязывания завязаний.  $(6)3 Увядшие черепа$() и $(6)4 Soulsand$(), он будет полностью строить сухую нерестовую структуру в рабочей зоне."
+    },
+    {
+      "type": "crafting",
+      "recipe": "industrialforegoing:wither_builder"
+    }
+  ]
+}

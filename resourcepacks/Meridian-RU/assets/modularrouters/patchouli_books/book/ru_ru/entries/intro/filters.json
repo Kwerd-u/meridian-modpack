@@ -1,0 +1,19 @@
+{
+  "name": "Умные фильтры",
+  "icon": "modularrouters:bulk_item_filter",
+  "category": "modularrouters:intro",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(thing)Умные фильтры/$ может быть вставлен в $(l:intro/modules)модуль/$ Вместо того, чтобы просто пытаться сопоставить с элементом напрямую, фильтры имеют специальную функцию сопоставления.$(p)Например, в $(l:filters/bulk_item)Фильтр: Предметный/$ Он может эффективно сопоставляться с 54 различными предметами, а его элементы могут быть настроены из существующего инвентаря."
+    },
+    {
+      "type": "image",
+      "images": [
+        "modularrouters:textures/patchouli/bulk_filter.png"
+      ],
+      "text": "$(italic)Фильтр элементов Bulk установлен в модуле Puller Mk2/$",
+      "border": true
+    }
+  ]
+}

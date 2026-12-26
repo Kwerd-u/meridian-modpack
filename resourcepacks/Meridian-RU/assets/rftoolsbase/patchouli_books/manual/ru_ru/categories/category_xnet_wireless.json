@@ -1,0 +1,7 @@
+{
+  "name": "Беспроводные сети",
+  "description": "Подключение нескольких сетей беспроводным способом",
+  "parent": "rftoolsbase:category_xnet",
+  "icon": "xnet:antenna",
+  "sortnum": 30
+}

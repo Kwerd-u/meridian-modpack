@@ -1,0 +1,13 @@
+{
+  "name": "Спаунеры Swarm Spawners",
+  "icon": "minecraft:spider_eye",
+  "category": "apotheosis:adventure/rogue_spawners",
+  "flag": "apotheosis:adventure",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Роевой нерест - это мерзкий подтип нерестового нереста, который будет нерестить толпы в больших количествах очень быстро.$(p)Как правило, они ограничены более слабыми толпами, часто разновидностью паукообразных, поэтому они не являются пугающе подавляющими."
+    }
+  ]
+}

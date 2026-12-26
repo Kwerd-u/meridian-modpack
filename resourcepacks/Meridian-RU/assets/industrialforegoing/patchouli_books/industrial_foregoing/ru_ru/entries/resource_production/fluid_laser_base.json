@@ -1,0 +1,17 @@
+{
+  "name": "Основа жидкостного лазера",
+  "icon": "industrialforegoing:fluid_laser_base",
+  "category": "industrialforegoing:resource_production",
+  "sortnum": 15,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Когда он полностью заряжен на $(l:resource_production/laser_drill)Лазерная дрель$() Для этого потребуется специальный катализатор, который не будет потребляться, а машина должна быть помещена в конкретный биом и бурить на определенной глубине. $(br2)Некоторым жидкостям может потребоваться сущность под машиной для производства жидкости. $(br2)Проверяйте JEI на наличие ценностей."
+    },
+    {
+      "type": "crafting",
+      "recipe": "industrialforegoing:fluid_laser_base"
+    }
+  ]
+}

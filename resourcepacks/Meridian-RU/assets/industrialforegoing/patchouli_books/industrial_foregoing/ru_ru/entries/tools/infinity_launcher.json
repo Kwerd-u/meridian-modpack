@@ -1,0 +1,17 @@
+{
+  "name": "Бесконечный лаунчер",
+  "icon": "industrialforegoing:infinity_launcher",
+  "category": "industrialforegoing:tools",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Infinity Launcher - это инструмент, который позволяет захватывать или освобождать объекты из инструмента заключения мафии в диапазоне. При выборе режима в GUI и запуске пусковой установки вы сможете выпускать или захватывать толпы, используя MIT в своем инвентаре."
+    },
+    {
+      "type": "industrialforegoing:dissolution",
+      "recipe": "industrialforegoing:dissolution_chamber/infinity_launcher"
+    }
+  ]
+}

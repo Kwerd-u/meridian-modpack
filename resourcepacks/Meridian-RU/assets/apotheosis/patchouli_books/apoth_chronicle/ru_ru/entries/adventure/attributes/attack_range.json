@@ -1,0 +1,13 @@
+{
+  "name": "Диапазон взаимодействия с объектом",
+  "icon": "minecraft:skeleton_skull",
+  "category": "apotheosis:adventure/attributes",
+  "flag": "apotheosis:adventure",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Твой $(9)Диапазон взаимодействия с объектом$() Это максимальное расстояние, на котором вы можете атаковать цели с помощью оружия ближнего боя.$(p)Обычно встречается на оружии."
+    }
+  ]
+}

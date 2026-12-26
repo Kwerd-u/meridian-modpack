@@ -1,0 +1,17 @@
+{
+  "name": "Лазерная основа",
+  "icon": "industrialforegoing:ore_laser_base",
+  "category": "industrialforegoing:resource_production",
+  "sortnum": 14,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Когда он полностью заряжен на $(l:resource_production/laser_drill)Лазерная дрель$() Каждая руда, которая может быть произведена, имеет вес, основанный на биоме, в который помещается машина, и глубине, в которой машина сконфигурирована для добычи. $(br2)Лазерные линзы увеличивают вес произведенной руды. $(br2)Проверяйте JEI на наличие ценностей."
+    },
+    {
+      "type": "crafting",
+      "recipe": "industrialforegoing:ore_laser_base"
+    }
+  ]
+}

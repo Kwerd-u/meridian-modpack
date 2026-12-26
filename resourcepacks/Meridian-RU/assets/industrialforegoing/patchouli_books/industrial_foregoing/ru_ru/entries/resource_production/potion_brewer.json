@@ -1,0 +1,17 @@
+{
+  "name": "Зельеварщик",
+  "icon": "industrialforegoing:potion_brewer",
+  "category": "industrialforegoing:resource_production",
+  "sortnum": 9,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Автоматический ванильный пивовар.$(br2)Когда поставляется $(6)Энергия$() Он будет создавать зелье из предоставленных ингредиентов.$(br)Пустые бутылки заполняются, если внутренние $(6)вода$() Контейнер заполнен и не будет потребляться. $(br2)Зелье должно быть настроено в зеленый фильтр, чтобы иметь возможность извлекать любые зелья."
+    },
+    {
+      "type": "crafting",
+      "recipe": "industrialforegoing:potion_brewer"
+    }
+  ]
+}

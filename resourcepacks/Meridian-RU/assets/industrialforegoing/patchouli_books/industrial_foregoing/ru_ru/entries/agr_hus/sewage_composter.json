@@ -1,0 +1,17 @@
+{
+  "name": "Грязевой компостер",
+  "icon": "industrialforegoing:sewage_composter",
+  "category": "industrialforegoing:agriculture_husbandry",
+  "sortnum": 14,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Когда предоставляется $(l:agr_hus/sewage)Грязь$() Эта машина будет создавать $(l:agr_hus/fertilizer)Удобритель$() От него."
+    },
+    {
+      "type": "crafting",
+      "recipe": "industrialforegoing:sewage_composter"
+    }
+  ]
+}

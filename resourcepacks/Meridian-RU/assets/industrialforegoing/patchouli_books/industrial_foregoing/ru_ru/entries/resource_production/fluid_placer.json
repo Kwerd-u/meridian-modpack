@@ -1,0 +1,17 @@
+{
+  "name": "Жидкостный установщик",
+  "icon": "industrialforegoing:fluid_placer",
+  "category": "industrialforegoing:resource_production",
+  "sortnum": 4,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Он помещает жидкости.$(br2)Он будет помещать жидкость из внутреннего контейнера и использовать ее. $(6)1000$()RF."
+    },
+    {
+      "type": "crafting",
+      "recipe": "industrialforegoing:fluid_placer"
+    }
+  ]
+}

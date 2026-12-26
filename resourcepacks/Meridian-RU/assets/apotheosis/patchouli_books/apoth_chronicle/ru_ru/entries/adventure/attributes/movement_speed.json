@@ -1,0 +1,13 @@
+{
+  "name": "Скорость движения",
+  "icon": "minecraft:leather_boots",
+  "category": "apotheosis:adventure/attributes",
+  "flag": "apotheosis:adventure",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Твой $(9)Скорость движения$() Это скорость, с которой вы двигаетесь относительно нормальной скорости ходьбы игрока.$(p)Этот показатель может быть обеспечен практически любым предметом."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "bonus.tombstone.enhanced_grave_prayer": "Укрепляйте свои молитвы в могилах, предоставляя множество полезных эффектов.",
+  "effect.tombstone.silent_bond": "Безмолвный Бонд",
+  "entity.tombstone.flying_carpet": "Летающий ковёр",
+  "readable_scroll.nights_of_nour.author": "The Endless Storyteller",
+  "readable_scroll.nights_of_nour.title": "Ночи Нура",
+  "stat.tombstone.nights_of_nour": "Ночи Нура",
+  "tombstone.command.tbreadable.usage": "Предоставляет копию свитков, уже полученных из повествования\n/хлебный <narrative>",
+  "tombstone.compendium.flying_carpet.desc": "Летающий ковер - это крепление, которое позволяет вам путешествовать по воздуху и под водой, двигаясь в том направлении, в котором вы смотрите.\nНажмите на него правым кликом (или сдвиньте правый клик, чтобы вызвать его без установки непосредственно).\nОн заряжается, паря над песком души.",
+  "tombstone.item.flying_carpet": "Летающий ковёр",
+  "tombstone.item.flying_carpet.desc": "Ковер может пронести вас по воздуху или под водой в направлении вашего взгляда.",
+  "tombstone.item.flying_carpet.use": "Правильный клик, чтобы наступить на ковер",
+  "tombstone.item.ritual_flute.use": "Нажмите правой кнопкой мыши на подходящий блок, чтобы воспроизвести мелодию, связанную с выученным ритуалом.",
+  "tombstone.item.sarheed_lamp": "Лампа Сархида",
+  "tombstone.message.flight_not_allowed": "Летающие крепления на сервере не допускаются",
+  "tombstone.message.heal_coral.success": "Вы оживили мертвый коралл",
+  "tombstone.message.no_scroll_found": "Вы не нашли свитка для этого повествования.",
+  "tombstone.message.readable.success": "Вы получили ранее полученные свитки истории %1$s: %2$s/%3$s",
+  "tombstone.message.unknown_narrative": "Неизвестный рассказ: %s",
+  "tombstone.message.watcher_knowledge_4.find_nights_of_nour": "Вы должны найти все части Ночей Нура.",
+  "tombstone.message.watcher_knowledge_4.unlocked": "Ашкар наконец-то свободен и оставляет вам летающий ковер в знак благодарности.",
+  "tombstone.perk.memento_mori": "Мементо Мори"
+}

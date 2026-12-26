@@ -1,0 +1,17 @@
+{
+  "name": "Обнаружитель мобов",
+  "icon": "industrialforegoing:mob_detector",
+  "category": "industrialforegoing:misc",
+  "sortnum": 6,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Эта машина будет обнаруживать, сколько объектов находится перед ней, и она будет излучать сигнал красного камня в задней части с той же силой, что и количество обнаруженных объектов."
+    },
+    {
+      "type": "crafting",
+      "recipe": "industrialforegoing:mob_detector"
+    }
+  ]
+}

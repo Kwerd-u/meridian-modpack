@@ -1,0 +1,6 @@
+{
+  "name": "Зелья",
+  "description": "$(9)Апофические атрибуты$() отвечает за некоторые новые зелья и новые рецепты зелья.",
+  "icon": "minecraft:potion",
+  "flag": "apotheosis:potion"
+}

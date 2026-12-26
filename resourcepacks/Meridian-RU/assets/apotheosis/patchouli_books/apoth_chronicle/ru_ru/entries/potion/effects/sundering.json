@@ -1,0 +1,17 @@
+{
+  "name": "Раскалывание",
+  "icon": "apothic_attributes:textures/mob_effect/sundering.png",
+  "category": "apotheosis:potion/effects",
+  "flag": "apotheosis:potion",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Позиция о $(c)Раскалывание$() Это отрицательный эффект.$(p)При этом под его воздействием весь полученный ущерб увеличивается на 20% pУровень."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Он служит прямым противодействием сопротивлению и является аддитивным с сопротивлением.$(p)Если бы у вас были Sundering II и Resistance II, вы бы получили нормальный урон."
+    }
+  ]
+}

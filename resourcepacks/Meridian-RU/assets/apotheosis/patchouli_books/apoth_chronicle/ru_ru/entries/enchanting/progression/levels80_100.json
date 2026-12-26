@@ -1,0 +1,32 @@
+{
+  "name": "Уровни 80 - 100",
+  "icon": "apothic_enchanting:endshelf",
+  "category": "apotheosis:enchanting/progression",
+  "flag": "apotheosis:enchanting",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "title": "Достижение уровня 90",
+      "item": "apothic_enchanting:infused_breath",
+      "text": "Для доступа к предпоследнему уровню требуется таблица уровня 80 и доступ к $(9)Драконье дыхание$().$(p)С их помощью вы можете создавать $(9)Наполненное драконье дыхание$(), основной компонент $(9)Полки для ногтей$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Достижение уровня 90",
+      "recipe": "apothic_enchanting:endshelf",
+      "recipe2": "apothic_enchanting:pearl_endshelf"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Достижение уровня 100",
+      "item": "minecraft:dragon_head",
+      "text": "Самый высокий уровень, который может достичь Очаровательный стол, - это уровень 100, но только одна полка может обеспечить такую большую мощность.$(p)Создание такой полки требует выхода во внешний конец, чтобы получить $(9)Голова дракона$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Достижение уровня 100",
+      "recipe": "apothic_enchanting:draconic_endshelf",
+      "text": "Одиночный $(9)Дракониевая книжная полка края$() Обеспечивает достаточную сырую прочность, чтобы поднять таблицу с уровня 90 до уровня 100.$(p)Тем не менее, он не предоставляет никаких других бонусов."
+    }
+  ]
+}

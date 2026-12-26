@@ -1,0 +1,29 @@
+{
+  "name": "Том утилизации",
+  "icon": "apothic_enchanting:scrap_tome",
+  "category": "apotheosis:enchanting/utility",
+  "flag": "apotheosis:enchanting",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Tome of Scrapping - это способ извлечения очарования из предмета.$(p)Сочетание одного с другим предметом в наковальне уничтожит другой предмет и сделает книгу с некоторыми из заклинаний наугад."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "apothic_enchanting:scrap_tome",
+      "text": "Вы всегда будете получать половину заклинаний (округленных).$(p)Выбранные заклинания основаны на ваших $(l:apotheosis:enchanting/table/seed)Очаровательные семена$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Высшая скребка",
+      "item": "apothic_enchanting:improved_scrap_tome",
+      "text": "The $(9)Том превосходной утилизации$() Это обновленная версия Tome of Scrapping.$(p)Он извлекает все чары на предмете, а не половину из них."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "apothic_enchanting:extraction_tome",
+      "text": "The $(9)Том извлечения$() Это усовершенствованная версия Tome of Scrapping.$(p)Он извлекает все чары из предмета и не разрушает предмет в процессе."
+    }
+  ]
+}

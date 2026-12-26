@@ -1,0 +1,5 @@
+{
+  "configuration.mekanismtools.server.gear_spawn_chance.refined_glowstone.chance.multiple_piece": "Шанс нескольких частей",
+  "constants.mekanismtools.mod_name": "Меканизм: инструменты",
+  "tooltip.mekanismtools.hp": "HP: %1$s"
+}

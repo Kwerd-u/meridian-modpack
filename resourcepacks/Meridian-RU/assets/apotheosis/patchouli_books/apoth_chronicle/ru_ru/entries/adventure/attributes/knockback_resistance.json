@@ -1,0 +1,13 @@
+{
+  "name": "Сопротивление отталкиванию",
+  "icon": "minecraft:shulker_shell",
+  "category": "apotheosis:adventure/attributes",
+  "flag": "apotheosis:adventure",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Сопротивление отталкиванию$() Это то, насколько вы устойчивы к атакам, но при максимальном значении вы невосприимчивы к нокбэку.$(p)Обычно это броня или щиты."
+    }
+  ]
+}

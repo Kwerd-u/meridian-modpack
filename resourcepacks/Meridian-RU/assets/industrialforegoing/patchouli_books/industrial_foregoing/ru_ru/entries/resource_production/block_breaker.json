@@ -1,0 +1,17 @@
+{
+  "name": "Разрушитель блоков",
+  "icon": "industrialforegoing:block_breaker",
+  "category": "industrialforegoing:resource_production",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Разбивает любой блок перед ним и помещает его во внутренний инвентарь, за счет $(6)1000$()РЧ за операцию."
+    },
+    {
+      "type": "crafting",
+      "recipe": "industrialforegoing:block_breaker"
+    }
+  ]
+}

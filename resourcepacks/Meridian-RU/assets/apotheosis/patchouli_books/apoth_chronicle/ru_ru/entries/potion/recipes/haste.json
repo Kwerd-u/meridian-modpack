@@ -1,0 +1,19 @@
+{
+  "name": "Ускорение",
+  "icon": "minecraft:textures/mob_effect/haste.png",
+  "category": "apotheosis:potion/recipes",
+  "flag": "apotheosis:potion",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Ускорение$() Это еще один полезный эффект, который не имеет рецепта ванили.$(p)Каждый уровень дает +20% mСкорость."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Рецепт пивоварения",
+      "item": "minecraft:mushroom_stew",
+      "text": "Это зелье может быть изготовлено с неловким питоном и некоторым грибным рагу.$(p)Он может быть расширен, усилен или превращен в плесневое зелье с обычными ингредиентами."
+    }
+  ]
+}

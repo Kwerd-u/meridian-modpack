@@ -1,0 +1,13 @@
+{
+  "custom.goblintraders.lore": "Специальный предмет, переработанный гоблином с улучшенными атрибутами",
+  "custom.goblintraders.moon_boots": "Лунные сапоги",
+  "custom.goblintraders.mystery_map": "Таинственная карта",
+  "custom.goblintraders.tuned": "Гоблин настроенный",
+  "entity.goblintraders.goblin_trader": "Гоблин Трейдер",
+  "entity.goblintraders.vein_goblin_trader": "Вайн Гоблин Трейдер",
+  "item.goblintraders.goblin_trader_spawn_egg": "Гоблин Трейдер Спаун Яйцо",
+  "item.goblintraders.vein_goblin_trader_spawn_egg": "Вайн Гоблин Трейдер Спаун Яйцо",
+  "stat.goblintraders.trade_with_goblin": "Торговля с гоблинами",
+  "subtitle.goblintraders.goblin_trader.annoyed_grunt": "Раздосадованный Грюнт",
+  "subtitle.goblintraders.goblin_trader.idle_grunt": "Идли Грюнт"
+}

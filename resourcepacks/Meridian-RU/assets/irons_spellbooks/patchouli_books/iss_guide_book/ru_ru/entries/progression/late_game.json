@@ -1,0 +1,78 @@
+{
+  "name": "Поздняя игра",
+  "icon": "irons_spellbooks:arcane_anvil",
+  "category": "irons_spellbooks:root",
+  "sortnum": -1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Волшебная наковальня",
+      "text": "Поздняя игра достигается за счет получения нитерита и огромного количества основных ресурсов, а также за счет наковальни Аркан.$(br2)Arcane Anvil - это самая мощная крафтовая станция, используемая для выравнивания ваших свитков, обновления брони и книг заклинаний, а также для наполнения оружия заклинаниями."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:arcane_anvil"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Больше книг с заклинаниями",
+      "text": "Здесь показаны лучшие книги заклинаний. Разрушенная книга найдена в Древних Городах",
+      "recipe": "irons_spellbooks:netherite_spell_book"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:dragonskin_spell_book",
+      "text": "Dragonskin сбрасывается Ender Dragon"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:cryomancer_helmet",
+      "recipe2": "irons_spellbooks:pyromancer_helmet",
+      "title": "Школьная доспеховая"
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Оригинальное название: Cryomancer Armor",
+      "entity": "minecraft:armor_stand{ArmorItems:[{id:'irons_spellbooks:cryomancer_boots',Count:1b},{id:'irons_spellbooks:cryomancer_leggings',Count:1b},{id:'irons_spellbooks:cryomancer_chestplate',Count:1b},{id:'irons_spellbooks:cryomancer_helmet',Count:1b}],NoBasePlate:1b}",
+      "text": "Школьная броня изготовлена из подпольной ткани и определенной школьной руны, следуя этому шаблону."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "irons_spellbooks:upgrade_orb",
+      "title": "Улучшение",
+      "text": "Обновления являются конечной формой прогрессии. По умолчанию можно обновить любую броню, а также книги заклинаний.$(br2)Обновление шаров конкретного атрибута производится из базового обновления шара, и 8 рун нужного атрибута."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:upgrade_orb",
+      "recipe2": "irons_spellbooks:fire_upgrade_orb"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Обновление крафтовых материалов",
+      "enable_visualize": false,
+      "multiblock": {
+        "pattern": [
+          [
+            " D S ",
+            "DA0PF"
+          ]
+        ],
+        "mapping": {
+          "D": "minecraft:deepslate",
+          "A": "irons_spellbooks:deepslate_mithril_ore",
+          "P": "irons_spellbooks:armor_pile",
+          "S": "minecraft:soul_sand",
+          "F": "minecraft:soul_fire"
+        }
+      },
+      "text": "Митрил - редкая руда Overworld, найденная ниже y = -38 и не подвергающаяся воздействию воздуха."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "irons_spellbooks:citadel_keeper",
+      "text": "Синдер Эссенция сбрасывается с Древних Рыцарей, которые могут быть разбужены разбивкой груд брони в нижнем."
+    }
+  ]
+}

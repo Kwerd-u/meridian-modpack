@@ -1,0 +1,17 @@
+{
+  "moogs_structures.cloth_required.message": "Конфигурационный экран Moog's Structure Lib требует интерфейса Cloth Config API. Установите его для настройки в игре.",
+  "moogs_structures.cloth_required.title": "Структура Муга Lib",
+  "moogs_structures.config.all_of_mod": "Все %s",
+  "moogs_structures.config.category.replace_vanilla": "Замена ванильных структур",
+  "moogs_structures.config.category.structures": "Структуры",
+  "moogs_structures.config.disabled": "Выключено",
+  "moogs_structures.config.enabled": "Включено",
+  "moogs_structures.config.mod_frequency.tooltip": "Насколько распространены структуры этого мода.",
+  "moogs_structures.config.preview": "Предпросмотр",
+  "moogs_structures.config.preview.unavailable": "Нет предварительного просмотра для этого мода.",
+  "moogs_structures.config.reload_notice": "Изменения касаются новых кусков, как только вы бросите титул и войдете в мир.",
+  "moogs_structures.config.title": "Структуры Муга",
+  "moogs_structures.config.turned_off_by": "%sВыключенный / Turn Offed By %s",
+  "moogs_structures.config.universal_frequency": "Универсальная частота",
+  "moogs_structures.config.universal_frequency.tooltip": "Насколько распространена каждая структура здесь. 2x означает примерно в два раза больше."
+}

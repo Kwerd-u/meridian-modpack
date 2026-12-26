@@ -1,0 +1,17 @@
+{
+  "name": "Благо земли",
+  "icon": "minecraft:enchanted_book",
+  "category": "apotheosis:enchanting/enchantments",
+  "flag": "apotheosis:enchanting",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(2)Благо земли$() Это мастерская магия для пикаксов.$(p)При добыче простых камней есть шанс уронить сырую руду или другой минерал вместе с обычной каплей."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Silk Touch вместо этого дает рудоблок, а Fortune умножает падение.$(p)У Netherrack есть собственный бассейн, и некоторые капли зависят от глубины или биома."
+    }
+  ]
+}

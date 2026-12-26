@@ -1,0 +1,17 @@
+{
+  "name": "Завод-резня мобов",
+  "icon": "industrialforegoing:mob_slaughter_factory",
+  "category": "industrialforegoing:agriculture_husbandry",
+  "sortnum": 9,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Машина, используемая для обработки толп и животных в $(l:agr_hus/meat)Жидкое мясо$() и $(l:agr_hus/pink_slime)Розовая слизь$()Массы, убитые этой машиной, не будут производить ни капель, ни опыта. $(br2)Пассивные толпы производят больше розовой слизи, чем не пассивные."
+    },
+    {
+      "type": "crafting",
+      "recipe": "industrialforegoing:mob_slaughter_factory"
+    }
+  ]
+}

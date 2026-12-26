@@ -1,0 +1,6 @@
+{
+  "name": "Маршрутизатор",
+  "description": "Модульный маршрутизатор является единственным блоком в $(modr) Мод.",
+  "icon": "modularrouters:modular_router",
+  "sortnum": 1
+}

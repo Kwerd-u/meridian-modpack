@@ -1,0 +1,7 @@
+{
+  "name": "Основы",
+  "description": "Базовая информация о RFTools, в том числе подробности о мировом сообществе.",
+  "parent": "rftoolsbase:category_rftoolsbase",
+  "icon": "rftoolsbase:dimensionalshard_overworld",
+  "sortnum": 10
+}

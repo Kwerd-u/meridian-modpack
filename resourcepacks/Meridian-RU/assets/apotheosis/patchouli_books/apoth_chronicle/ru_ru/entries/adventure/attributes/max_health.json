@@ -1,0 +1,13 @@
+{
+  "name": "Макс Здоровья",
+  "icon": "minecraft:apple",
+  "category": "apotheosis:adventure/attributes",
+  "flag": "apotheosis:adventure",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Макс Здоровья$() Контролирует количество точек здоровья, которые у вас есть. Одна точка - это половина сердца.$(p)Обычно это броня или щиты."
+    }
+  ]
+}

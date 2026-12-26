@@ -1,0 +1,19 @@
+{
+  "name": "Сопротивление",
+  "icon": "minecraft:textures/mob_effect/resistance.png",
+  "category": "apotheosis:potion/recipes",
+  "flag": "apotheosis:potion",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Сопротивление$() Это довольно полезный эффект, который не имеет рецепта ванили.$(p)Каждый уровень дает +20% dСокращение выбросов по всем источникам.$(p)Вам также понадобится его для изготовления $(l:apotheosis:potion/effects/sundering)Раскалывание$() зелье."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Рецепт пивоварения",
+      "item": "minecraft:shulker_shell",
+      "text": "Это зелье может быть изготовлено с неловким питием и шелковой оболочкой.$(p)Он может быть расширен, усилен или превращен в плесневое зелье с обычными ингредиентами."
+    }
+  ]
+}

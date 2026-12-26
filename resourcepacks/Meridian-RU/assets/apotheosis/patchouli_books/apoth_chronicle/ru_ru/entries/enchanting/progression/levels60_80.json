@@ -1,0 +1,43 @@
+{
+  "name": "Уровни 60 - 80",
+  "icon": "apothic_enchanting:dormant_deepshelf",
+  "category": "apotheosis:enchanting/progression",
+  "flag": "apotheosis:enchanting",
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Достижение уровня 70",
+      "recipe": "apothic_enchanting:dormant_deepshelf",
+      "text": "Для достижения 70-го уровня требуется очаровательный стол 60-го уровня и доступ к Deepslate."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Достижение уровня 70",
+      "text": "Как только ты сделаешь $(9)Дремлющая глубинная книжная полка$()Вы должны настоять на этом.$(p)Этот рецепт инфузии потребует некоторых дополнительных блоков, чтобы достичь порога состояния.$(p)Завершение инфузии приведет к $(9)Глубинная книжная полка$()Это может привести вас к 70-му уровню."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Достижение уровня 75",
+      "text": "Чтобы достичь уровня 75, вам нужно будет обновить свои глубокие полки.$(p)Для этого требуются материалы, которые можно найти только в $(9)Глубокая темнота$().$(p)$(9)Эхо Шардс$() может быть разграблен из древнего города, и $(9)слизняк$() Может быть собран с помощью Silk Touch."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Достижение уровня 75",
+      "recipe": "apothic_enchanting:echoing_deepshelf",
+      "recipe2": "apothic_enchanting:soul_touched_deepshelf"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "minecraft:warden",
+      "title": "Достижение уровня 80",
+      "scale": 0.95,
+      "text": "Последний шаг к уровню 80 требует уничтожения $(9)Хранителя$()что позволяет крафт $(9)Скульптура$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Достижение уровня 80",
+      "recipe": "apothic_enchanting:echoing_sculkshelf",
+      "recipe2": "apothic_enchanting:soul_touched_sculkshelf"
+    }
+  ]
+}

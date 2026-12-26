@@ -1,0 +1,17 @@
+{
+  "name": "Бурлящая жизненная сила",
+  "icon": "apothic_attributes:textures/mob_effect/vitality.png",
+  "category": "apotheosis:potion/effects",
+  "flag": "apotheosis:potion",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Бурлящая жизненная сила$() Это благотворный эффект, предоставляемый Позицией исцеления.$(p)В то время как под его воздействием все полученные исцеления увеличиваются."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Исцеляющее увеличение равно 20% pУровень."
+    }
+  ]
+}

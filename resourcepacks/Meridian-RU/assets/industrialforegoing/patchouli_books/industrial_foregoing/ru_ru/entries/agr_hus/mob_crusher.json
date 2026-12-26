@@ -1,0 +1,17 @@
+{
+  "name": "Разрушитель мобов",
+  "icon": "industrialforegoing:mob_crusher",
+  "category": "industrialforegoing:agriculture_husbandry",
+  "sortnum": 6,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Машина, используемая для $(6)убивать$() Мобы, как если бы игрок производил капли и Эссенцию. Капли непосредственно создаются из мафиозного лута. $(br2)Эта машина имеет альтернативный режим, где вместо генерации сущности она будет генерировать капли со случайными уровнями. $(6)богатство$()."
+    },
+    {
+      "type": "crafting",
+      "recipe": "industrialforegoing:mob_crusher"
+    }
+  ]
+}

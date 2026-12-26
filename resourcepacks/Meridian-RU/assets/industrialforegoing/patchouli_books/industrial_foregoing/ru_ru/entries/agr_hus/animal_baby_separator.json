@@ -1,0 +1,17 @@
+{
+  "name": "Животный распределитель",
+  "icon": "industrialforegoing:animal_baby_separator",
+  "category": "industrialforegoing:agriculture_husbandry",
+  "sortnum": 16,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "Машина, используемая для разделения $(6)ребенок$() Животные от взрослых животных. Маленькие животные будут телепортированы в заднюю часть машины. Вы можете изменить, какие толпы перемещаются в ГУИ."
+    },
+    {
+      "type": "crafting",
+      "recipe": "industrialforegoing:animal_baby_separator"
+    }
+  ]
+}

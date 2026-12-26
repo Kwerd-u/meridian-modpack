@@ -1,0 +1,7 @@
+{
+  "name": "Рецепты питонов",
+  "parent": "apotheosis:potion/potion",
+  "description": "В этом разделе подробно описаны все новые рецепты ванильного зелья, которые добавляются.",
+  "icon": "minecraft:nether_wart",
+  "flag": "apotheosis:potion"
+}
