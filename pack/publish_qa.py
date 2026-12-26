@@ -2,6 +2,7 @@
 import argparse, contextlib, hashlib, json, os, re, subprocess, sys
 from pathlib import Path
 REPO='Kwerd-u/meridian-modpack'
+REPORT_REPO='Kwerd-u/meridian-qa'
 RUN=re.compile(r'MeridianQA-[a-f0-9]{32}')
 def atomic_json(path,data):
     temp=path.with_name(path.name+'.tmp')
@@ -64,9 +65,21 @@ def body(report,run,revision):
     s='\n'.join(out)+'\n'
     if len(s.encode())>44000:s=s.encode()[:43000].decode('utf-8',errors='ignore')+'\n\n[Отчёт сокращён.]\n'
     return s
-def existing(title):
-    hits=json.loads(gh('issue','list','--repo',REPO,'--state','all','--search',title+' in:title','--limit','30','--json','title,url'))
-    matches=[x['url'] for x in hits if x.get('title')==title and x.get('url','').startswith('https://github.com/'+REPO+'/issues/')]
+def private_report_repo(preferred=None,client=None):
+    """Keep owner's QA private even after explicitly publishing the modpack."""
+    client=client or gh
+    if preferred is not None and preferred not in (REPO,REPORT_REPO):raise RuntimeError('Invalid saved report destination')
+    name=preferred or REPO
+    info=json.loads(client('repo','view',name,'--json','nameWithOwner,isPrivate'))
+    if info.get('nameWithOwner')!=name:raise RuntimeError('Unexpected report repository')
+    if info.get('isPrivate') is True:return name
+    if preferred is not None or name!=REPO or info.get('isPrivate') is not False:raise RuntimeError('Report destination must be private: '+name)
+    info=json.loads(client('repo','view',REPORT_REPO,'--json','nameWithOwner,isPrivate'))
+    if info.get('nameWithOwner')!=REPORT_REPO or info.get('isPrivate') is not True:raise RuntimeError('Report destination must be private: '+REPORT_REPO)
+    return REPORT_REPO
+def existing(title,repo):
+    hits=json.loads(gh('issue','list','--repo',repo,'--state','all','--search',title+' in:title','--limit','30','--json','title,url'))
+    matches=[x['url'] for x in hits if x.get('title')==title and x.get('url','').startswith('https://github.com/'+repo+'/issues/')]
     if len(matches)>1:raise RuntimeError('Several GitHub issues with this run ID; refusing duplicate')
     return matches[0] if matches else None
 def publish(directory,retry_uncertain=False):
@@ -83,22 +96,22 @@ def publish(directory,retry_uncertain=False):
         if prev.get('run')==run and prev.get('status')=='sent':
             if prev.get('sha256')!=sha:raise RuntimeError('This run was already published with a different report; refusing silent overwrite')
             return prev['url']
-        repo=json.loads(gh('repo','view',REPO,'--json','nameWithOwner,isPrivate'))
-        if repo.get('nameWithOwner')!=REPO or repo.get('isPrivate') is not True:
-            raise RuntimeError('Report destination must be the exact private repository '+REPO)
-        found=existing(title)
+        # Uncertain writes are never redirected across repositories.
+        preferred=prev.get('repo',REPO) if prev.get('status')=='pending' else None
+        repo=private_report_repo(preferred)
+        found=existing(title,repo)
         if found:
             if prev.get('sha256')!=sha:raise RuntimeError('Existing issue has no matching local pending receipt; refusing duplicate/overwrite')
-            atomic_json(receipt,{'run':run,'status':'sent','sha256':sha,'url':found})
+            atomic_json(receipt,{'run':run,'status':'sent','sha256':sha,'url':found,'repo':repo})
             return found
         if prev.get('status')=='pending' and not retry_uncertain:
             raise RuntimeError('Previous POST was uncertain. Check the issue list; use publish --retry-uncertain only if absent.')
         path=directory/'issue-body.md';path.write_text(body(report,run,revision),encoding='utf-8')
-        atomic_json(receipt,{'run':run,'status':'pending','sha256':sha})
-        url=gh('issue','create','--repo',REPO,'--title',title,'--body-file',str(path))
-        if not re.fullmatch(r'https://github\.com/Kwerd-u/meridian-modpack/issues/\d+',url):
+        atomic_json(receipt,{'run':run,'status':'pending','sha256':sha,'repo':repo})
+        url=gh('issue','create','--repo',repo,'--title',title,'--body-file',str(path))
+        if not re.fullmatch(r'https://github\.com/'+re.escape(repo)+r'/issues/\d+',url):
             raise RuntimeError('Unexpected issue creation response; publication remains pending')
-        atomic_json(receipt,{'run':run,'status':'sent','sha256':sha,'url':url})
+        atomic_json(receipt,{'run':run,'status':'sent','sha256':sha,'url':url,'repo':repo})
         return url
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('directory',type=Path);p.add_argument('--retry-uncertain',action='store_true');a=p.parse_args()

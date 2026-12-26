@@ -5,7 +5,7 @@ import argparse, json, os, platform, re, shutil, socket, statistics, subprocess,
 from pathlib import Path
 from datetime import datetime, timezone
 import distribution as dist
-from publish_qa import gh, safe, atomic_json, lock
+from publish_qa import gh, safe, atomic_json, lock, private_report_repo
 ROOT=Path(__file__).resolve().parents[1]
 MODS=ROOT/'pack/mods.csv';REPO='Kwerd-u/meridian-modpack';LOADER='21.1.268'
 SEED=73619842
@@ -265,11 +265,10 @@ def publish(directory,report):
     title='[Meridian PERF] '+report['run'];receipt=directory/'publication.json'
     with lock(directory/'publish.lock'):
         if receipt.exists():raise ValueError('Publication already attempted; inspect the private issue list before retrying')
-        repo=json.loads(gh('repo','view',REPO,'--json','nameWithOwner,isPrivate'))
-        if repo.get('nameWithOwner')!=REPO or repo.get('isPrivate') is not True:raise ValueError('Private QA repository required')
+        repo=private_report_repo(client=gh)
         body=directory/'issue-body.md';body.write_text(report_body(report),encoding='utf-8');atomic_json(receipt,{'status':'pending'})
-        url=gh('issue','create','--repo',REPO,'--title',title,'--body-file',str(body))
-        if not re.fullmatch(r'https://github\.com/Kwerd-u/meridian-modpack/issues/\d+',url):raise ValueError('Issue creation uncertain')
+        url=gh('issue','create','--repo',repo,'--title',title,'--body-file',str(body))
+        if not re.fullmatch(r'https://github\.com/'+re.escape(repo)+r'/issues/\d+',url):raise ValueError('Issue creation uncertain')
         atomic_json(receipt,{'status':'sent','url':url});print('GitHub:',url)
 
 def suite(template,out,java,heap,seconds,names,no_publish,fixture):

@@ -68,7 +68,7 @@ class DistributionTests(unittest.TestCase):
         m=self.manifest();calls=[]
         def fake(*args):
             calls.append(args)
-            if args[:2]==('gh','repo'):return json.dumps({'nameWithOwner':d.DEFAULT_REPO,'isPrivate':True})
+            if args[:2]==('gh','repo'):return json.dumps({'nameWithOwner':'Kwerd-u/meridian-distribution','isPrivate':True})
             if args[:3]==('gh','release','view'):return json.dumps({'tagName':m['tag'],'isDraft':False,'isPrerelease':False})
             if args[:3]==('gh','release','download'):
                 self.assertEqual(args[3],m['tag']);path=Path(args[-1])/args[args.index('--pattern')+1]
@@ -76,7 +76,7 @@ class DistributionTests(unittest.TestCase):
                 else:path.write_bytes(self.z.read_bytes())
                 return ''
             raise AssertionError(args)
-        with patch.object(d,'run',side_effect=fake):d.update(self.game,d.DEFAULT_REPO,channel='private');d.update(self.game,d.DEFAULT_REPO,channel='private')
+        with patch.object(d,'run',side_effect=fake):d.update(self.game,'Kwerd-u/meridian-distribution',channel='private');d.update(self.game,'Kwerd-u/meridian-distribution',channel='private')
         self.assertEqual(sum(d.PAYLOAD in a for a in calls),1);self.assertEqual(d.read_state(self.game)['tag'],m['tag'])
     def test_build_only_managed_payload(self):
         root=self.root/'source';root.mkdir();(root/'pack').mkdir();(root/'resourcepacks/Meridian-RU').mkdir(parents=True);(root/'resourcepacks/Meridian-RU/pack.mcmeta').write_text('{}');(root/'config/ftbquests/quests').mkdir(parents=True);(root/'config/ftbquests/quests/data.snbt').write_text('{}');(root/'saves').mkdir();(root/'saves/private.dat').write_bytes(b'private');(self.game/'mods'/d.OWN).write_bytes(b'own');(self.game/'mods'/'third.jar').write_bytes(b'third');(root/'pack/mods.csv').write_text('Файл;Источник;SHA-512\n'+d.OWN+';pack/Meridian.java;'+H(b'own')+'\nthird.jar;https://modrinth.com/mod/123/version/456;'+H(b'third')+'\n',encoding='utf-8-sig')
@@ -170,8 +170,8 @@ class DistributionTests(unittest.TestCase):
         exe=self.root/(name+'.exe');exe.write_bytes(b'local launcher')
         return root,instance,game,exe
     def test_utility_accepts_github_url_not_arbitrary_urls(self):
-        self.assertEqual(d.repository_link(' https://github.com/Kwerd-u/meridian-distribution/ '),d.DEFAULT_REPO)
-        for url in ('https://github.com.evil.example/a/b','https://user@github.com/a/b','http://github.com/a/b','https://github.com/a/b/tree/main','https://github.com/a/b?token=secret','Kwerd-u/meridian-modpack'):
+        self.assertEqual(d.repository_link(' https://github.com/Kwerd-u/meridian-modpack/ '),d.DEFAULT_REPO)
+        for url in ('https://github.com.evil.example/a/b','https://user@github.com/a/b','http://github.com/a/b','https://github.com/a/b/tree/main','https://github.com/a/b?token=secret'):
             with self.assertRaises(ValueError):d.repository_link(url)
     def test_utility_auto_profile_for_both_supported_launchers(self):
         for name,cfg in (('MultiMC','multimc.cfg'),('PrismLauncher','prismlauncher.cfg')):

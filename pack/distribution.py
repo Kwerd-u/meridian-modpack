@@ -5,7 +5,7 @@ import argparse, csv, hashlib, json, os, re, shutil, subprocess, sys, tempfile, 
 from pathlib import Path, PurePosixPath
 
 ROOT=Path(__file__).resolve().parents[1]
-DEFAULT_REPO='Kwerd-u/meridian-distribution'
+DEFAULT_REPO='Kwerd-u/meridian-modpack'
 TAG=re.compile(r'v\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?\Z')
 SHA=re.compile(r'[0-9a-f]{128}\Z')
 MODRINTH=re.compile(r'https://modrinth\.com/mod/([A-Za-z0-9]+)/version/([A-Za-z0-9]+)\Z')
@@ -50,7 +50,7 @@ def run(*args):
     return subprocess.check_output(list(args),encoding='utf-8',errors='strict',stderr=subprocess.PIPE,timeout=300).strip()
 
 def repository(repo):
-    if not isinstance(repo,str) or not re.fullmatch(r'[A-Za-z0-9-]+/[A-Za-z0-9_.-]+',repo) or repo.split('/')[1] in ('.','..') or repo.lower()=='kwerd-u/meridian-modpack':raise ValueError('Use the separate distribution repository, not the source repository')
+    if not isinstance(repo,str) or not re.fullmatch(r'[A-Za-z0-9-]+/[A-Za-z0-9_.-]+',repo) or repo.split('/')[1] in ('.','..'):raise ValueError('Expected GitHub repository owner/name')
     return repo
 
 def repository_link(value):
@@ -65,6 +65,7 @@ def repository_link(value):
 def check_publish_repo(repo,channel):
     repository(repo)
     if channel not in ('public','private'):raise ValueError('Unknown release channel')
+    if channel=='private' and repo.lower()==DEFAULT_REPO.lower():raise ValueError('Use a separate private distribution repository')
     data=json.loads(run('gh','repo','view',repo,'--json','nameWithOwner,isPrivate'))
     if data.get('nameWithOwner','').lower()!=repo.lower() or data.get('isPrivate') is not (channel=='private'):raise ValueError('Distribution repository visibility does not match chosen channel')
 

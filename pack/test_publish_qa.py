@@ -24,8 +24,30 @@ class Publish(unittest.TestCase):
     def test_public_repo_refused(self):
         with tempfile.TemporaryDirectory() as t:
             d=Path(t);self.fixture(d)
-            with patch('publish_qa.gh',return_value=json.dumps({'nameWithOwner':pub.REPO,'isPrivate':False})) as gh:
+            public=json.dumps({'nameWithOwner':pub.REPO,'isPrivate':False})
+            unsafe=json.dumps({'nameWithOwner':pub.REPORT_REPO,'isPrivate':False})
+            with patch('publish_qa.gh',side_effect=[public,unsafe]) as gh:
                 with self.assertRaises(RuntimeError):pub.publish(d)
+                self.assertEqual(gh.call_count,2)
+    def test_public_source_private_report_repo(self):
+        with tempfile.TemporaryDirectory() as t:
+            d=Path(t);self.fixture(d)
+            public=json.dumps({'nameWithOwner':pub.REPO,'isPrivate':False})
+            private=json.dumps({'nameWithOwner':pub.REPORT_REPO,'isPrivate':True})
+            url='https://github.com/'+pub.REPORT_REPO+'/issues/123'
+            with patch('publish_qa.gh',side_effect=[public,private,'[]',url]) as gh:
+                self.assertEqual(pub.publish(d),url)
+                self.assertEqual(gh.call_args.args[3],pub.REPORT_REPO)
+            self.assertEqual(json.loads((d/'publication.json').read_text())['repo'],pub.REPORT_REPO)
+    def test_uncertain_old_repo_not_redirected_after_publication(self):
+        with tempfile.TemporaryDirectory() as t:
+            d=Path(t);self.fixture(d)
+            private=json.dumps({'nameWithOwner':pub.REPO,'isPrivate':True})
+            with patch('publish_qa.gh',side_effect=[private,'[]',RuntimeError('timeout')]):
+                with self.assertRaises(RuntimeError):pub.publish(d)
+            public=json.dumps({'nameWithOwner':pub.REPO,'isPrivate':False})
+            with patch('publish_qa.gh',return_value=public) as gh:
+                with self.assertRaises(RuntimeError):pub.publish(d,True)
                 self.assertEqual(gh.call_count,1)
     def test_uncertain_post_recovers_without_duplicate(self):
         with tempfile.TemporaryDirectory() as t:
