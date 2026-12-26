@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "meridian:chip"
+    },
+    {
+      "item": "mekanism:elite_control_circuit"
+    },
+    {
+      "item": "mekanism:alloy_atomic"
+    }
+  ],
+  "result": {
+    "id": "mekanism:ultimate_control_circuit",
+    "count": 4
+  }
+}

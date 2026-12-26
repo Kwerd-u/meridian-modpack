@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "meridian:lens"
+    },
+    {
+      "item": "meridian:chip"
+    },
+    {
+      "item": "create:precision_mechanism"
+    },
+    {
+      "item": "industrialforegoing:plastic"
+    },
+    {
+      "item": "mekanism:alloy_atomic"
+    },
+    {
+      "item": "powah:crystal_niotic"
+    },
+    {
+      "item": "ars_nouveau:arcane_core"
+    },
+    {
+      "item": "ae2:fluix_crystal"
+    },
+    {
+      "item": "minecraft:nether_star"
+    }
+  ],
+  "result": {
+    "id": "meridian:heart",
+    "count": 1
+  }
+}

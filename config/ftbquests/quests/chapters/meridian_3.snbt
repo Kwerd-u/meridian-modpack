@@ -1,0 +1,192 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "meridian_3"
+	group: ""
+	id: "4100000000000003"
+	images: [ ]
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["4100000000000450"]
+			id: "4100000000000C1C"
+			rewards: [{
+				count: 6
+				id: "4100000000000C1E"
+				item: {
+					count: 1
+					id: "minecraft:lapis_lazuli"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000000C1D"
+				item: { count: 1, id: "ars_nouveau:novice_spell_book" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4100000000000C1C"]
+			id: "4100000000000C20"
+			rewards: [{
+				count: 4
+				id: "4100000000000C22"
+				item: {
+					count: 1
+					id: "minecraft:amethyst_shard"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000000C21"
+				item: { count: 1, id: "ars_nouveau:imbuement_chamber" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4100000000000C20"]
+			id: "4100000000000C24"
+			rewards: [{
+				count: 4
+				id: "4100000000000C26"
+				item: {
+					count: 1
+					id: "minecraft:gold_ingot"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000000C25"
+				item: { count: 1, id: "ars_nouveau:source_gem" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4100000000000C24"]
+			id: "4100000000000C28"
+			rewards: [{
+				count: 8
+				id: "4100000000000C2A"
+				item: {
+					count: 1
+					id: "minecraft:wheat_seeds"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000000C29"
+				item: { count: 1, id: "ars_nouveau:source_jar" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["4100000000000C28"]
+			id: "4100000000000C2C"
+			rewards: [{
+				count: 4
+				id: "4100000000000C2E"
+				item: {
+					count: 1
+					id: "minecraft:obsidian"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000000C2D"
+				item: { count: 1, id: "ars_nouveau:arcane_core" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["4100000000000C2C"]
+			id: "4100000000000C30"
+			rewards: [{
+				count: 4
+				id: "4100000000000C32"
+				item: {
+					count: 1
+					id: "minecraft:blaze_powder"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000000C31"
+				item: { count: 1, id: "ars_nouveau:enchanting_apparatus" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["4100000000000C24"]
+			id: "4100000000000C34"
+			rewards: [{
+				count: 3
+				id: "4100000000000C36"
+				item: {
+					count: 1
+					id: "minecraft:glowstone_dust"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000000C35"
+				item: { count: 1, id: "irons_spellbooks:arcane_essence" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4100000000000C24"]
+			id: "4100000000000C38"
+			rewards: [{
+				count: 2
+				id: "4100000000000C3A"
+				item: {
+					count: 1
+					id: "minecraft:diamond"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000000C39"
+				item: { count: 1, id: "occultism:spirit_attuned_gem" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4100000000000C24"]
+			id: "4100000000000C3C"
+			rewards: [{
+				count: 4
+				id: "4100000000000C3E"
+				item: {
+					count: 1
+					id: "minecraft:gold_ingot"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000000C3D"
+				item: { count: 1, id: "primalmagick:primalite_ingot" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 4.0d
+		}
+	]
+}

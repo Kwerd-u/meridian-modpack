@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "meridian:coil"
+    },
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "create:cogwheel"
+    },
+    {
+      "item": "create:large_cogwheel"
+    }
+  ],
+  "result": {
+    "id": "create:precision_mechanism",
+    "count": 2
+  }
+}

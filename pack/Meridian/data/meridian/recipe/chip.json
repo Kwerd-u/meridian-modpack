@@ -1,0 +1,19 @@
+{
+  "type": "ae2:inscriber",
+  "mode": "press",
+  "ingredients": {
+    "top": {
+      "item": "meridian:matrix"
+    },
+    "middle": {
+      "item": "ae2:engineering_processor"
+    },
+    "bottom": {
+      "item": "meridian:coil"
+    }
+  },
+  "result": {
+    "id": "meridian:chip",
+    "count": 2
+  }
+}

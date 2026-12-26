@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "meridian:chip"
+    },
+    {
+      "item": "industrialforegoing:machine_frame_pity"
+    },
+    {
+      "item": "industrialforegoing:plastic"
+    },
+    {
+      "item": "minecraft:nether_brick"
+    }
+  ],
+  "result": {
+    "id": "industrialforegoing:machine_frame_simple",
+    "count": 2
+  }
+}

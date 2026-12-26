@@ -1,0 +1,8 @@
+*.jar
+*.class
+__pycache__/
+pack/runtime/
+mods/
+saves/
+logs/
+options.txt

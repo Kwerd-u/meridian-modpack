@@ -1,0 +1,180 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "meridian_7"
+	group: ""
+	id: "4100000000000007"
+	images: [ ]
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["41000000000017E8"]
+			id: "4100000000001BBC"
+			rewards: [{
+				count: 4
+				id: "4100000000001BBE"
+				item: {
+					count: 1
+					id: "minecraft:iron_ingot"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000001BBD"
+				item: { count: 1, id: "mekanism:electrolytic_separator" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4100000000001BBC"]
+			id: "4100000000001BC0"
+			rewards: [{
+				count: 8
+				id: "4100000000001BC2"
+				item: {
+					count: 1
+					id: "mekanism:ingot_lead"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000001BC1"
+				item: { count: 1, id: "mekanismgenerators:fission_reactor_casing" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4100000000001BC0"]
+			id: "4100000000001BC4"
+			rewards: [{
+				count: 4
+				id: "4100000000001BC6"
+				item: {
+					count: 1
+					id: "minecraft:gold_ingot"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000001BC5"
+				item: { count: 1, id: "mekanismgenerators:fission_fuel_assembly" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4100000000001BC4"]
+			id: "4100000000001BC8"
+			rewards: [{
+				count: 4
+				id: "4100000000001BCA"
+				item: {
+					count: 1
+					id: "minecraft:glass"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000001BC9"
+				item: { count: 1, id: "mekanism:solar_neutron_activator" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4100000000001BBC"]
+			id: "4100000000001BCC"
+			rewards: [{
+				count: 8
+				id: "4100000000001BCE"
+				item: {
+					count: 1
+					id: "minecraft:redstone"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000001BCD"
+				item: { count: 1, id: "mekanism:pressurized_reaction_chamber" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"4100000000001BC8"
+				"4100000000001BCC"
+			]
+			id: "4100000000001BD0"
+			rewards: [{
+				count: 2
+				id: "4100000000001BD2"
+				item: {
+					count: 1
+					id: "minecraft:diamond"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000001BD1"
+				item: { count: 1, id: "mekanism:pellet_polonium" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"4100000000001BD0"
+				"41000000000017F0"
+				"4100000000001408"
+				"410000000000140C"
+				"4100000000001400"
+				"41000000000017F4"
+			]
+			id: "4100000000001BD4"
+			rewards: [{
+				id: "4100000000001BD6"
+				item: {
+					count: 1
+					id: "minecraft:dragon_egg"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000001BD5"
+				item: { count: 1, id: "meridian:crown" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4100000000001BD4"]
+			id: "4100000000001BD8"
+			rewards: [{
+				id: "4100000000001BDA"
+				item: {
+					count: 1
+					id: "meridian:crown"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000001BD9"
+				item: { count: 1, id: "mekanism:pellet_antimatter" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 0.0d
+		}
+	]
+}

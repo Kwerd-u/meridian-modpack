@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "mekanism:ingot_osmium"
+    },
+    {
+      "item": "create:andesite_alloy"
+    },
+    {
+      "item": "immersiveengineering:wirecoil_copper"
+    },
+    {
+      "item": "ars_nouveau:source_gem"
+    }
+  ],
+  "result": {
+    "id": "meridian:blank",
+    "count": 4
+  }
+}

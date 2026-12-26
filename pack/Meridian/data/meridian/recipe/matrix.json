@@ -1,0 +1,14 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "meridian:blank"
+    }
+  ],
+  "results": [
+    {
+      "id": "meridian:matrix",
+      "count": 1
+    }
+  ]
+}

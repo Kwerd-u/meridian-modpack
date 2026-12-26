@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "meridian:matrix"
+    },
+    {
+      "item": "immersiveengineering:component_steel"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "minecraft:glass"
+    }
+  ],
+  "result": {
+    "id": "mekanism:steel_casing",
+    "count": 2
+  }
+}

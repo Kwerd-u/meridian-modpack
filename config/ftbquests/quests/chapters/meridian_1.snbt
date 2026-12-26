@@ -1,0 +1,211 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "meridian_1"
+	group: ""
+	id: "4100000000000001"
+	images: [ ]
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			id: "410000000000044C"
+			rewards: [{
+				count: 8
+				id: "410000000000044E"
+				item: {
+					count: 1
+					id: "minecraft:bread"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "410000000000044D"
+				item: { count: 1, id: "minecraft:crafting_table" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["410000000000044C"]
+			id: "4100000000000450"
+			rewards: [{
+				count: 8
+				id: "4100000000000452"
+				item: {
+					count: 1
+					id: "minecraft:coal"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000000451"
+				item: { count: 1, id: "minecraft:iron_ingot" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4100000000000450"]
+			id: "4100000000000454"
+			rewards: [{
+				count: 4
+				id: "4100000000000456"
+				item: {
+					count: 1
+					id: "minecraft:leather"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000000455"
+				item: { count: 1, id: "sophisticatedbackpacks:backpack" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["4100000000000450"]
+			id: "4100000000000458"
+			rewards: [{
+				count: 12
+				id: "410000000000045A"
+				item: {
+					count: 1
+					id: "minecraft:carrot"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000000459"
+				item: { count: 1, id: "farmersdelight:cooking_pot" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4100000000000450"]
+			id: "410000000000045C"
+			rewards: [{
+				count: 8
+				id: "410000000000045E"
+				item: {
+					count: 1
+					id: "minecraft:andesite"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "410000000000045D"
+				item: { count: 1, id: "create:andesite_alloy" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["410000000000045C"]
+			id: "4100000000000460"
+			rewards: [{
+				count: 4
+				id: "4100000000000462"
+				item: {
+					count: 1
+					id: "create:shaft"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000000461"
+				item: { count: 1, id: "create:water_wheel" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4100000000000460"]
+			id: "4100000000000464"
+			rewards: [{
+				count: 4
+				id: "4100000000000466"
+				item: {
+					count: 1
+					id: "minecraft:copper_ingot"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000000465"
+				item: { count: 1, id: "create:mechanical_press" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4100000000000450"]
+			id: "4100000000000468"
+			rewards: [{
+				count: 4
+				id: "410000000000046A"
+				item: {
+					count: 1
+					id: "minecraft:iron_ingot"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000000469"
+				item: { count: 1, id: "immersiveengineering:hammer" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4100000000000468"]
+			id: "410000000000046C"
+			rewards: [{
+				count: 4
+				id: "410000000000046E"
+				item: {
+					count: 1
+					id: "minecraft:redstone"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "410000000000046D"
+				item: { count: 1, id: "immersiveengineering:wirecoil_copper" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4100000000000454"]
+			id: "4100000000000470"
+			rewards: [{
+				count: 3
+				id: "4100000000000472"
+				item: {
+					count: 1
+					id: "minecraft:emerald"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000000471"
+				item: { count: 1, id: "waystones:waystone" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -2.0d
+		}
+	]
+}

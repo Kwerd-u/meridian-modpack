@@ -1,0 +1,22 @@
+{
+  "type": "powah:energizing",
+  "energy": 80000,
+  "ingredients": [
+    {
+      "item": "meridian:matrix"
+    },
+    {
+      "item": "mekanism:alloy_infused"
+    },
+    {
+      "item": "ars_nouveau:source_gem"
+    },
+    {
+      "item": "irons_spellbooks:arcane_essence"
+    }
+  ],
+  "result": {
+    "id": "meridian:coil",
+    "count": 2
+  }
+}

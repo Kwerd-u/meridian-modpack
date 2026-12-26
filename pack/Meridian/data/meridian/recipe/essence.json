@@ -1,0 +1,19 @@
+{
+  "type": "powah:energizing",
+  "energy": 25000,
+  "ingredients": [
+    {
+      "item": "ars_nouveau:source_gem"
+    },
+    {
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    }
+  ],
+  "result": {
+    "id": "irons_spellbooks:arcane_essence",
+    "count": 2
+  }
+}

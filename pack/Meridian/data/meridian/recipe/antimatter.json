@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "meridian:crown"
+    },
+    {
+      "item": "mekanism:pellet_polonium"
+    },
+    {
+      "item": "mekanism:pellet_polonium"
+    },
+    {
+      "item": "minecraft:netherite_block"
+    }
+  ],
+  "result": {
+    "id": "mekanism:pellet_antimatter",
+    "count": 1
+  }
+}

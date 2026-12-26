@@ -1,0 +1,91 @@
+ERROR cookingforblockheads:pamhc2foodcore/toast java.lang.IllegalStateException: Value must be positive: 0
+MACHINE meridian:matrix meridian:matrix 1
+CRAFT meridian:ultimate meridian:ultimate mekanism:ultimate_control_circuit 4
+ERROR meridian:coil java.lang.Exception: input mismatch
+CRAFT meridian:core meridian:core mekanism:teleportation_core 2
+CRAFT meridian:casing meridian:casing mekanism:steel_casing 2
+CRAFT meridian:infusion meridian:infusion mekanism:alloy_infused 4
+ERROR cookingforblockheads:croptopia/toast java.lang.IllegalStateException: Value must be positive: 0
+CRAFT meridian:processor meridian:processor ae2:logic_processor 3
+ERROR meridian:crown java.lang.Exception: input mismatch
+CRAFT meridian:antimatter meridian:antimatter mekanism:pellet_antimatter 1
+MACHINE meridian:chip meridian:chip 2
+CRAFT meridian:blank meridian:blank meridian:blank 4
+MACHINE meridian:source ae2:certus_quartz_crystal 2
+CRAFT meridian:lens meridian:lens meridian:lens 2
+CRAFT meridian:frame meridian:frame industrialforegoing:machine_frame_simple 2
+CRAFT meridian:precision meridian:precision create:precision_mechanism 2
+ERROR meridian:essence java.lang.Exception: input mismatch
+MACHINE meridian:zanite ae2:fluix_crystal 3
+CRAFT meridian:heart meridian:heart meridian:heart 1
+MACHINE meridian:quartz ars_nouveau:source_gem 1
+CRAFT meridian:star meridian:star minecraft:nether_star 3
+CRAFT meridian:tribute meridian:tribute minecraft:dragon_egg 1
+DUMP 16039
+QUEST 410000000000044C minecraft:crafting_table reward=minecraft:bread count=8 ok=true delay=6
+QUEST 4100000000000450 minecraft:iron_ingot reward=minecraft:coal count=8 ok=true delay=2
+QUEST 4100000000000454 sophisticatedbackpacks:backpack reward=minecraft:leather count=4 ok=true delay=13
+QUEST 4100000000000458 farmersdelight:cooking_pot reward=minecraft:carrot count=12 ok=true delay=11
+QUEST 410000000000045C create:andesite_alloy reward=minecraft:andesite count=8 ok=true delay=5
+QUEST 4100000000000460 create:water_wheel reward=create:shaft count=4 ok=true delay=10
+QUEST 4100000000000464 create:mechanical_press reward=minecraft:copper_ingot count=4 ok=true delay=10
+QUEST 4100000000000468 immersiveengineering:hammer reward=minecraft:iron_ingot count=4 ok=true delay=10
+QUEST 410000000000046C immersiveengineering:wirecoil_copper reward=minecraft:redstone count=4 ok=true delay=24
+QUEST 4100000000000470 waystones:waystone reward=minecraft:emerald count=3 ok=true delay=20
+QUEST 4100000000000834 mekanism:ingot_osmium reward=minecraft:redstone count=6 ok=true delay=23
+QUEST 4100000000000838 mekanismgenerators:heat_generator reward=minecraft:coal count=8 ok=true delay=24
+QUEST 410000000000083C mekanism:metallurgic_infuser reward=minecraft:iron_ingot count=6 ok=true delay=18
+QUEST 4100000000000840 mekanism:alloy_infused reward=minecraft:redstone count=8 ok=true delay=22
+QUEST 4100000000000844 mekanism:steel_casing reward=minecraft:glass count=4 ok=true delay=7
+QUEST 4100000000000848 mekanism:enrichment_chamber reward=minecraft:amethyst_shard count=4 ok=true delay=29
+QUEST 410000000000084C powah:energizing_orb reward=minecraft:quartz count=8 ok=true delay=25
+QUEST 4100000000000850 powah:energizing_rod_basic reward=minecraft:gold_ingot count=4 ok=true delay=5
+QUEST 4100000000000C1C ars_nouveau:novice_spell_book reward=minecraft:lapis_lazuli count=6 ok=true delay=29
+QUEST 4100000000000C20 ars_nouveau:imbuement_chamber reward=minecraft:amethyst_shard count=4 ok=true delay=22
+QUEST 4100000000000C24 ars_nouveau:source_gem reward=minecraft:gold_ingot count=4 ok=true delay=8
+QUEST 4100000000000C28 ars_nouveau:source_jar reward=minecraft:wheat_seeds count=8 ok=true delay=36
+QUEST 4100000000000C2C ars_nouveau:arcane_core reward=minecraft:obsidian count=4 ok=true delay=23
+QUEST 4100000000000C30 ars_nouveau:enchanting_apparatus reward=minecraft:blaze_powder count=4 ok=true delay=25
+QUEST 4100000000000C34 irons_spellbooks:arcane_essence reward=minecraft:glowstone_dust count=3 ok=true delay=21
+QUEST 4100000000000C38 occultism:spirit_attuned_gem reward=minecraft:diamond count=2 ok=true delay=26
+QUEST 4100000000000C3C primalmagick:primalite_ingot reward=minecraft:gold_ingot count=4 ok=true delay=11
+QUEST 4100000000001004 meridian:blank reward=minecraft:copper_ingot count=4 ok=true delay=24
+QUEST 4100000000001008 meridian:matrix reward=minecraft:redstone count=4 ok=true delay=27
+QUEST 410000000000100C meridian:coil reward=ae2:certus_quartz_crystal count=2 ok=true delay=49
+QUEST 4100000000001010 ae2:certus_quartz_crystal reward=minecraft:quartz count=4 ok=true delay=31
+QUEST 4100000000001014 ae2:charger reward=minecraft:redstone count=4 ok=true delay=14
+QUEST 4100000000001018 ae2:fluix_crystal reward=minecraft:gold_ingot count=4 ok=true delay=23
+QUEST 410000000000101C ae2:inscriber reward=minecraft:diamond count=2 ok=true delay=22
+QUEST 4100000000001020 ae2:engineering_processor reward=minecraft:redstone count=4 ok=true delay=21
+QUEST 4100000000001024 meridian:chip reward=ae2:fluix_crystal count=2 ok=true delay=23
+QUEST 4100000000001028 ae2:drive reward=minecraft:glass count=4 ok=true delay=21
+QUEST 410000000000102C ae2:item_storage_cell_1k reward=minecraft:redstone count=4 ok=true delay=11
+QUEST 4100000000001030 appmek:chemical_storage_cell_1k reward=minecraft:iron_ingot count=4 ok=true delay=31
+QUEST 4100000000001034 arseng:source_storage_cell_1k reward=ars_nouveau:source_gem count=4 ok=true delay=15
+QUEST 41000000000013EC minecraft:blaze_rod reward=minecraft:glowstone count=8 ok=true delay=24
+QUEST 41000000000013F0 aether:ambrosium_shard reward=minecraft:bread count=8 ok=true delay=41
+QUEST 41000000000013F4 aether:zanite_gemstone reward=minecraft:golden_apple count=3 ok=true delay=26
+QUEST 41000000000013F8 meridian:lens reward=minecraft:ender_pearl count=4 ok=true delay=23
+QUEST 41000000000013FC minecraft:ender_eye reward=minecraft:glass_bottle count=4 ok=true delay=21
+QUEST 4100000000001400 minecraft:dragon_breath reward=minecraft:diamond count=2 ok=true delay=22
+QUEST 4100000000001404 minecraft:elytra reward=minecraft:firework_rocket count=32 ok=true delay=22
+QUEST 4100000000001408 ars_nouveau:wilden_tribute reward=minecraft:golden_apple count=4 ok=true delay=18
+QUEST 410000000000140C cataclysm:ignitium_ingot reward=minecraft:netherite_ingot count=1 ok=true delay=29
+QUEST 41000000000017D4 industrialforegoing:fluid_extractor reward=minecraft:oak_log count=8 ok=true delay=13
+QUEST 41000000000017D8 industrialforegoing:latex_processing_unit reward=minecraft:iron_ingot count=4 ok=true delay=23
+QUEST 41000000000017DC industrialforegoing:plastic reward=minecraft:redstone count=4 ok=true delay=22
+QUEST 41000000000017E0 create:precision_mechanism reward=minecraft:gold_ingot count=4 ok=true delay=22
+QUEST 41000000000017E4 powah:crystal_niotic reward=minecraft:diamond count=2 ok=true delay=18
+QUEST 41000000000017E8 mekanism:alloy_atomic reward=minecraft:obsidian count=4 ok=true delay=24
+QUEST 41000000000017EC minecraft:nether_star reward=minecraft:golden_apple count=4 ok=true delay=22
+QUEST 41000000000017F0 meridian:heart reward=minecraft:netherite_scrap count=2 ok=true delay=22
+QUEST 41000000000017F4 powah:crystal_nitro reward=minecraft:blaze_rod count=4 ok=true delay=22
+QUEST 4100000000001BBC mekanism:electrolytic_separator reward=minecraft:iron_ingot count=4 ok=true delay=21
+QUEST 4100000000001BC0 mekanismgenerators:fission_reactor_casing reward=mekanism:ingot_lead count=8 ok=true delay=23
+QUEST 4100000000001BC4 mekanismgenerators:fission_fuel_assembly reward=minecraft:gold_ingot count=4 ok=true delay=21
+QUEST 4100000000001BC8 mekanism:solar_neutron_activator reward=minecraft:glass count=4 ok=true delay=22
+QUEST 4100000000001BCC mekanism:pressurized_reaction_chamber reward=minecraft:redstone count=8 ok=true delay=21
+QUEST 4100000000001BD0 mekanism:pellet_polonium reward=minecraft:diamond count=2 ok=true delay=22
+QUEST 4100000000001BD4 meridian:crown reward=minecraft:dragon_egg count=1 ok=true delay=22
+QUEST 4100000000001BD8 mekanism:pellet_antimatter reward=meridian:crown count=1 ok=true delay=21
+FINISHED passed=66 total=66 ticks=1389

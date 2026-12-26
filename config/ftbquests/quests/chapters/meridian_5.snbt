@@ -1,0 +1,196 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "meridian_5"
+	group: ""
+	id: "4100000000000005"
+	images: [ ]
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["4100000000000840"]
+			id: "41000000000013EC"
+			rewards: [{
+				count: 8
+				id: "41000000000013EE"
+				item: {
+					count: 1
+					id: "minecraft:glowstone"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "41000000000013ED"
+				item: { count: 1, id: "minecraft:blaze_rod" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["41000000000013EC"]
+			id: "41000000000013F0"
+			rewards: [{
+				count: 8
+				id: "41000000000013F2"
+				item: {
+					count: 1
+					id: "minecraft:bread"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "41000000000013F1"
+				item: { count: 1, id: "aether:ambrosium_shard" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["41000000000013F0"]
+			id: "41000000000013F4"
+			rewards: [{
+				count: 3
+				id: "41000000000013F6"
+				item: {
+					count: 1
+					id: "minecraft:golden_apple"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "41000000000013F5"
+				item: { count: 1, id: "aether:zanite_gemstone" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"41000000000013F4"
+				"4100000000000C38"
+				"4100000000000C3C"
+				"410000000000100C"
+			]
+			id: "41000000000013F8"
+			rewards: [{
+				count: 4
+				id: "41000000000013FA"
+				item: {
+					count: 1
+					id: "minecraft:ender_pearl"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "41000000000013F9"
+				item: { count: 1, id: "meridian:lens" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["41000000000013EC"]
+			id: "41000000000013FC"
+			rewards: [{
+				count: 4
+				id: "41000000000013FE"
+				item: {
+					count: 1
+					id: "minecraft:glass_bottle"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "41000000000013FD"
+				item: { count: 1, id: "minecraft:ender_eye" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["41000000000013FC"]
+			id: "4100000000001400"
+			rewards: [{
+				count: 2
+				id: "4100000000001402"
+				item: {
+					count: 1
+					id: "minecraft:diamond"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000001401"
+				item: { count: 1, id: "minecraft:dragon_breath" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4100000000001400"]
+			id: "4100000000001404"
+			rewards: [{
+				count: 32
+				id: "4100000000001406"
+				item: {
+					count: 1
+					id: "minecraft:firework_rocket"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000001405"
+				item: { count: 1, id: "minecraft:elytra" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4100000000000C30"]
+			id: "4100000000001408"
+			rewards: [{
+				count: 4
+				id: "410000000000140A"
+				item: {
+					count: 1
+					id: "minecraft:golden_apple"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "4100000000001409"
+				item: { count: 1, id: "ars_nouveau:wilden_tribute" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["41000000000013EC"]
+			id: "410000000000140C"
+			rewards: [{
+				id: "410000000000140E"
+				item: {
+					count: 1
+					id: "minecraft:netherite_ingot"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "410000000000140D"
+				item: { count: 1, id: "cataclysm:ignitium_ingot" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 6.0d
+		}
+	]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "meridian:lens"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "item": "mekanism:alloy_reinforced"
+    },
+    {
+      "item": "ae2:fluix_crystal"
+    }
+  ],
+  "result": {
+    "id": "mekanism:teleportation_core",
+    "count": 2
+  }
+}
