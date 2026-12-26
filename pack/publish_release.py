@@ -81,26 +81,47 @@ def prepared(out,tag,commit):
     if m['tag']!=tag or m['commit']!=commit or d.sha(out/'pack'/d.PAYLOAD)!=m['payload_sha512']:raise ValueError('Pack manifest/ZIP mismatch')
     return files
 
-def prepare(game,out,tag,commit,server=None):
-    if out.exists():return prepared(out,tag,commit)
-    if os.name!='nt':raise ValueError('First public release needs the owner Windows computer and verified installed game')
-    verify_jars(game);out.mkdir(parents=True,exist_ok=False)
+def build_exe(out):
+    if os.name!='nt':raise ValueError('Windows computer required for the Windows executable')
     venv=out/'build-venv';command(sys.executable,'-m','venv',venv,timeout=180)
     python=venv/'Scripts/python.exe'
-    command(python,'-m','pip','install','--index-url','https://pypi.org/simple','pyinstaller=='+PYINSTALLER,timeout=600)
+    command(python,'-m','pip','install','--index-url','https://pypi.org/simple','pyinstaller=='+PYINSTALLER,'truststore=='+d.TRUSTSTORE_VERSION,timeout=600)
     command(python,ROOT/'pack/distribution.py','bootstrap','--out',out/'build',timeout=900)
     exe=out/'build/dist/MeridianStart.exe'
     command(exe,'--help',timeout=90)
-    d.build(game,out/'pack',tag,server,exe)
+    return exe
+
+def package_utility(out,exe,tag,commit):
     utility=out/'utility';utility.mkdir();binary=utility/'MeridianStart.exe';shutil.copy2(exe,binary)
     digest=sha256(binary);(utility/'MeridianStart.exe.sha256').write_text(digest+'  MeridianStart.exe\n',encoding='ascii')
     install=installer_command(tag,digest)
     (utility/'install-command.txt').write_text(install+'\n',encoding='utf-8')
     with zipfile.ZipFile(utility/'meridian-start-source.zip','w',zipfile.ZIP_DEFLATED) as z:
         z.write(ROOT/'pack/distribution.py','distribution.py')
-        z.writestr('README.md','# Meridian Start\nPlayer GUI: python distribution.py gui. Windows EXE built using Python and PyInstaller '+PYINSTALLER+'.\nSource: '+commit+'\nMinecraft installation and account remain with the existing launcher.\n')
+        z.writestr('README.md','# Meridian Start\nPlayer GUI: python distribution.py gui. Windows EXE built using Python and PyInstaller '+PYINSTALLER+' and truststore '+d.TRUSTSTORE_VERSION+'.\nSource: '+commit+'\nMinecraft installation and account remain with the existing launcher.\n')
+    return [utility/n for n in UTILITY_ASSETS]
+
+def prepare(game,out,tag,commit,server=None):
+    if out.exists():return prepared(out,tag,commit)
+    if os.name!='nt':raise ValueError('First public release needs the owner Windows computer and verified installed game')
+    verify_jars(game);out.mkdir(parents=True,exist_ok=False)
+    exe=build_exe(out)
+    d.build(game,out/'pack',tag,server,exe)
+    package_utility(out,exe,tag,commit)
     d.write(out/'prepared.json',json.dumps({'tag':tag,'commit':commit,'sha256':{k:sha256(p) for k,p in assets(out).items()}},indent=2).encode())
     return prepared(out,tag,commit)
+
+def prepare_utility(out,tag,commit):
+    paths=[out/'utility'/n for n in UTILITY_ASSETS];receipt=out/'utility-prepared.json'
+    if not out.exists():
+        out.mkdir(parents=True,exist_ok=False);exe=build_exe(out)
+        command(exe,'network-check',timeout=90)
+        package_utility(out,exe,tag,commit)
+        d.write(receipt,json.dumps({'tag':tag,'commit':commit,'sha256':{p.name:sha256(p) for p in paths}},indent=2).encode())
+    if not receipt.is_file():raise ValueError('Incomplete utility preparation; use new --out after investigating.')
+    data=json.loads(receipt.read_bytes())
+    if data!={'tag':tag,'commit':commit,'sha256':{p.name:sha256(p) for p in paths}}:raise ValueError('Prepared utility files or revision changed')
+    return paths
 
 def list_release(repo,tag):
     matches=[];page=1
@@ -209,11 +230,34 @@ def publish_all(out,tag,commit):
     print('\nPlayer install command:\n'+install)
     print('Private QA: https://github.com/'+REPORT_REPO+'/issues')
 
+def publish_utility_only(out,tag,commit):
+    paths=prepare_utility(out,tag,commit)
+    info=repo_info(UTILITY)
+    if info['isPrivate'] or repo_info(REPO)['isPrivate']:raise ValueError('Both existing distribution repositories must already be public')
+    existing=list_release(UTILITY,tag)
+    if existing is None:target=put_utility_source(info,commit)
+    else:
+        target=existing.get('target_commitish')
+        if not isinstance(target,str) or not re.fullmatch('[a-f0-9]{40}',target):raise ValueError('Existing release lacks exact commit')
+        raw=(ROOT/'pack/distribution.py').read_bytes();blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+        if api('repos/'+UTILITY+'/contents/distribution.py?ref='+target).get('sha')!=blob:raise ValueError('Existing utility release points to different source')
+    install=(out/'utility/install-command.txt').read_text(encoding='utf-8')
+    r=stage_release(UTILITY,tag,target,paths,'Source commit: '+commit+'\n\nPowerShell installation:\n```powershell\n'+install+'```')
+    if r['draft']:gh('release','edit',tag,'--repo',UTILITY,'--draft=false','--latest')
+    r=list_release(UTILITY,tag)
+    if not r or r.get('draft') is not False or r.get('prerelease') is not False:raise ValueError('Utility publication unconfirmed')
+    verify_release(UTILITY,tag,paths,r);verify_tag(UTILITY,tag,target,required=True)
+    print('Published:',r['html_url']);print(install)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--tag',default='v1.0.0');p.add_argument('--instance',type=Path);p.add_argument('--server-instance',type=Path);p.add_argument('--out',type=Path)
-    p.add_argument('--publish-public',action='store_true',help='Explicitly approve public source/history and both releases');a=p.parse_args()
+    p.add_argument('--utility-only',action='store_true',help='No modpack rebuild; publish updated utility only');p.add_argument('--publish-public',action='store_true',help='Explicitly approve public source/history and both releases');a=p.parse_args()
     if not d.TAG.fullmatch(a.tag):raise ValueError('Expected vMAJOR.MINOR.PATCH')
-    d.stable_version(a.tag);commit=preflight();out=(a.out or ROOT/'.meridian-release'/('public-'+a.tag)).resolve()
+    d.stable_version(a.tag);commit=preflight();out=(a.out or ROOT/'.meridian-release'/(('utility-' if a.utility_only else 'public-')+a.tag)).resolve()
+    if a.utility_only:
+        if a.publish_public:publish_utility_only(out,a.tag,commit)
+        else:prepare_utility(out,a.tag,commit);print('Prepared:',out)
+        return
     if not out.exists():game=locate(a.instance or default_instance())
     else:game=None
     prepare(game,out,a.tag,commit,a.server_instance)

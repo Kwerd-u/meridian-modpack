@@ -219,3 +219,36 @@ class DistributionTests(unittest.TestCase):
         with patch.object(d,'update') as update:
             with self.assertRaisesRegex(ValueError,'Install Minecraft'):d.utility_action(d.DEFAULT_REPO,game,exe,True)
             update.assert_not_called()
+
+    def test_windows_native_tls_remains_verified(self):
+        import ssl,sys,types
+        native=ssl.create_default_context()
+        with patch.object(d.sys,'platform','win32'),patch.dict(sys.modules,{'truststore':types.SimpleNamespace(SSLContext=lambda protocol:native)}):
+            self.assertIs(d.https_context(),native)
+            self.assertTrue(native.check_hostname);self.assertEqual(native.verify_mode,ssl.CERT_REQUIRED)
+    def test_frozen_windows_missing_tls_dependency_fails_closed(self):
+        import sys
+        with patch.object(d.sys,'platform','win32'),patch.object(d.sys,'frozen',True,create=True),patch.dict(sys.modules,{'truststore':None}):
+            with self.assertRaisesRegex(RuntimeError,'Windows TLS dependency'):d.https_context()
+    def test_saved_old_default_migrates_only_exact_url(self):
+        path=self.root/'settings.json';data={'repo':'https://github.com/Kwerd-u/meridian-distribution','folder':str(self.game),'launcher':'local.exe'}
+        path.write_text(json.dumps(data));result=d.utility_settings(path)
+        self.assertEqual(result['repo'],'https://github.com/'+d.DEFAULT_REPO)
+        self.assertEqual(result['folder'],data['folder'])
+        data['repo']='https://github.com/Someone/meridian-distribution';path.write_text(json.dumps(data))
+        self.assertEqual(d.utility_settings(path),data)
+    def test_certificate_error_never_retries_insecurely(self):
+        import ssl,urllib.error
+        err=urllib.error.URLError(ssl.SSLCertVerificationError('certificate failed'))
+        opener=type('Opener',(),{'open':lambda self,req,timeout:(_ for _ in ()).throw(err)})()
+        with patch.object(d.urllib.request,'build_opener',return_value=opener) as factory:
+            with self.assertRaises(urllib.error.URLError):d.public_asset(d.DEFAULT_REPO,d.META,self.root/'manifest')
+            factory.assert_called_once()
+            handler=factory.call_args.args[1]
+            self.assertTrue(handler._context.check_hostname);self.assertEqual(handler._context.verify_mode,ssl.CERT_REQUIRED)
+        self.assertIn('TLS не отключена',d.tls_problem(err))
+    def test_network_check_validates_without_mutating_game(self):
+        m=self.manifest()
+        def fetch(repo,asset,path,tag=None):path.write_text(json.dumps(m));return m['tag']
+        with patch.object(d,'public_asset',side_effect=fetch),patch.object(d,'update') as update:
+            d.network_check(d.DEFAULT_REPO);update.assert_not_called()
