@@ -16,7 +16,7 @@ def chapter(i,title,rows):
   if not item.startswith(('minecraft:','meridian:')) and item not in items:print('check',item)
   count,r=reward.split()
   a.append(dict(id=q,x=x*2.0,y=float(y)*2,dependencies=[ids[k] for k in deps],tasks=[dict(id=code(base+1),type='item',item=dict(id=item,count=1))],rewards=[dict(id=code(base+2),type='item',item=dict(id=r,count=1),count=int(count))]))
- save(p/'chapters'/f'meridian_{i}.snbt',dict(id=c,order_index=i,filename=f'meridian_{i}',group='',default_quest_shape='circle',quests=a))
+ save(p/'chapters'/f'meridian_{i}.snbt',dict(id=c,order_index=i-1,filename=f'meridian_{i}',group='',default_quest_shape='circle',quests=a))
  for l in ['ru_ru','en_us']:save(p/'lang'/(l+'.snbt'),lang)
 chapter(1,'I. Место для мастерской','''
 base||0|minecraft:crafting_table|Точка отсчёта|Сделайте верстак. Книга проверяет предметы в инвентаре и оставляет их вам. Рецепты ищите в JEI по клавише R, применения по U.|8 minecraft:bread
@@ -99,3 +99,7 @@ crown|pol heart wild ign breath nitro|0|meridian:crown|Корона Мериди
 anti|crown|0|mekanism:pellet_antimatter|После финала|Получите антиматерию в сверхкритическом фазовом сдвигателе или потратьте корону, две гранулы полония и незеритовый блок на альтернативный рецепт.|1 meridian:crown
 ''')
 print(len(ids))
+
+# Supplemental guides preserve the IDs of all legacy quests.
+from guides import generate
+generate()

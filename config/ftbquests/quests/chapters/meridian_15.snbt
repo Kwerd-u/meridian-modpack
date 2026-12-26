@@ -1,0 +1,335 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "meridian_15"
+	group: ""
+	id: "410000000000000F"
+	images: [ ]
+	order_index: 14
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["410000000000044C"]
+			id: "42731596EF74217D"
+			rewards: [{
+				count: 2
+				id: "42B7302C8E0A78EA"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42350B75E23EC32B"
+				item: { count: 1, id: "functionalstorage:oak_1" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42731596EF74217D"]
+			id: "4223739477DFB140"
+			rewards: [{
+				count: 2
+				id: "4232761AF42826AF"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4294D3158B1CCE6B"
+				item: { count: 1, id: "functionalstorage:storage_controller" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42731596EF74217D"]
+			id: "42E5A89CB0D58191"
+			rewards: [{
+				count: 2
+				id: "429F5D5A55DE163B"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42F10BB07A2F3AA7"
+				item: { count: 1, id: "functionalstorage:copper_upgrade" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["42E5A89CB0D58191"]
+			id: "420FDF5457C6A14A"
+			rewards: [{
+				count: 2
+				id: "429A12254633099B"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "421640F396116105"
+				item: { count: 1, id: "functionalstorage:compacting_drawer" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4100000000000454"]
+			id: "42235BF3278ECD91"
+			rewards: [{
+				count: 2
+				id: "4290411C2F6280AE"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4263C58B62FB0A4E"
+				item: { count: 1, id: "sophisticatedbackpacks:upgrade_base" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["42235BF3278ECD91"]
+			id: "425672956E824D78"
+			rewards: [{
+				count: 2
+				id: "42C4333C715C3244"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4253C7039E12E047"
+				item: { count: 1, id: "sophisticatedbackpacks:pickup_upgrade" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -5.0d
+		}
+		{
+			dependencies: ["42731596EF74217D"]
+			id: "4240CC58DE73ECFC"
+			rewards: [{
+				count: 2
+				id: "4206F932DA6C9D8D"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "427670508BEE8F3B"
+				item: { count: 1, id: "sophisticatedstorage:storage_tool" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 5.0d
+		}
+		{
+			dependencies: ["4100000000000450"]
+			id: "4257EFEDF90CBA8D"
+			rewards: [{
+				count: 2
+				id: "4255C2D17E2D6256"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "425699DD773880BC"
+				item: { count: 1, id: "modularrouters:modular_router" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["4257EFEDF90CBA8D"]
+			id: "4286BB07A4C850EC"
+			rewards: [{
+				count: 2
+				id: "42D1EDA632A0011E"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "421B1E5A6A67B3D6"
+				item: { count: 1, id: "modularrouters:puller_module_1" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -7.5d
+		}
+		{
+			dependencies: ["4286BB07A4C850EC"]
+			id: "4200189BDEE9ED82"
+			rewards: [{
+				count: 2
+				id: "422B7B4FECE33A18"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "421C74A5AAA7F08A"
+				item: { count: 1, id: "modularrouters:sender_module_1" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["4200189BDEE9ED82"]
+			id: "42FD25768CDBDEC6"
+			rewards: [{
+				count: 2
+				id: "427E9D48444E9EBC"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42EC8C9F47F3493D"
+				item: { count: 1, id: "modularrouters:speed_upgrade" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4100000000000838"]
+			id: "4257C5847200B871"
+			rewards: [{
+				count: 2
+				id: "42D35494AC61FCF8"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42A975A78A6A0DD7"
+				item: { count: 1, id: "xnet:controller" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["4257C5847200B871"]
+			id: "42B203E681F2D191"
+			rewards: [{
+				count: 2
+				id: "42F9C3EB98D29EFE"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42FE45E8927459A7"
+				item: { count: 1, id: "xnet:connector_blue" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 7.5d
+		}
+		{
+			dependencies: ["42B203E681F2D191"]
+			id: "42BC35EE37F6C56B"
+			rewards: [{
+				count: 2
+				id: "427A8E0B938CA19A"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42BA4413BC2C565F"
+				item: { count: 1, id: "xnet:netcable_blue" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["42BC35EE37F6C56B"]
+			id: "42F38560BCF59B04"
+			rewards: [{
+				count: 2
+				id: "425C8CBD72F7083E"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "421D92B5A930977F"
+				item: { count: 1, id: "xnet:advanced_connector_blue" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["4100000000000450"]
+			id: "42917AFC1A36C691"
+			rewards: [{
+				count: 2
+				id: "425664D2B9FEDCE6"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42E7F2CF52B9368E"
+				item: { count: 1, id: "entangled:block" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -7.5d
+		}
+		{
+			dependencies: ["4100000000000450"]
+			id: "42D1D89BE1F17DFE"
+			rewards: [{
+				count: 2
+				id: "429CE846E1FD24C2"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4211F34C81ADEC47"
+				item: { count: 1, id: "itemcollectors:basic_collector" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["4100000000000838"]
+			id: "42AA8C49865155F7"
+			rewards: [{
+				count: 2
+				id: "428CFDE45359667E"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "420161AD9EB79395"
+				item: { count: 1, id: "quarryplus:quarry" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -10.0d
+		}
+		{
+			dependencies: ["42AA8C49865155F7"]
+			id: "4246BB1C03BE0B97"
+			rewards: [{
+				count: 2
+				id: "42A3774E03AF5D57"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42AC1CF54D7E22AC"
+				item: { count: 1, id: "quarryplus:filter_module" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -10.0d
+		}
+	]
+}

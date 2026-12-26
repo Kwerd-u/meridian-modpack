@@ -1,0 +1,233 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "meridian_12"
+	group: ""
+	id: "410000000000000C"
+	images: [ ]
+	order_index: 11
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["4100000000000C1C"]
+			id: "42F804811E709B75"
+			rewards: [{
+				count: 2
+				id: "42B3517E856C3208"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "420CADF3E8D92B7B"
+				item: { count: 1, id: "ars_nouveau:scribes_table" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42F804811E709B75"]
+			id: "42BD19A3CA30CEF1"
+			rewards: [{
+				count: 2
+				id: "4245CCDB7DD6C894"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4222D076CB2D2B53"
+				item: { count: 1, id: "ars_nouveau:glyph_light" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4100000000000C24"]
+			id: "42643A74BD972FD6"
+			rewards: [{
+				count: 2
+				id: "42A780A868BD9560"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42046AF37773A427"
+				item: { count: 1, id: "ars_nouveau:manipulation_essence" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["4100000000000C28"]
+			id: "42895D0D32E2E00D"
+			rewards: [{
+				count: 2
+				id: "423C027F1BFA7012"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "425ABD0C89F15BB2"
+				item: { count: 1, id: "ars_nouveau:agronomic_sourcelink" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["42895D0D32E2E00D"]
+			id: "42AAA85805FD3DB8"
+			rewards: [{
+				count: 2
+				id: "429F1D77630FF929"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "423B37FF1702FBC4"
+				item: { count: 1, id: "ars_nouveau:relay" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["42895D0D32E2E00D"]
+			id: "42A6FE0B33DFCC62"
+			rewards: [{
+				count: 2
+				id: "4221783E45CAC9D3"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "425F0B102708F849"
+				item: { count: 1, id: "ars_nouveau:dominion_wand" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -5.0d
+		}
+		{
+			dependencies: ["4100000000000C30"]
+			id: "42591854EC2DF0E8"
+			rewards: [{
+				count: 2
+				id: "42636823F73DB035"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4246692CA9A6220E"
+				item: { count: 1, id: "ars_nouveau:arcane_pedestal" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["42591854EC2DF0E8", "42BD19A3CA30CEF1"]
+			id: "42E7A5DD82A6174F"
+			rewards: [{
+				count: 2
+				id: "420DE357821F98D0"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4202C536C02F5B71"
+				item: { count: 1, id: "ars_nouveau:apprentice_spell_book" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42E7A5DD82A6174F"]
+			id: "42E81FE2E68AE7E5"
+			rewards: [{
+				count: 2
+				id: "4254550AADC12149"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4201A6A092EBC276"
+				item: { count: 1, id: "ars_nouveau:archmage_spell_book" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42591854EC2DF0E8"]
+			id: "42493467D56CEAD8"
+			rewards: [{
+				count: 2
+				id: "421375ED79A9BC6E"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42B4EAEB6EC4A57B"
+				item: { count: 1, id: "ars_nouveau:ritual_brazier" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 5.0d
+		}
+		{
+			dependencies: ["42493467D56CEAD8"]
+			id: "42BDD53B0BBD8DE0"
+			rewards: [{
+				count: 2
+				id: "42834B99A087C4A4"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42432C75784AFB0E"
+				item: { count: 1, id: "ars_nouveau:starbuncle_charm" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["42493467D56CEAD8"]
+			id: "427FC10396938B9E"
+			rewards: [{
+				count: 2
+				id: "4209372E9DF90594"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4295A3AE03889E2D"
+				item: { count: 1, id: "ars_nouveau:drygmy_charm" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["42493467D56CEAD8"]
+			id: "42C63E664561F392"
+			rewards: [{
+				count: 2
+				id: "422ABEB4521575D5"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42DF54F20CBE1F29"
+				item: { count: 1, id: "ars_nouveau:wixie_charm" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 5.0d
+		}
+	]
+}

@@ -1,0 +1,352 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "meridian_14"
+	group: ""
+	id: "410000000000000E"
+	images: [ ]
+	order_index: 13
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["41000000000017D4"]
+			id: "42B19264A2EE25D0"
+			rewards: [{
+				count: 2
+				id: "42A7C7FEAF69EE7E"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42CF0FCBAB65CFEA"
+				item: { count: 1, id: "industrialforegoing:book_manual" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["41000000000017D4", "42C2A2271ACD8EEF"]
+			id: "42906C6680156717"
+			rewards: [{
+				count: 2
+				id: "42C1A4D048EC41C6"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42FFBCFE26016274"
+				item: { count: 1, id: "industrialforegoing:latex_bucket" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["42906C6680156717"]
+			id: "424291EFA230253A"
+			rewards: [{
+				count: 2
+				id: "42F226A4797F065E"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4283D717B887D0DB"
+				item: { count: 1, id: "industrialforegoing:dryrubber" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["41000000000017DC"]
+			id: "42293204CFE0485F"
+			rewards: [{
+				count: 2
+				id: "426080E9C6CCE2B6"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4230E717D2181726"
+				item: { count: 1, id: "industrialforegoing:machine_frame_pity" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["42293204CFE0485F"]
+			id: "42D5B5911A2A5E9B"
+			rewards: [{
+				count: 2
+				id: "4226EA4C090F303A"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42803214EA206FA1"
+				item: { count: 1, id: "industrialforegoing:dissolution_chamber" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["42D5B5911A2A5E9B", "4100000000001024"]
+			id: "42683BD8E43661DF"
+			rewards: [{
+				count: 2
+				id: "42A4C23B561BA40A"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4255E72ED0F1C9D7"
+				item: { count: 1, id: "industrialforegoing:machine_frame_simple" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42683BD8E43661DF"]
+			id: "426828B5AE5DBFAB"
+			rewards: [{
+				count: 2
+				id: "424D47881E25A445"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "422DFD7167664B01"
+				item: { count: 1, id: "industrialforegoing:range_addon_tier_1" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42683BD8E43661DF", "426828B5AE5DBFAB"]
+			id: "421D2C8B0287D090"
+			rewards: [{
+				count: 2
+				id: "4216ADA8F4CA0A84"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42468027BBEE60D3"
+				item: { count: 1, id: "industrialforegoing:plant_sower" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["421D2C8B0287D090"]
+			id: "42D105F80EA4D60F"
+			rewards: [{
+				count: 2
+				id: "423D1E6009498007"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "423F9CE6727B542F"
+				item: { count: 1, id: "industrialforegoing:plant_gatherer" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42683BD8E43661DF"]
+			id: "42B3E3292F926CAC"
+			rewards: [{
+				count: 2
+				id: "42E683CD13A1151A"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42996FEC334FE599"
+				item: { count: 1, id: "industrialforegoing:water_condensator" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["42683BD8E43661DF"]
+			id: "4236036C5F1F4800"
+			rewards: [{
+				count: 2
+				id: "427F7D3CBCE0F55F"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42334F370A932076"
+				item: { count: 1, id: "industrialforegoing:mob_slaughter_factory" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: -5.0d
+		}
+		{
+			dependencies: ["4236036C5F1F4800"]
+			id: "42114393BBEF1579"
+			rewards: [{
+				count: 2
+				id: "429A94ED1D333881"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42417C7BD1632A0E"
+				item: { count: 1, id: "industrialforegoing:pink_slime_ingot" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["42114393BBEF1579"]
+			id: "42C56874858F73DE"
+			rewards: [{
+				count: 2
+				id: "42E79452C124E061"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4269E82C4BFE5043"
+				item: { count: 1, id: "industrialforegoing:machine_frame_advanced" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["42C56874858F73DE"]
+			id: "42B78AA922ABD0FC"
+			rewards: [{
+				count: 2
+				id: "422811F08F926E38"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "422B54A56D0EE3E7"
+				item: { count: 1, id: "industrialforegoing:mob_crusher" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42B78AA922ABD0FC"]
+			id: "429985B8C7154035"
+			rewards: [{
+				count: 2
+				id: "42FA1C53B1134853"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42927CDDCC4206B4"
+				item: { count: 1, id: "industrialforegoing:mob_duplicator" }
+				type: "item"
+			}]
+			x: 17.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42C56874858F73DE"]
+			id: "42A0BFB67F150699"
+			rewards: [{
+				count: 2
+				id: "42BD2E8132224390"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "429610EDD60F9AE2"
+				item: { count: 1, id: "industrialforegoing:laser_drill" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["42A0BFB67F150699"]
+			id: "421ABD1C8D38CC6E"
+			rewards: [{
+				count: 2
+				id: "4293E803649284E9"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "421F1EB1E7CDB757"
+				item: { count: 1, id: "industrialforegoing:fluid_laser_base" }
+				type: "item"
+			}]
+			x: 17.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["421ABD1C8D38CC6E"]
+			id: "42E64FFE77E5A9DF"
+			rewards: [{
+				count: 2
+				id: "429C318171959AE5"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4239711D8F8940FA"
+				item: { count: 1, id: "industrialforegoing:machine_frame_supreme" }
+				type: "item"
+			}]
+			x: 20.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42C56874858F73DE"]
+			id: "4264D7C94B06F5A7"
+			rewards: [{
+				count: 2
+				id: "429A5BEA25EB4F5A"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "420B6FC21EA4653F"
+				item: { count: 1, id: "industrialforegoing:enchantment_extractor" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["42683BD8E43661DF"]
+			id: "42C4A24E27CE8E6F"
+			rewards: [{
+				count: 2
+				id: "429F7B26D44418C8"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "421E98276B340B9F"
+				item: { count: 1, id: "industrialforegoing:machine_settings_copier" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 5.0d
+		}
+	]
+}

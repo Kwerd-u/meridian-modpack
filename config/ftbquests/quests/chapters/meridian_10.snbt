@@ -1,0 +1,454 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "meridian_10"
+	group: ""
+	id: "410000000000000A"
+	images: [ ]
+	order_index: 9
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["4100000000001010"]
+			id: "42F112084D2CBB46"
+			rewards: [{
+				count: 2
+				id: "42A5738C72C18106"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4257FF7A3A88E1D2"
+				item: { count: 1, id: "ae2:meteorite_compass" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["410000000000101C"]
+			id: "42FFB06BB5366B21"
+			rewards: [{
+				count: 2
+				id: "42BC6899539461F9"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "428D02D1B4BBD323"
+				item: { count: 1, id: "ae2:silicon" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["42FFB06BB5366B21"]
+			id: "42CA1FD15BF18BF9"
+			rewards: [{
+				count: 2
+				id: "42EF9AADBF339422"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "428221B0B2092F54"
+				item: { count: 1, id: "ae2:logic_processor" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42CA1FD15BF18BF9", "4100000000001018"]
+			id: "42AD1010B1A2FF7A"
+			rewards: [{
+				count: 2
+				id: "423D3A84349D3E44"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4201FB003BE7E2B4"
+				item: { count: 1, id: "ae2:energy_acceptor" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42AD1010B1A2FF7A"]
+			id: "429A57F995885EB7"
+			rewards: [{
+				count: 2
+				id: "42AA322BEC4EEF78"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "424EA2D52ECB3E09"
+				item: { count: 1, id: "ae2:fluix_glass_cable" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["429A57F995885EB7", "410000000000102C"]
+			id: "42EA8135ED0BF982"
+			rewards: [{
+				count: 2
+				id: "4234F7CFC19A1281"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42B3722D0E4F6FCE"
+				item: { count: 1, id: "ae2:terminal" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42EA8135ED0BF982"]
+			id: "42BE70AB0BA26A11"
+			rewards: [{
+				count: 2
+				id: "42C0B4EFD83DEFD1"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "421204154D7742C0"
+				item: { count: 1, id: "ae2:crafting_terminal" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42EA8135ED0BF982"]
+			id: "4242F58DA5E438BC"
+			rewards: [{
+				count: 2
+				id: "42228E8BCE528FE0"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42C6410950FBFA4F"
+				item: { count: 1, id: "ae2:item_storage_cell_4k" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["4242F58DA5E438BC"]
+			id: "42EFC8C2420CC8E5"
+			rewards: [{
+				count: 2
+				id: "4208C7F6E0177CAE"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "425B67672C2DBD90"
+				item: { count: 1, id: "ae2:cell_workbench" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42EA8135ED0BF982"]
+			id: "420D252DC3091812"
+			rewards: [{
+				count: 2
+				id: "42245FD55E59D1F3"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "424B710A44F7DDEE"
+				item: { count: 1, id: "ae2:import_bus" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: -5.0d
+		}
+		{
+			dependencies: ["42EA8135ED0BF982"]
+			id: "42C2D3134BCCB00D"
+			rewards: [{
+				count: 2
+				id: "421F6161A9A22AD0"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42AF4F9FC885DF27"
+				item: { count: 1, id: "ae2:export_bus" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: 5.0d
+		}
+		{
+			dependencies: ["42EA8135ED0BF982"]
+			id: "42D8D433F2907E41"
+			rewards: [{
+				count: 2
+				id: "420D45101818BAB6"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42B8DAB41C96DF2C"
+				item: { count: 1, id: "ae2:storage_bus" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: -7.5d
+		}
+		{
+			dependencies: ["429A57F995885EB7"]
+			id: "42D32C4680969C94"
+			rewards: [{
+				count: 2
+				id: "42302E4ABDED3C1D"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42C1F89B01AA0681"
+				item: { count: 1, id: "ae2:fluix_smart_cable" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["42D32C4680969C94", "42CA1FD15BF18BF9"]
+			id: "4264E27286DC77FD"
+			rewards: [{
+				count: 2
+				id: "42741A9A5E68A02F"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "427D689491688AB0"
+				item: { count: 1, id: "ae2:controller" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: 7.5d
+		}
+		{
+			dependencies: ["4264E27286DC77FD"]
+			id: "4235B1474D4DE947"
+			rewards: [{
+				count: 2
+				id: "42B166E590C75730"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42B5759EACBD0CA6"
+				item: { count: 1, id: "ae2:fluix_smart_dense_cable" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["4235B1474D4DE947"]
+			id: "4252CE0D1EE8E281"
+			rewards: [{
+				count: 2
+				id: "426941F3EB401CF9"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42B4FBAD5F2B52FF"
+				item: { count: 1, id: "ae2:me_p2p_tunnel" }
+				type: "item"
+			}]
+			x: 17.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42BE70AB0BA26A11"]
+			id: "4231C6ACD99CAD6C"
+			rewards: [{
+				count: 2
+				id: "42002A6BEF45AB38"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4288EEBF6C694396"
+				item: { count: 1, id: "ae2:pattern_encoding_terminal" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["4231C6ACD99CAD6C"]
+			id: "42BCBBB9C839DDDC"
+			rewards: [{
+				count: 2
+				id: "42F8213ECE4CD507"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "425AFDB540842407"
+				item: { count: 1, id: "ae2:pattern_provider" }
+				type: "item"
+			}]
+			x: 17.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["42BCBBB9C839DDDC"]
+			id: "42D6808185F529DD"
+			rewards: [{
+				count: 2
+				id: "4235983339835A1C"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4246353E771386CD"
+				item: { count: 1, id: "ae2:molecular_assembler" }
+				type: "item"
+			}]
+			x: 20.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42BCBBB9C839DDDC"]
+			id: "42B4A189CEEA461A"
+			rewards: [{
+				count: 2
+				id: "42AF7F0035882FFC"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42975EA89669CF17"
+				item: { count: 1, id: "ae2:1k_crafting_storage" }
+				type: "item"
+			}]
+			x: 20.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["42B4A189CEEA461A", "42C2D3134BCCB00D"]
+			id: "42DEDB3575A82A67"
+			rewards: [{
+				count: 2
+				id: "42E103918EA58E9B"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42D656302E008B3F"
+				item: { count: 1, id: "ae2:processing_pattern" }
+				type: "item"
+			}]
+			x: 22.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42DEDB3575A82A67"]
+			id: "424C931E06D1A271"
+			rewards: [{
+				count: 2
+				id: "4207DEDB7A08C450"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "424C49EDE8658373"
+				item: { count: 1, id: "ae2:level_emitter" }
+				type: "item"
+			}]
+			x: 25.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4264E27286DC77FD"]
+			id: "42F1E03273FA80A0"
+			rewards: [{
+				count: 2
+				id: "42F9992C5E17334B"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "426AE8A01F952CE6"
+				item: { count: 1, id: "ae2:wireless_access_point" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["42F1E03273FA80A0"]
+			id: "420DBC4898A4E614"
+			rewards: [{
+				count: 2
+				id: "423C9DB93C1422DA"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42E214E88481D32C"
+				item: { count: 1, id: "ae2wtlib:wireless_universal_terminal" }
+				type: "item"
+			}]
+			x: 17.5d
+			y: -5.0d
+		}
+		{
+			dependencies: ["4100000000001030", "420D252DC3091812"]
+			id: "42861825E5CE1F56"
+			rewards: [{
+				count: 2
+				id: "427A2E41A61FCD48"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4256A346AB7957FF"
+				item: { count: 1, id: "appmek:chemical_storage_cell_4k" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: -7.5d
+		}
+		{
+			dependencies: ["4100000000001034", "42EA8135ED0BF982"]
+			id: "4236BCAC0694F600"
+			rewards: [{
+				count: 2
+				id: "422424EE1891F613"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4276DE67EB80E178"
+				item: { count: 1, id: "arseng:source_acceptor" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: -10.0d
+		}
+	]
+}

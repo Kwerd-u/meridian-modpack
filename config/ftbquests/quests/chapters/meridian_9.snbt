@@ -1,0 +1,573 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "meridian_9"
+	group: ""
+	id: "4100000000000009"
+	images: [ ]
+	order_index: 8
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["4100000000000838"]
+			id: "4271D50CD2A49756"
+			rewards: [{
+				count: 2
+				id: "422953891AE40A4F"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42427C8CDE197FA4"
+				item: { count: 1, id: "mekanism:basic_universal_cable" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["410000000000083C"]
+			id: "42F423C8438DA24D"
+			rewards: [{
+				count: 2
+				id: "4289116ED4D87148"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "422DDC4102BC2709"
+				item: { count: 1, id: "mekanism:configurator" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["4271D50CD2A49756", "4100000000000844"]
+			id: "42C728E96F95F87A"
+			rewards: [{
+				count: 2
+				id: "4238E5723D37D034"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "424A7C0BBB62B3A6"
+				item: { count: 1, id: "mekanism:basic_energy_cube" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42F423C8438DA24D"]
+			id: "420BC4BE1E9A2A48"
+			rewards: [{
+				count: 2
+				id: "42FFC502A88A72E2"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42D06C70C5CF6DA4"
+				item: { count: 1, id: "mekanism:basic_logistical_transporter" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["420BC4BE1E9A2A48"]
+			id: "42AF6D0B0780D891"
+			rewards: [{
+				count: 2
+				id: "423A7D2C9CB85AE5"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "424F671BABA79AD6"
+				item: { count: 1, id: "mekanism:logistical_sorter" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42F423C8438DA24D"]
+			id: "42C2A2271ACD8EEF"
+			rewards: [{
+				count: 2
+				id: "42C05960AB517D0E"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42A71C004CBA84B9"
+				item: { count: 1, id: "mekanism:basic_mechanical_pipe" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -5.0d
+		}
+		{
+			dependencies: ["42C2A2271ACD8EEF"]
+			id: "421902A3CEC2B41C"
+			rewards: [{
+				count: 2
+				id: "42C5D59E32CD747C"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4287E59C0394AF37"
+				item: { count: 1, id: "mekanism:basic_fluid_tank" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["42F423C8438DA24D"]
+			id: "42B2B52A1C962D67"
+			rewards: [{
+				count: 2
+				id: "42A6A54825A79EFE"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42057993037D8911"
+				item: { count: 1, id: "mekanism:basic_pressurized_tube" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 5.0d
+		}
+		{
+			dependencies: ["42B2B52A1C962D67"]
+			id: "4235CFB3EE41A949"
+			rewards: [{
+				count: 2
+				id: "42C3C2790A39B9A8"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42F63C3DED6DDEEE"
+				item: { count: 1, id: "mekanism:basic_chemical_tank" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["4100000000000848", "4271D50CD2A49756"]
+			id: "427C7B0AFA9727A7"
+			rewards: [{
+				count: 2
+				id: "4245319144FC3C7F"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "420C91C9CE7D41B2"
+				item: { count: 1, id: "mekanism:energized_smelter" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -7.5d
+		}
+		{
+			dependencies: ["4100000000000848"]
+			id: "424F36A1B211AEDF"
+			rewards: [{
+				count: 2
+				id: "4270CF4422BE8DE7"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4287DAF4D4DFCDDE"
+				item: { count: 1, id: "mekanism:crusher" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["427C7B0AFA9727A7", "4100000000000848"]
+			id: "42CFB3213638F9CD"
+			rewards: [{
+				count: 2
+				id: "42CF572239604C1E"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4228B24ED81F3169"
+				item: { count: 1, id: "mekanism:dust_osmium" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["421902A3CEC2B41C", "4235CFB3EE41A949", "4100000000001BBC"]
+			id: "420814309CF09943"
+			rewards: [{
+				count: 2
+				id: "426C54461D594A7E"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "429C8CEDFCB8D270"
+				item: { count: 1, id: "mekanism:electrolytic_separator" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["420814309CF09943"]
+			id: "421171340E1910B7"
+			rewards: [{
+				count: 2
+				id: "42A9342A1DE2EAD5"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42C06D64D2200253"
+				item: { count: 1, id: "mekanism:purification_chamber" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["421171340E1910B7"]
+			id: "42EAE16D7CD8DB6A"
+			rewards: [{
+				count: 2
+				id: "427E318B81CF620A"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "421022155E0B3CDC"
+				item: { count: 1, id: "mekanism:chemical_injection_chamber" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42EAE16D7CD8DB6A"]
+			id: "42A93710D4082225"
+			rewards: [{
+				count: 2
+				id: "42D37DF2130B9125"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42A66DC9854614D4"
+				item: { count: 1, id: "mekanism:chemical_dissolution_chamber" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42A93710D4082225"]
+			id: "42DC8364CD09EE66"
+			rewards: [{
+				count: 2
+				id: "42B76CE06C576A81"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42F7566201D7E674"
+				item: { count: 1, id: "mekanism:chemical_washer" }
+				type: "item"
+			}]
+			x: 17.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42DC8364CD09EE66"]
+			id: "4292BDF1ECD1ECB9"
+			rewards: [{
+				count: 2
+				id: "42042C21760C7379"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42DFB60876473EF1"
+				item: { count: 1, id: "mekanism:chemical_crystallizer" }
+				type: "item"
+			}]
+			x: 20.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["427C7B0AFA9727A7"]
+			id: "42CA3491CA11D44F"
+			rewards: [{
+				count: 2
+				id: "4255BE294B73939D"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "428C947DA3883445"
+				item: { count: 1, id: "mekanism:basic_smelting_factory" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: -7.5d
+		}
+		{
+			dependencies: ["42CA3491CA11D44F"]
+			id: "4244519988C5A847"
+			rewards: [{
+				count: 2
+				id: "4294B6E5012A88A8"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4253132BF192E1AA"
+				item: { count: 1, id: "mekanism:upgrade_speed" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["42C728E96F95F87A"]
+			id: "4247E49AB8359141"
+			rewards: [{
+				count: 2
+				id: "425CBB2D52A82BF0"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42444BF3C2DC15E8"
+				item: { count: 1, id: "mekanismgenerators:wind_generator" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["424F36A1B211AEDF"]
+			id: "42532362A14265B2"
+			rewards: [{
+				count: 2
+				id: "42BB5ED51B91564D"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4291E4BB5175BD8A"
+				item: { count: 1, id: "mekanismgenerators:bio_generator" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 7.5d
+		}
+		{
+			dependencies: ["421902A3CEC2B41C"]
+			id: "42936983FF478F53"
+			rewards: [{
+				count: 2
+				id: "425E2BC652DBF718"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4293A6E24D2C303D"
+				item: { count: 1, id: "mekanism:electric_pump" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: -5.0d
+		}
+		{
+			dependencies: ["420814309CF09943"]
+			id: "42741FDF6654F3E8"
+			rewards: [{
+				count: 2
+				id: "426AF7D9CDC5EA61"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "423DD3969A6A04EC"
+				item: { count: 1, id: "mekanism:thermal_evaporation_controller" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["4100000000001BCC", "42B2B52A1C962D67"]
+			id: "42860F4EB63F4ADE"
+			rewards: [{
+				count: 2
+				id: "42171EE050FB106D"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "421E9E59428DC1A0"
+				item: { count: 1, id: "mekanism:hdpe_sheet" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: -10.0d
+		}
+		{
+			dependencies: ["4100000000001BC0", "4235CFB3EE41A949"]
+			id: "420B2DB1AF44A5B0"
+			rewards: [{
+				count: 2
+				id: "4208AC55A574193F"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4211243457A3E8F5"
+				item: { count: 1, id: "mekanismgenerators:fission_reactor_port" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 5.0d
+		}
+		{
+			dependencies: ["420B2DB1AF44A5B0"]
+			id: "42708D9CDB37D5C5"
+			rewards: [{
+				count: 2
+				id: "423AC9FFD500BA72"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42F47834F1ACB14A"
+				item: { count: 1, id: "mekanism:radioactive_waste_barrel" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["420B2DB1AF44A5B0"]
+			id: "42D132F41413238A"
+			rewards: [{
+				count: 2
+				id: "4263A9D73A7ACCE0"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4279C45E614C85FB"
+				item: { count: 1, id: "mekanismgenerators:turbine_casing" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["42708D9CDB37D5C5", "4100000000001BC8", "42860F4EB63F4ADE"]
+			id: "4244CBC919B6AF98"
+			rewards: [{
+				count: 2
+				id: "4288504EB5B3C643"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4243A8A4C9A3985D"
+				item: { count: 1, id: "mekanism:pellet_polonium" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["42741FDF6654F3E8", "42B2B52A1C962D67"]
+			id: "42A8CA2CCB706218"
+			rewards: [{
+				count: 2
+				id: "42EED42E4C079DD6"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42460E108832ED0E"
+				item: { count: 1, id: "mekanismgenerators:fusion_reactor_controller" }
+				type: "item"
+			}]
+			x: 12.5d
+			y: -5.0d
+		}
+		{
+			dependencies: ["42CA3491CA11D44F"]
+			id: "42975E9C3AE12BA5"
+			rewards: [{
+				count: 2
+				id: "42FE1EAB59BB7658"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42DA9CAE9D6D1033"
+				item: { count: 1, id: "mekanism:digital_miner" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: -7.5d
+		}
+		{
+			dependencies: ["41000000000017E8"]
+			id: "42535A27CF8C0B3D"
+			rewards: [{
+				count: 2
+				id: "42DD2FCA6BE51EF6"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "422CEB9F4B3EAE68"
+				item: { count: 1, id: "mekanism:qio_drive_array" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["41000000000017E8"]
+			id: "42C5A4B8101B0A69"
+			rewards: [{
+				count: 2
+				id: "423C48215464F83F"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42A507E81971F7AC"
+				item: { count: 1, id: "mekanism:meka_tool" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -7.5d
+		}
+	]
+}

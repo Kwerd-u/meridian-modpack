@@ -1,0 +1,199 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "meridian_18"
+	group: ""
+	id: "4100000000000012"
+	images: [ ]
+	order_index: 17
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["42603F78F54F4844"]
+			id: "427638C5F41C5561"
+			rewards: [{
+				count: 2
+				id: "420E6A53588F8C46"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42BE8C041F94FEEE"
+				item: { count: 1, id: "artifacts:running_shoes" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4100000000000450"]
+			id: "429CAAF60F3E2C18"
+			rewards: [{
+				count: 2
+				id: "427BA00571D15DE2"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "422A0E7E3D32E691"
+				item: { count: 1, id: "apothic_enchanting:hellshelf" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["429CAAF60F3E2C18"]
+			id: "425187EF03F2C631"
+			rewards: [{
+				count: 2
+				id: "4247435E2DDBD9C5"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42337322428F1FA9"
+				item: { count: 1, id: "apothic_enchanting:infused_hellshelf" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42603F78F54F4844"]
+			id: "42D3F97B1A0700CD"
+			rewards: [{
+				count: 2
+				id: "4282FB342A6A7F9B"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42259F904E4040CB"
+				item: { count: 1, id: "apotheosis:salvaging_table" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["42D3F97B1A0700CD"]
+			id: "42662769CE49AC16"
+			rewards: [{
+				count: 2
+				id: "42120511C393C044"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "429173B70851511D"
+				item: { count: 1, id: "apotheosis:reforging_table" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["42662769CE49AC16"]
+			id: "424334991E5EFC82"
+			rewards: [{
+				count: 2
+				id: "4295C101D4343873"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "420B8C6AC9072C3E"
+				item: { count: 1, id: "apotheosis:gem_cutting_table" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42662769CE49AC16"]
+			id: "42C775F2008058FC"
+			rewards: [{
+				count: 2
+				id: "4242638B53163806"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42480F6F1C6A2EE0"
+				item: { count: 1, id: "apotheosis:spawner_rune" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["4100000000000450"]
+			id: "42CB415ED67A0E4C"
+			rewards: [{
+				count: 2
+				id: "4250D254C741BA12"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42D0A2C3A5FDF216"
+				item: { count: 1, id: "forbidden_arcanus:arcane_crystal" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["42CB415ED67A0E4C"]
+			id: "42F72E679EFA15A7"
+			rewards: [{
+				count: 2
+				id: "42C53059EAC2DD21"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "4216E9CE4F851D1F"
+				item: { count: 1, id: "forbidden_arcanus:arcane_polished_darkstone" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -5.0d
+		}
+		{
+			dependencies: ["42F72E679EFA15A7"]
+			id: "425A74F211FAB309"
+			rewards: [{
+				count: 2
+				id: "42675815CFCB8D69"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "429C3053BC29B133"
+				item: { count: 1, id: "forbidden_arcanus:darkstone_pedestal" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["4100000000000450"]
+			id: "42FBFE54351547EB"
+			rewards: [{
+				count: 2
+				id: "42B39AC8ED926843"
+				item: { count: 1, id: "minecraft:bread" }
+				type: "item"
+			}]
+			tasks: [{
+				id: "42CACC6B94BFF59D"
+				item: { count: 1, id: "tombstone:grave_dust" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -7.5d
+		}
+	]
+}
