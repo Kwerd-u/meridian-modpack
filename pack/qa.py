@@ -252,7 +252,7 @@ def main():
         print(json.dumps(result,ensure_ascii=False,indent=2))
         print('Report:',d/'report.json')
         if a.mode=='report':disarm(g)
-        else:print('When client exits: python pack/qa.py report --instance',g)
+        else:print(f'When client exits: python pack/qa.py report --instance "{g}"')
         return int(result['status']!='PASS' and not (a.auto_only and result.get('automatic')=='PASS'))
     except (Exception,KeyboardInterrupt) as e:
         print('QA NOT PASSED:',str(e),file=sys.stderr);return 2
