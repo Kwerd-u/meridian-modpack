@@ -53,6 +53,15 @@ def repository(repo):
     if not isinstance(repo,str) or not re.fullmatch(r'[A-Za-z0-9-]+/[A-Za-z0-9_.-]+',repo) or repo.split('/')[1] in ('.','..') or repo.lower()=='kwerd-u/meridian-modpack':raise ValueError('Use the separate distribution repository, not the source repository')
     return repo
 
+def repository_link(value):
+    """Only a repository selected locally by the player, never a remote command."""
+    value=value.strip()
+    if '://' in value:
+        match=re.fullmatch(r'https://github\.com/([A-Za-z0-9-]+/[A-Za-z0-9_.-]+)/?',value,re.I)
+        if not match:raise ValueError('Укажите HTTPS-ссылку на публичный репозиторий GitHub с Releases')
+        value=match[1]
+    return repository(value)
+
 def check_publish_repo(repo,channel):
     repository(repo)
     if channel not in ('public','private'):raise ValueError('Unknown release channel')
@@ -173,8 +182,9 @@ def build(game,out,tag,server=None,bootstrap_exe=None):
     with zipfile.ZipFile(out/'meridian-bootstrap.zip','w',zipfile.ZIP_DEFLATED) as z:
         z.write(Path(__file__),'distribution.py')
         if bootstrap_exe is not None:z.write(bootstrap_exe,'MeridianStart.exe')
-        z.writestr('install.cmd','@echo off\r\npy -3 "%~dp0distribution.py" setup %*\r\n')
-        z.writestr('README.txt','Public releases: no GitHub account or gh required. If MeridianStart.exe is included, double-click it (no Python needed); otherwise install Python 3.10+. Start install.cmd --instance "path to MultiMC/Prism instance". Other existing profiles: install.cmd --game-dir "path to dedicated game folder". Private channel only: --channel private and your own gh login. The updater does not implement Minecraft login or install the game itself.\r\n')
+        z.writestr('install.cmd','@echo off\r\nif "%~1"=="" (\r\n  py -3 "%~dp0distribution.py" gui\r\n) else (\r\n  py -3 "%~dp0distribution.py" setup %*\r\n)\r\nif errorlevel 1 pause\r\n')
+        z.writestr('setup-hook.cmd','@echo off\r\npy -3 "%~dp0distribution.py" setup %*\r\n')
+        z.writestr('README.txt','Public releases: no GitHub account or gh required. Double-click MeridianStart.exe (if included) or install.cmd (Python 3.10+). Select a public release repository URL, your existing Minecraft folder and launcher. Update checks and installs the pack; Play updates then passes the selected profile to supported launchers or opens the existing launcher. Minecraft installation/login remain in the existing launcher. Optional legacy pre-launch hook: setup-hook.cmd --instance "path to MultiMC/Prism instance".\r\n')
     print('Release prepared:',tag,commit,len(files),'managed files;',len(mods),'pinned mods')
 
 def extract(payload,m,stage):
@@ -297,6 +307,7 @@ def update(game,repo,side='client',channel='public'):
                 else:public_asset(repo,PAYLOAD,t/PAYLOAD,m['tag'])
             n=update_files(game,m,t/'stage',t/PAYLOAD if (t/PAYLOAD).exists() else None,side)
             print('Meridian',m['tag'],'updated files:',n)
+            return m['tag'],n
     finally:l.rmdir()
 
 def profile_version(instance):
@@ -340,6 +351,58 @@ def launcher_path(path):
     p=Path(path).expanduser().resolve()
     if not p.is_file() or (os.name=='nt' and p.suffix.lower()!='.exe'):raise ValueError('Select the existing launcher executable')
     return p
+
+def utility_profile(selected):
+    """Resolve either a game directory or the enclosing MultiMC/Prism instance."""
+    selected=Path(selected).expanduser().resolve()
+    instance=selected if (selected/'instance.cfg').is_file() else selected.parent if selected.name in ('.minecraft','minecraft') and (selected.parent/'instance.cfg').is_file() else None
+    if instance is not None:
+        profile_version(instance)
+        game=instance/'.minecraft' if (instance/'.minecraft').is_dir() else instance/'minecraft'
+        if selected!=instance and selected!=game.resolve():raise ValueError('Выбрана не папка игры данного профиля')
+    else:game=selected
+    if not game.is_dir() or (instance is None and not (game/'mods').is_dir()):raise ValueError('Выберите отдельную существующую папку игры (с mods) или профиль MultiMC/Prism')
+    return game.resolve(),instance
+
+def utility_launch_plan(exe,instance):
+    """Only auto-launch a profile when the launcher's ordinary data root can be identified."""
+    if exe is None:return [],False
+    exe=launcher_path(exe);name=exe.stem.lower()
+    config={'multimc':'multimc.cfg','prismlauncher':'prismlauncher.cfg'}.get(name)
+    if config and instance is not None and instance.parent.name.lower()=='instances':
+        root=instance.parent.parent;cfg=root/config
+        if cfg.is_file():
+            # A custom InstanceDir could make the same ID refer to a different profile.
+            # Do not read accounts or other launcher credentials.
+            found=re.findall(r'^InstanceDir=(.*)$',cfg.read_text(encoding='utf-8-sig',errors='strict'),re.M)
+            if not found or found==['instances']:
+                return [str(exe),'--dir',str(root),'--launch',instance.name],True
+    return [str(exe)],False
+
+def utility_settings_path():
+    root=Path(os.environ.get('LOCALAPPDATA') or Path.home()/'.config')
+    return root/'MeridianStart'/'settings.json'
+
+def utility_settings(path):
+    if not path.is_file():return {}
+    data=json.loads(path.read_bytes())
+    if not isinstance(data,dict):raise ValueError('Некорректные локальные настройки Meridian Start')
+    return {key:value for key,value in data.items() if key in ('repo','folder','launcher') and isinstance(value,str)}
+
+def utility_action(repo_value,folder,launcher,play,settings_path=None):
+    repo=repository_link(repo_value);game,instance=utility_profile(folder)
+    exe=launcher_path(launcher) if launcher else None
+    if play and exe is None:raise ValueError('Для запуска игры выберите установленный лаунчер')
+    command,direct=utility_launch_plan(exe,instance)
+    if settings_path is not None:
+        write(settings_path,json.dumps({'repo':'https://github.com/'+repo,'folder':str(Path(folder).resolve()),'launcher':str(exe) if exe else ''},ensure_ascii=False,indent=2).encode())
+    tag,count=update(game,repo,channel='public')
+    marker=dest(game,'.meridian-updater/player-configured.json')
+    if not marker.exists() and not dest(game,'.meridian-updater/start.json').exists():
+        configure_ru(game)
+        write(marker,b'{}')
+    if play:subprocess.Popen(command,cwd=exe.parent,shell=False)
+    return tag,count,direct
 
 def setup(instance,repo,channel='public',game_dir=None,launcher=None,launcher_args=()):
     repository(repo)
@@ -404,43 +467,69 @@ def setup_gui():
     import tkinter as tk
     from tkinter import ttk,filedialog,messagebox
     import queue,threading
-    ui=tk.Tk();ui.title('Meridian Start');ui.geometry('700x390');ui.columnconfigure(1,weight=1)
-    folder=tk.StringVar();launcher=tk.StringVar();repo=tk.StringVar(value=DEFAULT_REPO);status=tk.StringVar(value='Выберите отдельный профиль Minecraft 1.21.1 / NeoForge 21.1.268. Игра должна быть закрыта.')
-    ttk.Label(ui,text='Meridian · установка обновлятора',font=('Segoe UI',15,'bold')).grid(row=0,column=0,columnspan=3,padx=12,pady=14,sticky='w')
+    ui=tk.Tk();ui.title('Meridian Start');ui.geometry('760x420');ui.minsize(630,400);ui.columnconfigure(1,weight=1)
+    settings_path=utility_settings_path()
+    try:settings=utility_settings(settings_path)
+    except (OSError,ValueError) as e:
+        settings={};messagebox.showwarning('Meridian Start','Локальные настройки не прочитаны: '+str(e))
+    folder=tk.StringVar(value=settings.get('folder',''));launcher=tk.StringVar(value=settings.get('launcher',''));repo=tk.StringVar(value=settings.get('repo','https://github.com/'+DEFAULT_REPO))
+    status=tk.StringVar(value='Выберите отдельный установленный профиль Minecraft 1.21.1 / NeoForge 21.1.268. Игра должна быть закрыта.')
+    ttk.Label(ui,text='Meridian Start',font=('Segoe UI',18,'bold')).grid(row=0,column=0,columnspan=3,padx=16,pady=14,sticky='w')
+    ttk.Label(ui,text='GitHub-ссылка').grid(row=1,column=0,padx=12,pady=6,sticky='w')
+    entry=ttk.Entry(ui,textvariable=repo);entry.grid(row=1,column=1,columnspan=2,padx=12,sticky='ew');inputs=[entry]
     def field(row,label,var,choose):
-        ttk.Label(ui,text=label).grid(row=row,column=0,padx=12,pady=5,sticky='w');ttk.Entry(ui,textvariable=var).grid(row=row,column=1,padx=5,sticky='ew');ttk.Button(ui,text='Обзор',command=choose).grid(row=row,column=2,padx=12)
+        ttk.Label(ui,text=label).grid(row=row,column=0,padx=12,pady=6,sticky='w')
+        entry=ttk.Entry(ui,textvariable=var);entry.grid(row=row,column=1,padx=8,sticky='ew')
+        browse=ttk.Button(ui,text='Обзор',command=choose);browse.grid(row=row,column=2,padx=12);inputs.extend((entry,browse))
     def directory():
         v=filedialog.askdirectory();folder.set(v or folder.get())
     def executable():
         v=filedialog.askopenfilename(filetypes=[('Launcher executable','*.exe')]);launcher.set(v or launcher.get())
-    field(1,'Папка профиля',folder,directory);field(2,'Лаунчер (необязательно)',launcher,executable)
-    ttk.Label(ui,text='Репозиторий релизов').grid(row=3,column=0,padx=12,pady=5,sticky='w');ttk.Entry(ui,textvariable=repo).grid(row=3,column=1,padx=5,sticky='ew')
-    ttk.Label(ui,textvariable=status,wraplength=665).grid(row=4,column=0,columnspan=3,padx=12,pady=8,sticky='w')
-    command=tk.Text(ui,height=4,width=65,wrap='word');command.grid(row=6,column=0,columnspan=3,padx=12,pady=10,sticky='ew')
-    results=queue.Queue()
-    busy=[False]
-    def action():
-        if not folder.get().strip():messagebox.showerror('Meridian','Выберите папку профиля.');return
-        selected=Path(folder.get());exe=Path(launcher.get()) if launcher.get().strip() else None;repo_name=repo.get().strip()
-        busy[0]=True;button.configure(state='disabled');status.set('Проверка релиза и загрузка файлов… Это может занять несколько минут.')
+    field(2,'Папка Minecraft',folder,directory);field(3,'Лаунчер (.exe)',launcher,executable)
+    ttk.Label(ui,text='Скачивайте сборки только из доверенных репозиториев: моды содержат исполняемый код. GitHub-аккаунт не нужен. Лаунчер отвечает за версию игры и игровой аккаунт.',wraplength=700).grid(row=4,column=0,columnspan=3,padx=16,pady=10,sticky='w')
+    ttk.Label(ui,textvariable=status,wraplength=700).grid(row=6,column=0,columnspan=3,padx=16,pady=12,sticky='w')
+    progress=ttk.Progressbar(ui,mode='indeterminate');progress.grid(row=7,column=0,columnspan=3,padx=16,pady=5,sticky='ew')
+    buttons=ttk.Frame(ui);buttons.grid(row=5,column=0,columnspan=3,pady=8)
+    results=queue.Queue();busy=[False];played=[False]
+    def action(play):
+        if busy[0]:return
+        if not folder.get().strip():messagebox.showerror('Meridian Start','Выберите папку Minecraft.');return
+        if play and not launcher.get().strip():messagebox.showerror('Meridian Start','Выберите существующий лаунчер.');return
+        selected=folder.get().strip();exe=launcher.get().strip();repo_name=repo.get().strip()
+        try:
+            chosen={'repo':'https://github.com/'+repository_link(repo_name),'folder':str(Path(selected).resolve()),'launcher':str(launcher_path(exe)) if exe else ''}
+        except (OSError,ValueError) as e:messagebox.showerror('Meridian Start',str(e));return
+        try:saved=utility_settings(settings_path)
+        except (OSError,ValueError):saved={}
+        if chosen!=saved or played[0]:
+            if not messagebox.askokcancel('Meridian Start','Подтвердите, что выбранная папка принадлежит отдельной сборке, игра закрыта и вы доверяете источнику модов.'):return
+            played[0]=False
+        busy[0]=True
+        for widget in (*inputs,update_button,play_button):widget.configure(state='disabled')
+        progress.start(12);status.set('Проверка релиза, контроль хешей и обновление…')
         def worker():
-            try:
-                is_instance=(selected/'instance.cfg').is_file()
-                r=setup(selected if is_instance else None,repo_name,game_dir=None if is_instance else selected,launcher=exe)
-                results.put((True,r))
-            except Exception as e:results.put((False,str(e)))
+            try:results.put((True,play,utility_action(repo_name,selected,exe,play,settings_path)))
+            except Exception as e:results.put((False,play,str(e)))
         threading.Thread(target=worker,daemon=True).start();ui.after(200,poll)
     def poll():
-        try:ok,result=results.get_nowait()
+        try:ok,play,result=results.get_nowait()
         except queue.Empty:ui.after(200,poll);return
-        busy[0]=False;button.configure(state='normal')
-        if not ok:status.set('Обновление не завершено.');messagebox.showerror('Meridian',result);return
-        start_file,prelaunch=result;status.set('Готово. Следующий запуск: Meridian Start.cmd в папке профиля.')
-        command.delete('1.0','end');command.insert('1.0',str(start_file)+('\n\nPre-launch command для MultiMC/Prism:\n'+prelaunch if prelaunch else ''))
-        messagebox.showinfo('Meridian','Обновлятор установлен. Авторизация Minecraft остаётся в выбранном лаунчере.')
-    button=ttk.Button(ui,text='Установить и обновить',command=action);button.grid(row=5,column=0,columnspan=3,pady=5)
+        busy[0]=False
+        for widget in (*inputs,update_button,play_button):widget.configure(state='normal')
+        progress.stop()
+        if not ok:
+            status.set('Операция не завершена. Игра не запущена.')
+            # Long lists of missing pinned mods can be copied into an ordinary browser.
+            error=tk.Toplevel(ui);error.title('Meridian Start: ошибка');error.geometry('750x390')
+            text=tk.Text(error,wrap='word');text.pack(fill='both',expand=True,padx=10,pady=10);text.insert('1.0',result);text.configure(state='disabled')
+            ttk.Button(error,text='Закрыть',command=error.destroy).pack(pady=5);return
+        tag,count,direct=result
+        if play:played[0]=True
+        status.set(f'Сборка {tag}. Изменено файлов: {count}. '+('Команда запуска профиля передана лаунчеру.' if play and direct else 'Лаунчер открыт; выберите нужный профиль.' if play else 'Обновление завершено.'))
+    update_button=ttk.Button(buttons,text='Обновить',command=lambda:action(False));update_button.pack(side='left',padx=8)
+    play_button=ttk.Button(buttons,text='Играть',command=lambda:action(True));play_button.pack(side='left',padx=8)
     def closing():
-        if busy[0]:messagebox.showinfo('Meridian','Дождитесь завершения загрузки и применения файлов.');return
+        if busy[0]:messagebox.showinfo('Meridian Start','Дождитесь завершения загрузки и применения файлов.');return
         ui.destroy()
     ui.protocol('WM_DELETE_WINDOW',closing);ui.mainloop()
 

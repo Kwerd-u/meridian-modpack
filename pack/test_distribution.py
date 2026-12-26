@@ -89,6 +89,8 @@ class DistributionTests(unittest.TestCase):
         with patch.object(d,'ROOT',root),patch.object(d,'run',side_effect=git),patch('qa.verify_offline'),patch('qa.recipe_fixes',return_value={}),patch('qa.expert_recipes',return_value={'remove':[]}):d.build(self.game,out,'v1.0.0')
         with zipfile.ZipFile(out/d.PAYLOAD) as z:self.assertEqual(set(z.namelist()),{'resourcepacks/Meridian-RU/pack.mcmeta','config/ftbquests/quests/data.snbt',d.SCRIPT,'mods/'+d.OWN})
         m=json.loads((out/d.META).read_bytes());self.assertEqual(m['mods']['third.jar']['sha512'],H(b'third'))
+        with zipfile.ZipFile(out/'meridian-bootstrap.zip') as z:
+            self.assertIn(b'distribution.py" gui',z.read('install.cmd'));self.assertIn(b'distribution.py" setup',z.read('setup-hook.cmd'))
     def test_profile_version(self):
         instance=self.root/'instance';instance.mkdir();path=instance/'mmc-pack.json';path.write_text(json.dumps({'components':[{'uid':'net.minecraft','version':'1.21.1'},{'uid':'net.neoforged','version':'21.1.268'}]}));d.profile_version(instance)
         path.write_text(json.dumps({'components':[{'uid':'net.minecraft','version':'1.21.1'}]}))
@@ -158,3 +160,62 @@ class DistributionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'missing Markdown'):d.include_guide_inventory(files,self.root)
         files[prefix+page]=b'# editable';del files[prefix+'LICENSE-AE2-GUIDE.txt']
         with self.assertRaisesRegex(ValueError,'notice or license'):d.include_guide_inventory(files,self.root)
+
+    def standard_profile(self,name='MultiMC',cfg='multimc.cfg'):
+        root=self.root/'Launcher data';instance=root/'instances'/'Сборка кодекса';game=instance/'.minecraft'
+        (game/'mods').mkdir(parents=True)
+        (instance/'instance.cfg').write_text('name=Meridian')
+        (instance/'mmc-pack.json').write_text(json.dumps({'components':[{'uid':'net.minecraft','version':'1.21.1'},{'uid':'net.neoforged','version':'21.1.268'}]}))
+        (root/cfg).write_text('[General]\nInstanceDir=instances\n')
+        exe=self.root/(name+'.exe');exe.write_bytes(b'local launcher')
+        return root,instance,game,exe
+    def test_utility_accepts_github_url_not_arbitrary_urls(self):
+        self.assertEqual(d.repository_link(' https://github.com/Kwerd-u/meridian-distribution/ '),d.DEFAULT_REPO)
+        for url in ('https://github.com.evil.example/a/b','https://user@github.com/a/b','http://github.com/a/b','https://github.com/a/b/tree/main','https://github.com/a/b?token=secret','Kwerd-u/meridian-modpack'):
+            with self.assertRaises(ValueError):d.repository_link(url)
+    def test_utility_auto_profile_for_both_supported_launchers(self):
+        for name,cfg in (('MultiMC','multimc.cfg'),('PrismLauncher','prismlauncher.cfg')):
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as t:
+                old=self.root;self.root=Path(t)
+                try:
+                    root,instance,game,exe=self.standard_profile(name,cfg)
+                    self.assertEqual(d.utility_profile(instance),(game,instance))
+                    self.assertEqual(d.utility_profile(game),(game,instance))
+                    self.assertEqual(d.utility_launch_plan(exe,instance),([str(exe),'--dir',str(root),'--launch','Сборка кодекса'],True))
+                    (root/cfg).write_text('InstanceDir=other')
+                    self.assertEqual(d.utility_launch_plan(exe,instance),([str(exe)],False))
+                finally:self.root=old
+    def test_utility_real_update_pipeline_then_launch_without_gh(self):
+        root,instance,game,exe=self.standard_profile();m=self.manifest();calls=[]
+        def download(repo,asset,path,tag=None):
+            calls.append(asset)
+            if asset==d.META:path.write_text(json.dumps(m));return m['tag']
+            path.write_bytes(self.z.read_bytes());return tag
+        settings=self.root/'settings.json';(game/'options.txt').write_text('key_key.jump:mine\n')
+        with patch.object(d,'public_asset',side_effect=download),patch.object(d,'run',side_effect=AssertionError('gh must never run')),patch.object(d.subprocess,'Popen') as launch:
+            result=d.utility_action('https://github.com/'+d.DEFAULT_REPO,game,exe,True,settings)
+            self.assertEqual(result,('v1.0.0',4,True))
+            launch.assert_called_once_with([str(exe),'--dir',str(root),'--launch',instance.name],cwd=exe.parent,shell=False)
+            (game/'options.txt').write_text('key_key.jump:changed\n')
+            self.assertEqual(d.utility_action(d.DEFAULT_REPO,game,exe,False,settings),('v1.0.0',0,True))
+            self.assertEqual(launch.call_count,1)
+        self.assertEqual(calls,[d.META,d.PAYLOAD,d.META]);self.assertEqual(d.utility_settings(settings)['folder'],str(game))
+        self.assertEqual((game/'options.txt').read_text(),'key_key.jump:changed\n')
+        self.assertFalse((game/'Meridian Start.cmd').exists())
+    def test_utility_refuses_launch_after_error(self):
+        _,_,game,exe=self.standard_profile()
+        with patch.object(d,'update',side_effect=OSError('offline')),patch.object(d.subprocess,'Popen') as launch:
+            with self.assertRaises(OSError):d.utility_action(d.DEFAULT_REPO,game,exe,True)
+            launch.assert_not_called()
+        self.assertFalse((game/'options.txt').exists())
+    def test_utility_generic_launcher_open_only(self):
+        exe=self.root/'Other.exe';exe.write_bytes(b'local')
+        with patch.object(d,'update',return_value=('v1.0.0',0)),patch.object(d.subprocess,'Popen') as launch:
+            self.assertEqual(d.utility_action(d.DEFAULT_REPO,self.game,exe,True),('v1.0.0',0,False))
+            launch.assert_called_once_with([str(exe)],cwd=exe.parent,shell=False)
+    def test_utility_wrong_loader_rejected_before_update(self):
+        _,instance,game,exe=self.standard_profile()
+        (instance/'mmc-pack.json').write_text('{"components":[]}')
+        with patch.object(d,'update') as update:
+            with self.assertRaisesRegex(ValueError,'Install Minecraft'):d.utility_action(d.DEFAULT_REPO,game,exe,True)
+            update.assert_not_called()
