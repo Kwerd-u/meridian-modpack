@@ -6,3 +6,10 @@ mods/
 saves/
 logs/
 options.txt
+
+# Local acceptance, backups and translation tooling
+.meridian-qa/
+.meridian-backups/
+.work/
+installer.jar.log
+pack/localization/local-report.json

@@ -1,161 +1,322 @@
 package probe;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.event.server.ServerStartedEvent;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.world.level.*;
-import net.minecraft.world.Difficulty;
-import net.minecraft.world.level.levelgen.WorldOptions;
-import net.minecraft.world.level.levelgen.presets.WorldPresets;
+
+import com.google.gson.*;
 import dev.ftb.mods.ftbquests.quest.ServerQuestFile;
 import dev.ftb.mods.ftbquests.quest.task.ItemTask;
 import dev.ftb.mods.ftbquests.quest.reward.ItemReward;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.commands.Commands;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.locale.Language;
+import net.minecraft.network.chat.*;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import java.nio.file.*;
 import java.util.*;
-import java.util.stream.*;
-import java.io.*;
-import com.mojang.serialization.JsonOps;
+import java.util.stream.Collectors;
+import java.nio.charset.StandardCharsets;
+
 @Mod("meridianprobe")
 public final class Probe {
- boolean started;
- volatile boolean done;
- int ticks,wait,passed;
- String current="";
- public Probe(){
-  if(!Boolean.getBoolean("meridian.test") || !Files.exists(Path.of("Probe.java"))) return;
-  NeoForge.EVENT_BUS.addListener(this::tick);
-  NeoForge.EVENT_BUS.addListener(this::player);
-  NeoForge.EVENT_BUS.addListener(this::server);
- }
- void tick(ClientTickEvent.Post e) {
-  var m=Minecraft.getInstance();
-  if(!started && m.screen instanceof TitleScreen && m.getOverlay()==null){
-   started=true;
-   String name="MeridianTest"+System.currentTimeMillis();
-   m.createWorldOpenFlows().createFreshLevel(name,new LevelSettings(name,GameType.SURVIVAL,false,Difficulty.NORMAL,false,new GameRules(),WorldDataConfiguration.DEFAULT),new WorldOptions(47111L,true,false),WorldPresets::createNormalWorldDimensions,m.screen);
-  }
-  if(m.player!=null && m.isPaused() && m.screen!=null)m.setScreen(null);
-  if(done && m.level!=null){
-   done=false;
-   m.level.disconnect();
-   m.disconnect();
-   m.stop();
-  }
- }
- static String id(ItemStack st){return BuiltInRegistries.ITEM.getKey(st.getItem()).toString();}
- static void log(String s){System.out.println("PATHCHECK "+s);}
- void player(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e){
-  if(!(e.getEntity() instanceof net.minecraft.server.level.ServerPlayer u)||done)return;
-  u.setInvulnerable(true);
-  if(++ticks<25)return;
-  var file=ServerQuestFile.INSTANCE;
-  var team=file.getOrCreateTeamData(u);
-  var list=file.getAllTasks().stream().map(t->(ItemTask)t).sorted(Comparator.comparingLong(t->t.getId())).toList();
-  for(var task:list){
-   var q=task.getQuest();
-   var reward=(ItemReward)q.getRewards().iterator().next();
-   if(team.isRewardClaimed(u.getUUID(),reward))continue;
-   if(!q.areDependenciesComplete(team))continue;
-   if(team.isCompleted(q)){
-    team.claimReward(u,reward,false);
-    boolean ok=team.isRewardClaimed(u.getUUID(),reward) && u.getInventory().countItem(reward.getItem().getItem())>0;
-    log("QUEST "+q.getCodeString()+" "+id(task.getItemStack())+" reward="+id(reward.getItem())+" count="+u.getInventory().countItem(reward.getItem().getItem())+" ok="+ok+" delay="+wait);
-    if(!ok){done=true;return;}
-    passed++;current="";wait=0;
-    continue;
-   }
-   if(!current.equals(q.getCodeString())){
-    current=q.getCodeString();
-    u.getInventory().clearContent();
-    u.addItem(task.getItemStack().getItem().getDefaultInstance());
-    u.inventoryMenu.broadcastChanges();
-   }
-   if(++wait>100){log("STUCK "+current+" "+id(task.getItemStack()));done=true;}
-   return;
-  }
-  log("FINISHED passed="+passed+" total="+list.size()+" ticks="+ticks);done=true;
- }
- void server(ServerStartedEvent e){
-  var s=e.getServer();
-  var rm=s.getRecipeManager();
-  var access=s.registryAccess();
-  var ops=access.createSerializationContext(JsonOps.INSTANCE);
-  try(var out=new PrintWriter("recipes.tsv");var tags=new PrintWriter("tags.tsv")){
-   BuiltInRegistries.ITEM.getTags().forEach(t->tags.println(t.getFirst().location()+"\t"+t.getSecond().stream().map(h->BuiltInRegistries.ITEM.getKey(h.value()).toString()).collect(Collectors.joining(","))));
-   for(var holder:rm.getRecipes()){
-    var r=holder.value();String name=holder.id().toString();
-    try{
-     var data=Recipe.CODEC.encodeStart(ops,r).getOrThrow().toString();
-     out.println(name+"\t"+data);
-     if(name.startsWith("meridian:")){
-      if(r instanceof CraftingRecipe cr){
-       var stacks=new ArrayList<ItemStack>();
-       for(var a:cr.getIngredients())stacks.add(a.getItems()[0].copy());
-       while(stacks.size()<9)stacks.add(ItemStack.EMPTY);
-       var grid=CraftingInput.of(3,3,stacks);
-       var hit=rm.getRecipeFor(RecipeType.CRAFTING,grid,s.overworld()).orElseThrow();
-       var result=hit.value().assemble(grid,access);
-       log("CRAFT "+name+" "+hit.id()+" "+id(result)+" "+result.getCount());
-      }else {
-       var j=com.google.gson.JsonParser.parseString(data).getAsJsonObject();
-       java.util.function.Function<String,ItemStack> stack=x->BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(x)).getDefaultInstance();
-       var level=s.overworld();
-       ItemStack result;
-       if(name.endsWith(":chip")){
-        var v=appeng.blockentity.misc.InscriberRecipes.findRecipe(level,stack.apply("ae2:engineering_processor"),stack.apply("meridian:matrix"),stack.apply("meridian:coil"),true);
-        result=v.getResultItem();
-       }else{
-        RecipeInput in;
-        if(j.get("type").getAsString().equals("powah:energizing")){
-         var grid=new ArrayList<ItemStack>();grid.add(ItemStack.EMPTY);
-         for(var a:j.getAsJsonArray("ingredients"))grid.add(stack.apply(a.getAsJsonObject().get("item").getAsString()));
-         while(grid.size()<7)grid.add(ItemStack.EMPTY);
-         in=new RecipeInput(){
-          public int size(){return grid.size();}
-          public ItemStack getItem(int i){return grid.get(i);}
-         };
-        }else in=new SingleRecipeInput(stack.apply(name.endsWith(":matrix")?"meridian:blank":j.getAsJsonObject("input").get("item").getAsString()));
-        if(!((Recipe)r).matches(in,level))throw new Exception("input mismatch");
-        result=r.getResultItem(access);
-       }
-       log("MACHINE "+name+" "+id(result)+" "+result.getCount());
-      }
-     }
-    }catch(Throwable x){log("ERROR "+name+" "+x);}
-   }
-   log("DUMP "+rm.getRecipes().size());
-   for(var line:Files.readAllLines(Path.of("../route-proof.tsv"))){
-    String[] a=line.split("\t");
-    if(a.length<3 || !a[1].contains(":"))continue;
-    try{
-     var r=rm.byKey(net.minecraft.resources.ResourceLocation.parse(a[1])).orElseThrow().value();
-     if(r instanceof AbstractCookingRecipe || r.getType().toString().matches("mekanism:(crushing|enriching)|create:pressing")){
-      var unit=BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(a[2].split(" ")[0])).getDefaultInstance();
-      unit.setCount(1);
-      var in=new SingleRecipeInput(unit);
-      while(!((Recipe)r).matches(in,s.overworld()) && unit.getCount()<9)unit.grow(1);
-      var hit=(RecipeHolder)rm.getRecipeFor((RecipeType)r.getType(),in,s.overworld()).orElseThrow();
-      var actual=((Recipe)hit.value()).getResultItem(access);
-      log("PROCESS "+a[1]+" "+hit.id()+" "+id(actual)+" ok="+id(actual).equals(a[0]));
-     }
-    }catch(Throwable x){log("PROCESS "+a[1]+" ok=false "+x);}
-   }
-   for(var line:Files.readAllLines(Path.of("grid.txt"))){
-    String[] a=line.split(" ");
-    try{
-     var cells=new ArrayList<ItemStack>();
-     for(int i=2;i<a.length;i++)cells.add(BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(a[i])).getDefaultInstance());
-     var grid=CraftingInput.of(3,3,cells);
-     var hit=rm.getRecipeFor(RecipeType.CRAFTING,grid,s.overworld()).orElseThrow();
-     var outStack=hit.value().assemble(grid,access);
-     log("GRID "+a[0]+" "+hit.id()+" "+id(outStack)+" ok="+(id(outStack).equals(a[1])&&!outStack.isEmpty()));
-    }catch(Throwable x){log("GRID "+a[0]+" ok=false "+x);}
-   }
-  }catch(Exception x){log("ERROR "+x);}
- }
+    private static final Path MARKER=Path.of(".meridian-qa","active.json");
+    private Path runDir;
+    private String run;
+    private JsonObject expected;
+    private boolean started, languageChecked, autoOnly;
+    private volatile boolean serverReady, done, autoDone;
+    private int ticks, wait, negativeTicks, manual;
+    private ItemTask lockedProbe;
+    private boolean structureChecked, negativeChecked;
+    private String current="";
+    private final Set<String> passed=new HashSet<>();
+    private static final String[] MANUAL={
+        "Откройте инвентарь и панель быстрого доступа. Фиолетовых стрелок на слотах нет; обычная сортировка/автопополнение не отключены.",
+        "Откройте книгу квестов (O/Щ), перейдите в главы Create, Mekanism и AE2. Проверьте читаемость, расположение и переходы; откройте JEI и несколько подсказок Ponder.",
+        "Откройте руководства AE2/IE и страницу предметов Primal Magick. Проверяйте только качество русской речи, правильность отображения и отсутствие битого форматирования. Ключи уже сравнили автоматически."
+    };
+    public Probe(){
+        if(!Files.isRegularFile(MARKER))return;
+        try{
+            var marker=JsonParser.parseString(Files.readString(MARKER)).getAsJsonObject();
+            run=marker.get("run").getAsString();
+            if(!run.matches("MeridianQA-[a-f0-9]{32}"))throw new IllegalArgumentException("run id");
+            runDir=Path.of(".meridian-qa",run);
+            if(Files.exists(Path.of("saves",run)) || Files.exists(runDir.resolve("events.tsv")))throw new IllegalStateException("run already exists");
+            expected=JsonParser.parseString(Files.readString(runDir.resolve("expected.json"))).getAsJsonObject();
+            autoOnly=marker.has("auto_only")&&marker.get("auto_only").getAsBoolean();
+            NeoForge.EVENT_BUS.addListener(this::tick);
+            NeoForge.EVENT_BUS.addListener(this::player);
+            NeoForge.EVENT_BUS.addListener(this::server);
+            NeoForge.EVENT_BUS.addListener(this::commands);
+        }catch(Exception e){throw new IllegalStateException("Meridian QA cannot arm",e);}
+    }
+    private synchronized void record(String kind,String... fields){
+        try{
+            var line=new StringJoiner("\t").add(run).add(kind);
+            for(String s:fields)line.add(s.replace('\n',' ').replace('\r',' ').replace('\t',' '));
+            Files.writeString(runDir.resolve("events.tsv"),line+"\n",StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE,StandardOpenOption.APPEND);
+        }catch(Exception e){done=true;throw new IllegalStateException("QA report write failed",e);}
+    }
+    private void fail(String detail){record("FAIL",detail);record("ABORT");done=true;}
+    private boolean safe(ServerPlayer p){return started && p.server.isSingleplayer() &&
+            p.server.getWorldData().getLevelName().equals(run);}
+    private static void require(boolean value,String detail){if(!value)throw new IllegalStateException(detail);}
+    private static String id(ItemStack st){return BuiltInRegistries.ITEM.getKey(st.getItem()).toString();}
+    private static ItemStack stack(String name){
+        var key=ResourceLocation.parse(name);
+        require(BuiltInRegistries.ITEM.containsKey(key),"unregistered item "+name);
+        var st=BuiltInRegistries.ITEM.get(key).getDefaultInstance();
+        require(!st.isEmpty(),"empty item "+name);
+        return st;
+    }
+    void tick(ClientTickEvent.Post e){
+        var m=Minecraft.getInstance();
+        if(!started && m.screen instanceof TitleScreen && m.getOverlay()==null){
+            started=true;record("START");
+            try{
+                require(m.getLanguageManager().getSelected().equals("ru_ru"),"ru_ru is not active");
+                var lang=Language.getInstance();
+                var strings=expected.getAsJsonObject("language");
+                var errors=new ArrayList<String>();
+                for(var entry:strings.entrySet()){
+                    String key=entry.getKey(),want=entry.getValue().getAsString();
+                    want=want.replaceAll("%(\\d+\\$)?[\\d.]*[df]","%$1s");
+                    if(!lang.has(key)||!lang.getOrDefault(key).equals(want)){if(errors.size()<15)errors.add(key);}
+                }
+                require(errors.isEmpty(),"localization not loaded/differs: "+errors);
+                record("LOCALIZATION",Integer.toString(strings.size()));languageChecked=true;
+                m.createWorldOpenFlows().createFreshLevel(run,
+                    new LevelSettings(run,GameType.SURVIVAL,false,Difficulty.NORMAL,false,new GameRules(),WorldDataConfiguration.DEFAULT),
+                    new WorldOptions(47111L,true,false),WorldPresets::createNormalWorldDimensions,m.screen);
+            }catch(Throwable t){fail("client setup: "+t);}
+        }
+        // Never close arbitrary screens or touch arbitrary worlds after arming.
+        if(started && !autoDone && m.player!=null && m.isPaused() && m.screen!=null
+                && m.getSingleplayerServer()!=null && m.getSingleplayerServer().getWorldData().getLevelName().equals(run))m.setScreen(null);
+        if(done){
+            if(m.level!=null && m.getSingleplayerServer()!=null && m.getSingleplayerServer().getWorldData().getLevelName().equals(run)){
+                m.level.disconnect();m.disconnect();
+            }
+            m.stop();
+        }
+    }
+    void server(ServerStartedEvent event){
+        var s=event.getServer();
+        if(!started || !s.isSingleplayer() || !s.getWorldData().getLevelName().equals(run))return;
+        try{
+            var rm=s.getRecipeManager();var access=s.registryAccess();var level=s.overworld();
+            var recipes=expected.getAsJsonObject("recipe_inputs");
+            for(var entry:recipes.entrySet()){
+                String name=entry.getKey();
+                try{
+                    var spec=entry.getValue().getAsJsonObject();
+                    var key=ResourceLocation.parse(name);
+                    var holder=rm.byKey(key).orElseThrow();
+                    var r=holder.value();
+                    ItemStack result;
+                    String type=spec.get("type").getAsString();
+                    if(r instanceof CraftingRecipe cr){
+                        var cells=new ArrayList<ItemStack>();
+                        for(var v:spec.getAsJsonArray("ingredients"))
+                            cells.add(stack(v.getAsJsonObject().get("item").getAsString()));
+                        while(cells.size()<9)cells.add(ItemStack.EMPTY);
+                        var grid=CraftingInput.of(3,3,cells);
+                        var hit=rm.getRecipeFor(RecipeType.CRAFTING,grid,level).orElseThrow();
+                        require(hit.id().equals(key),"crafting chose "+hit.id()+" instead of "+key);
+                        result=hit.value().assemble(grid,access);
+                    }else if(type.equals("ae2:inscriber")){
+                        var i=spec.getAsJsonObject("ingredients");
+                        var hit=appeng.blockentity.misc.InscriberRecipes.findRecipe(level,
+                            stack(i.getAsJsonObject("middle").get("item").getAsString()),
+                            stack(i.getAsJsonObject("top").get("item").getAsString()),
+                            stack(i.getAsJsonObject("bottom").get("item").getAsString()),true);
+                        require(hit!=null,"inscriber did not match");
+                        result=hit.getResultItem();
+                    }else if(type.equals("powah:energizing")){
+                        var cells=new ArrayList<ItemStack>();cells.add(ItemStack.EMPTY);
+                        for(var v:spec.getAsJsonArray("ingredients"))cells.add(stack(v.getAsJsonObject().get("item").getAsString()));
+                        while(cells.size()<7)cells.add(ItemStack.EMPTY);
+                        RecipeInput input=new RecipeInput(){
+                            public int size(){return cells.size();}
+                            public ItemStack getItem(int i){return cells.get(i);}
+                        };
+                        require(((Recipe)r).matches(input,level),"orb ingredients did not match");
+                        require(r instanceof owmii.powah.block.energizing.EnergizingRecipe p
+                                && p.getEnergy()==spec.get("energy").getAsLong(),"orb energy mismatch");
+                        result=((Recipe)r).assemble(input,access);
+                    }else if(type.equals("create:pressing")||type.equals("mekanism:enriching")){
+                        var i=type.equals("create:pressing")?spec.getAsJsonArray("ingredients").get(0).getAsJsonObject():spec.getAsJsonObject("input");
+                        var st=stack(i.get("item").getAsString());
+                        if(i.has("count"))st.setCount(i.get("count").getAsInt());
+                        var input=new SingleRecipeInput(st);
+                        require(((Recipe)r).matches(input,level),"machine input mismatch");
+                        result=r.getResultItem(access);
+                    }else throw new IllegalStateException("unsupported recipe type "+type);
+                    var want=expected.getAsJsonObject("recipes").getAsJsonArray(name);
+                    require(id(result).equals(want.get(0).getAsString())&&result.getCount()==want.get(1).getAsInt(),"wrong result");
+                    record("RECIPE",name,id(result),Integer.toString(result.getCount()));
+                }catch(Throwable t){record("FAIL","recipe "+name+": "+t);}
+            }
+            for(var entry:expected.getAsJsonObject("grid").entrySet()){
+                String name=entry.getKey();
+                try{
+                    var spec=entry.getValue().getAsJsonObject();
+                    var cells=new ArrayList<ItemStack>();
+                    for(var v:spec.getAsJsonArray("slots")){
+                        String item=v.getAsString();cells.add(item.equals("minecraft:air")?ItemStack.EMPTY:stack(item));
+                    }
+                    var input=CraftingInput.of(3,3,cells);
+                    var hit=rm.getRecipeFor(RecipeType.CRAFTING,input,level).orElseThrow();
+                    var result=hit.value().assemble(input,access);
+                    require(id(result).equals(spec.get("item").getAsString())&&result.getCount()==spec.get("count").getAsInt(),"grid result "+id(result));
+                    record("GRID",name,id(result),Integer.toString(result.getCount()));
+                }catch(Throwable t){record("FAIL","grid "+name+": "+t);}
+            }
+            for(var entry:expected.getAsJsonObject("processes").entrySet()){
+                String name=entry.getKey();
+                try{
+                    var spec=entry.getValue().getAsJsonObject();
+                    var r=rm.byKey(ResourceLocation.parse(name)).orElseThrow().value();
+                    var st=stack(spec.get("input").getAsString());st.setCount(spec.get("input_count").getAsInt());
+                    var input=new SingleRecipeInput(st);
+                    // Some recipes use an amount wrapper; verify the exact selected input rather than a guessed output.
+                    require(((Recipe)r).matches(input,level),"process does not match");
+                    var hit=(RecipeHolder)rm.getRecipeFor((RecipeType)r.getType(),input,level).orElseThrow();
+                    var result=((Recipe)hit.value()).getResultItem(access);
+                    require(id(result).equals(spec.get("item").getAsString())&&result.getCount()==spec.get("count").getAsInt(),"process output mismatch");
+                    record("PROCESS",name,id(result),Integer.toString(result.getCount()));
+                }catch(Throwable t){record("FAIL","process "+name+": "+t);}
+            }
+            serverReady=true;
+        }catch(Throwable t){fail("server initialization: "+t);}
+    }
+    void player(PlayerTickEvent.Post e){
+        if(!(e.getEntity() instanceof ServerPlayer p)||!safe(p)||done||autoDone||!serverReady||!languageChecked)return;
+        try{
+            p.setInvulnerable(true);
+            if(++ticks<25)return;
+            var file=ServerQuestFile.INSTANCE;require(file!=null,"quest file missing");
+            var team=file.getOrCreateTeamData(p);
+            var expectedQuests=expected.getAsJsonObject("quests");
+            var list=file.getAllTasks().stream().map(t->(ItemTask)t).sorted(Comparator.comparingLong(t->t.getId())).toList();
+            if(!structureChecked){
+                require(list.size()==expectedQuests.size(),"quest count "+list.size());
+                var discovered=new HashSet<String>();
+                for(var task:list){
+                    var q=task.getQuest();String qi=q.getCodeString();
+                    require(discovered.add(qi)&&expectedQuests.has(qi),"unexpected quest "+qi);
+                    var spec=expectedQuests.getAsJsonObject(qi);
+                    require(q.getTasks().size()==1&&q.getRewards().size()==1,"quest structure "+qi);
+                    var reward=(ItemReward)q.getRewards().iterator().next();
+                    require(task.getCodeString().equals(spec.get("task").getAsString()),"task id "+qi);
+                    require(id(task.getItemStack()).equals(spec.get("item").getAsString())&&task.getMaxProgress()==1,"task item "+qi);
+                    require(!task.getItemStack().isEmpty()&&task.test(task.getItemStack()),"task rejects target "+qi);
+                    require(!task.test(ItemStack.EMPTY),"task matches empty "+qi);
+                    require(!task.consumesResources(),"task consumes resources "+qi);
+                    require(reward.getCodeString().equals(spec.get("reward").getAsString())
+                            &&id(reward.getItem()).equals(spec.get("reward_item").getAsString())
+                            &&reward.getCount()==spec.get("reward_count").getAsInt(),"reward "+qi);
+                    var deps=q.streamDependencies().map(x->x.getCodeString()).collect(Collectors.toSet());
+                    var want=new HashSet<String>();spec.getAsJsonArray("deps").forEach(x->want.add(x.getAsString()));
+                    require(deps.equals(want),"dependencies "+qi);
+                    require(!team.isCompleted(q)&&!team.isRewardClaimed(p.getUUID(),reward),"unexpected pre-completion "+qi);
+                    if(!deps.isEmpty()&&lockedProbe==null&&!id(task.getItemStack()).equals("minecraft:crafting_table"))lockedProbe=task;
+                }
+                require(lockedProbe!=null,"no locked task");
+                record("STRUCTURE",Integer.toString(discovered.size()));
+                p.getInventory().clearContent();
+                p.addItem(lockedProbe.getItemStack().copy());p.inventoryMenu.broadcastChanges();
+                structureChecked=true;return;
+            }
+            if(!negativeChecked){
+                require(!team.isCompleted(lockedProbe.getQuest()),"locked quest completed ahead of dependency");
+                if(++negativeTicks<80)return;
+                p.getInventory().clearContent();p.inventoryMenu.broadcastChanges();
+                record("NEGATIVE",lockedProbe.getQuest().getCodeString());
+                negativeChecked=true;return;
+            }
+            // FTB may legitimately complete multiple currently unlocked item quests for the same item.
+            // Claim those based on actual completion, not by manufacturing their progress.
+            for(var task:list){
+                var q=task.getQuest();String qi=q.getCodeString();
+                if(passed.contains(qi))continue;
+                if(!team.isCompleted(q))continue;
+                var reward=(ItemReward)q.getRewards().iterator().next();
+                require(q.areDependenciesComplete(team),"quest completed without dependencies "+qi);
+                require(!team.isRewardClaimed(p.getUUID(),reward),"already claimed "+qi);
+                int before=p.getInventory().countItem(reward.getItem().getItem());
+                team.claimReward(p,reward,false);
+                int delta=p.getInventory().countItem(reward.getItem().getItem())-before;
+                require(team.isRewardClaimed(p.getUUID(),reward)&&delta==reward.getCount(),"reward count "+qi+" actual="+delta);
+                int after=p.getInventory().countItem(reward.getItem().getItem());
+                team.claimReward(p,reward,false);
+                require(p.getInventory().countItem(reward.getItem().getItem())==after,"duplicate reward "+qi);
+                passed.add(qi);record("QUEST",qi,id(task.getItemStack()),id(reward.getItem()),Integer.toString(delta));
+                current="";wait=0;return;
+            }
+            if(passed.size()==list.size()){
+                p.getInventory().clearContent();
+                record("AUTO_FINISH",Integer.toString(passed.size()));
+                autoDone=true;
+                if(autoOnly){record("FINISH",Integer.toString(passed.size()));done=true;}
+                else showManual(p);
+                return;
+            }
+            for(var task:list){
+                var q=task.getQuest();String qi=q.getCodeString();
+                if(passed.contains(qi)||!q.areDependenciesComplete(team))continue;
+                if(!current.equals(qi)){
+                    current=qi;wait=0;
+                    p.getInventory().clearContent();
+                    require(p.addItem(task.getItemStack().copy()),"could not give task item "+qi);
+                    p.inventoryMenu.broadcastChanges();
+                }
+                if(++wait>200)fail("quest timeout "+qi+" "+id(task.getItemStack()));
+                return;
+            }
+            fail("no reachable incomplete quest");
+        }catch(Throwable t){fail("quest execution: "+t);}
+    }
+    void commands(RegisterCommandsEvent event){
+        event.getDispatcher().register(Commands.literal("meridianqa")
+            .then(Commands.literal("repeat").executes(c->{var p=c.getSource().getPlayerOrException();if(safe(p)&&autoDone&&!done)showManual(p);return 1;}))
+            .then(Commands.literal("answer").then(Commands.argument("step",com.mojang.brigadier.arguments.IntegerArgumentType.integer(1,MANUAL.length))
+                .then(Commands.literal("pass").executes(c->answer(c.getSource().getPlayerOrException(),com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c,"step"),"PASS")))
+                .then(Commands.literal("fail").executes(c->answer(c.getSource().getPlayerOrException(),com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c,"step"),"FAIL")))
+                .then(Commands.literal("skip").executes(c->answer(c.getSource().getPlayerOrException(),com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c,"step"),"NOT_RUN"))))));
+    }
+    private void showManual(ServerPlayer p){
+        if(manual>=MANUAL.length)return;
+        p.sendSystemMessage(Component.literal("QA "+(manual+1)+"/"+MANUAL.length+" · "+MANUAL[manual]).withStyle(net.minecraft.ChatFormatting.GOLD));
+        var buttons=Component.empty();
+        for(String choice:List.of("pass","fail","skip")){
+            String label=choice.equals("pass")?" [ПРОЙДЕНО] ":choice.equals("fail")?" [ОШИБКА] ":" [ПРОПУСТИТЬ] ";
+            buttons.append(Component.literal(label).withStyle(style->style
+                .withColor(choice.equals("pass")?net.minecraft.ChatFormatting.GREEN:choice.equals("fail")?net.minecraft.ChatFormatting.RED:net.minecraft.ChatFormatting.GRAY)
+                .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/meridianqa answer "+(manual+1)+" "+choice))));
+        }
+        p.sendSystemMessage(buttons);
+    }
+    private int answer(ServerPlayer p,int step,String answer){
+        if(!safe(p)||!autoDone||done||step!=manual+1||manual>=MANUAL.length)return 0;
+        record("MANUAL",Integer.toString(step),answer);
+        p.sendSystemMessage(Component.literal("Ответ "+step+" сохранён: "+answer).withStyle(net.minecraft.ChatFormatting.AQUA));
+        if(++manual==MANUAL.length){record("FINISH",Integer.toString(passed.size()));done=true;}
+        else showManual(p);
+        return 1;
+    }
 }
